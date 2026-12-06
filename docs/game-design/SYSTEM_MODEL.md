@@ -1,8 +1,8 @@
 # ECHOES – Systemmodell
 
 **Dokument:** Ontologie und Zusammenwirken der Simulationssysteme  
-**Version:** 0.3  
-**Status:** Arbeitsentwurf – mit dem Phänomen- und Resonanzkonzept abgeglichen  
+**Version:** 0.4  
+**Status:** Arbeitsentwurf – mit Resonanz-, Phänomen-, Ressourcen- und Evolutionskonzept abgeglichen  
 **Geltungsbereich:** Grundlagen, Eigenschaften, Prozesse, Ressourcen, Phänomene und Zustände der Universumssimulation
 
 ---
@@ -18,6 +18,7 @@ Das Systemmodell bildet die fachliche Grundlage für spätere Detailkonzepte und
 ### 1.1 Verhältnis zu anderen Dokumenten
 
 - `FOUNDATION.md` beschreibt Vision, Identität und grundlegende Designprinzipien.
+- `GAMEPLAY.md` beschreibt die Spielerrolle, Interaktionen und das Zusammenspiel zwischen Spieler und autonomer Simulation.
 - `DEVELOPMENT_STANDARDS.md` beschreibt verbindliche technische und organisatorische Entwicklungsregeln.
 - Dieses Dokument beschreibt das fachliche Modell der Simulation.
 - `MULTIVERSE.md` wird später Universen, Spielmodi, Regelwerke und deren Beziehungen behandeln.
