@@ -417,15 +417,16 @@ Die Epochen beschreiben die zunehmende Komplexität und die Möglichkeiten des U
 
 THE SILENCE ist der metaphysische Ursprungszustand und kein regulärer Simulationszustand oder spielbarer Epochenabschnitt. Die Darstellung des Ursprungs kann als Prolog beziehungsweise Einstieg inszeniert werden. Die erste eigentliche Entwicklungsphase beginnt mit THE AWAKENING, sobald erste Existenz, Echos und Wechselwirkungen vorhanden sind.
 
-Als mögliche qualitative Bezeichnungen für große Entwicklungszustände wurden bisher folgende Epochen gesammelt:
+Der verbindliche Entwicklungsrahmen besteht aus dem Ursprungskapitel und fünf benannten Entwicklungsepochen:
 
-1. The Awakening – Das Erwachen
-2. The Formation – Die Formung
-3. The Genesis – Die Genesis
-4. The Consciousness – Das Bewusstsein
-5. The Beyond – Das Jenseits
+- **The Silence:** metaphysischer Ursprung und Prolog; keine reguläre Simulations- oder Gameplay-Epoche.
+- **The Awakening – Das Erwachen:** erste eigentliche Entwicklungsphase.
+- **The Formation – Die Formung:** materielle Verdichtung und komplexe Strukturen.
+- **The Genesis – Die Genesis:** eigenständige kosmische Systeme und Kreisläufe.
+- **The Consciousness – Das Bewusstsein:** mögliche bewusste Existenzformen.
+- **The Beyond – Das Jenseits:** neue kosmische Möglichkeiten und das Multiversum.
 
-Diese Bezeichnungen sind **keine verbindliche Fortschrittsleiter und keine Pflichtphasen**. Sie dienen vorerst als Orientierung für mögliche Zustände oder Entwicklungsschwerpunkte. Ein Universum muss sie weder vollständig noch in dieser Reihenfolge durchlaufen. Unterschiedliche Bereiche und Systeme können gleichzeitig sehr verschiedene Entwicklungsgrade besitzen. Ob diese Epochen später als sichtbare Gameplay-Begriffe verwendet werden, bleibt offen.
+The Silence gehört zum Gesamtbogen, ist aber keine reguläre Entwicklungsepoche. The Awakening ist die erste eigentliche Epoche. Die fünf Epochen sind **keine verbindliche Fortschrittsleiter und keine Pflichtphasen**. Sie beschreiben Entwicklungsschwerpunkte und dramaturgische Orientierung. Ein Universum muss sie weder vollständig noch in dieser Reihenfolge durchlaufen. Unterschiedliche Bereiche und Systeme können gleichzeitig verschiedene Entwicklungsstände besitzen. Ihre fachlichen Regeln und Übergänge sind in `UNIVERSE_LIFECYCLE.md` und den jeweiligen Epochenkonzepten beschrieben.
 
 Epochen sollen neue Möglichkeiten eröffnen und das Universum sichtbar verändern. Sie ersetzen keine vorherigen Systeme. Frühere Ressourcen und Phänomene sollen auch in späteren Entwicklungsphasen relevant bleiben.
 
@@ -547,7 +548,7 @@ ECHOES basiert auf einem einfachen, aber weitreichenden Gedanken:
 
 Der Spieler soll nicht nur Fortschritt sehen.
 
-Er soll verstehen, entdecken und erleben, wie aus einem einzigen Impuls ein komplexes, autonomes Universum entsteht.
+Er soll verstehen, entdecken und erleben, wie aus THE FIRST EXISTENCE und ihrer ersten erkennbaren Manifestation ein komplexes, autonomes Universum entstehen kann. Die erste Existenz und THE FIRST ECHO treten unabhängig von jeder Spieleraktion auf.
 
 **Jedes Universum ist eine Geschichte seiner eigenen Entstehung.**
 
@@ -575,43 +576,33 @@ Spielerinteraktion, Experimente, Entdeckungen und langfristige Entwicklung.
 
 ---
 
-## 17. Offene Designfragen
+## 17. Offene Detailfragen und maßgebliche Fachkonzepte
 
-Die folgenden Punkte sind durch dieses Fundament bewusst noch nicht abschließend festgelegt. Sie benötigen eine eigene Ausarbeitung.
+Dieses Fundament definiert die Identität und die verbindlichen Leitplanken von ECHOES. Detailfragen werden in den dafür vorgesehenen Fachkonzepten geführt und dort als festgelegt, Arbeitsmodell, Vorschlag oder offen gekennzeichnet.
 
-- Exaktes mathematisches Modell und Generierungsregeln für Echo-Eigenschaften.
-- Ressourcenidentität, Klassifizierung, Speicherung und Darstellung.
-- Regeln für Resonanz, Dissonanz und Transformation.
-- Exakter Lebenszyklus von Phänomenen und Mechanik zur Essenzgewinnung.
-- Räumliche Simulation, Entfernungen und globale Wechselwirkungen.
-- Entstehung von Domains und Übergänge zwischen Realms.
-- Detaillierter Epochenfortschritt und Freischaltbedingungen.
-- Offline-Fortschritt und Nachberechnung der Simulation.
-- Prestige- und Universums-Neustartmechaniken.
-- Spielerlebnis und Tutorial der ersten Sitzung.
-- Konkrete Gameplay-Schleife, Spielerrolle und Interaktionsformen (siehe `GAMEPLAY.md`).
-- Detaillierte Benutzeroberfläche, Bedienung und Barrierefreiheit.
-- Technische Architektur, Simulationsumfang und Performance-Budgets.
-- Speichersystem und Strategie zur Abwärtskompatibilität.
+- Grundlagen, Eigenschaften, Zustände und Prozesse: `SYSTEM_MODEL.md`
+- Systemübergreifende Kausalität und Zuständigkeiten: `INTERACTION_MODEL.md` und `SIMULATION_ARCHITECTURE.md`
+- Frequenz und Resonanz: `RESONANCE_SYSTEM.md`
+- Energie und Flüsse: `ENERGY_FLOW_SYSTEM.md`
+- Materie: `MATTER_SYSTEM.md`
+- Phänomene: `PHENOMENON_SYSTEM.md`
+- Ressourcen und Essenzen: `RESOURCE_SYSTEM.md`
+- Evolution und Leben: `EVOLUTION_SYSTEM.md` und `EVOLUTION_AND_LIFE_SYSTEM.md`
+- Bewusstsein und Intelligenz: `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md`
+- Erkenntnisse: `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md`
+- Epochen und Gesamtentwicklung: `UNIVERSE_LIFECYCLE.md` und die jeweiligen Epochenkonzepte
+- Gameplay, Fähigkeiten, Interaktion und UI: die entsprechenden Player- und Gameplay-Dokumente
+- Technische und organisatorische Regeln: `DEVELOPMENT_STANDARDS.md`
 
-Diese Fragen müssen beantwortet werden, ohne die Identität und Prinzipien dieses Fundaments zu beeinträchtigen.
+Die zentrale Zuständigkeits- und Dokumentationsübersicht steht in `../DESIGN_COHERENCE.md`. Sie ist bei jeder neuen Konzeptänderung zu berücksichtigen.
 
 ---
 
-## 18. Unmittelbar nächster Design-Meilenstein
+## 18. Weiteres Vorgehen
 
-**The Silence → The Awakening (Das Schweigen → Das Erwachen)**
+Die grundlegenden Konzepte und Epochen sind angelegt. Die weitere Arbeit erfolgt nicht durch das Erfinden zusätzlicher paralleler Systeme, sondern durch den systematischen Abgleich, die Präzisierung offener Detailentscheidungen und die anschließende Validierung eines kleinen, vollständigen Simulationsausschnitts.
 
-Als nächste Designaufgabe werden die ersten 10–15 Spielminuten festgelegt:
-
-- Was sieht der Spieler beim ersten Start?
-- Wie entsteht das allererste Echo?
-- Wie entdeckt der Spieler dessen Frequenz?
-- Wie entsteht die erste Resonanz?
-- Wann erscheint das erste echte Phänomen?
-- Ab welchem Moment beginnt das Universum eigenständig zu reagieren?
-
-Das Ziel ist, den Einstieg wie die Geburt eines Universums wirken zu lassen – nicht wie ein gewöhnliches Tutorial zum Durchklicken.
+Der Einstieg von THE SILENCE bis THE AWAKENING ist bereits in `THE_SILENCE.md` und `THE_AWAKENING.md` beschrieben. Die dort festgelegte Ursprungsreihenfolge ist verbindlich: THE FIRST EXISTENCE entsteht spontan und unabhängig vom Spieler; THE FIRST ECHO ist ihre erste erkennbare Veränderung.
 
 ---
 
