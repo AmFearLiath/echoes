@@ -1083,7 +1083,7 @@ Das Universum soll dadurch nicht wie eine Sammlung platzierter Objekte wirken, s
 
 ---
 
-## 1. Netzwerkphänomene und verteilte Emergenz
+## 21. Netzwerkphänomene und verteilte Emergenz
 
 Mehrere eigenständige Phänomene können durch lokale Beziehungen ein größeres Wirkungsgefüge bilden. Das Phänomensystem muss dabei drei Ebenen unterscheiden:
 
