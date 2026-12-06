@@ -1,615 +1,615 @@
 # ECHOES – The Symphony of Creation
-## Foundational Game Design Charter
+## Grundlegendes Game-Design-Fundament
 
-**Document:** Foundational Game Design  
+**Dokument:** Grundlegendes Game Design  
 **Version:** 1.0  
-**Status:** Concept foundation established; detailed design remains open  
-**Purpose:** Record the identity, core vision and non-negotiable design principles of ECHOES.
+**Status:** Konzeptfundament festgelegt; Detaildesign noch offen  
+**Zweck:** Dokumentation der Identität, der zentralen Vision und der verbindlichen Designprinzipien von ECHOES.
 
 ---
 
-## 1. Vision and identity
+## 1. Vision und Identität
 
-ECHOES is a visually ambitious, cosmic **Incremental Sandbox Simulation**.
+ECHOES ist eine grafisch anspruchsvolle, kosmische **Incremental-Sandbox-Simulation**.
 
-The player begins in absolute emptiness and creates a universe from an original impulse. Through frequencies, resonance, energy, matter and consciousness, new forms of existence emerge.
+Der Spieler beginnt in absoluter Leere und erschafft aus einem ursprünglichen Impuls ein eigenes Universum. Durch Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entstehen neue Formen der Existenz.
 
-The universe does not develop exclusively in response to direct player input. It reacts to the conditions the player establishes, develops its own processes and generates new phenomena.
+Das Universum entwickelt sich nicht ausschließlich als Reaktion auf direkte Eingaben des Spielers. Es reagiert auf die geschaffenen Bedingungen, entwickelt eigene Prozesse und bringt neue Phänomene hervor.
 
-The player is not a conventional builder. The player is a creative presence that influences the fundamental properties of existence.
+Der Spieler ist kein klassischer Baumeister, sondern eine schöpferische Präsenz, die die fundamentalen Eigenschaften der Existenz beeinflusst.
 
-**ECHOES has no predefined play path and no fixed final destination. Every universe can develop its own history.**
+**ECHOES besitzt keinen vorgeschriebenen Spielweg und kein festgelegtes Endziel. Jedes Universum kann seine eigene Entwicklungsgeschichte hervorbringen.**
 
-### 1.1 Guiding statement
+### 1.1 Leitgedanke
 
-> We do not simply create a universe. We discover what a universe can be.
+> Wir erschaffen nicht einfach ein Universum. Wir entdecken, was ein Universum überhaupt sein kann.
 
-### 1.2 Player fantasy
+### 1.2 Spielerfantasie
 
-The player should experience:
+Der Spieler soll erleben:
 
-- Bringing something into existence from absolute nothingness.
-- Discovering the fundamental properties of their universe.
-- Experimenting with cosmic forces.
-- Bringing forth unknown resources and phenomena.
-- Observing the development of a living universe.
-- Continuously changing and refining their creations.
-- Eventually watching a universe that exists and evolves largely on its own.
-
----
-
-## 2. Genre and game character
-
-**Primary genre:** Incremental Sandbox Simulation
-
-**Complementary elements:**
-
-- Cosmic Creation Simulation
-- Emergent Systems
-- Experimentation and Discovery
-- Autonomous Evolution
-- Abstract Strategy
-- Simulation and Exploration
-
-ECHOES combines active experimentation with long-term autonomous development.
-
-It is neither a conventional idle clicker nor a traditional building or tycoon game.
-
-### 2.1 Core principles
-
-- No predefined building plots.
-- No conventional buildings or factories.
-- No fixed production chains.
-- No linear progression structure.
-- No mandatory play order.
-- No artificially restricted building areas.
-- No prescribed universe shape.
-- No conventional win condition.
-
-The player creates, experiments, influences and observes.
+- Aus absoluter Nichtsheit etwas entstehen zu lassen.
+- Die fundamentalen Eigenschaften seines Universums zu entdecken.
+- Mit kosmischen Kräften zu experimentieren.
+- Unbekannte Ressourcen und Phänomene hervorzubringen.
+- Die Entwicklung eines lebendigen Universums zu beobachten.
+- Die eigenen Schöpfungen immer weiter zu verändern und zu verfeinern.
+- Irgendwann ein Universum zu betrachten, das weitgehend eigenständig existiert und sich entwickelt.
 
 ---
 
-## 3. The world — an open-ended space of creation
+## 2. Genre und Spielcharakter
 
-The game begins in an empty cosmic space.
+**Hauptgenre:** Incremental-Sandbox-Simulation
 
-This space is not a conventional map made of plots, building areas or predefined regions. It is the spatial environment in which phenomena and structures can emerge freely.
+**Ergänzende Elemente:**
 
-### 3.1 Free spatial creation
+- Kosmische Schöpfungssimulation
+- Emergente Systeme
+- Experimentieren und Entdecken
+- Autonome Evolution
+- Abstrakte Strategie
+- Simulation und Erkundung
 
-- Phenomena can, in principle, be created and positioned anywhere.
-- Position, distance and orientation can affect interactions.
-- Phenomena can move, change, grow and interact with each other.
-- Spatial relationships can enable synergies and new developments.
-- There are no conventional building-plot restrictions.
+ECHOES verbindet aktives Experimentieren mit langfristiger, autonomer Entwicklung.
 
-### 3.2 Cosmic influence regions — Domains
+Es ist weder ein gewöhnlicher Idle-Clicker noch ein traditionelles Aufbau- oder Tycoon-Spiel.
 
-Domains are not plots or construction zones.
+### 2.1 Grundprinzipien
 
-They describe areas of the universe characterized by particular properties and phenomena.
+- Keine vorgegebenen Bauplätze.
+- Keine klassischen Gebäude oder Fabriken.
+- Keine starren Produktionsketten.
+- Keine lineare Fortschrittsstruktur.
+- Keine verpflichtende Spielreihenfolge.
+- Keine künstlich begrenzten Bauflächen.
+- Keine vorgeschriebene Form des Universums.
+- Keine klassische Siegbedingung.
 
-Examples:
+Der Spieler erschafft, experimentiert, beeinflusst und beobachtet.
 
-- Resonance Domains
-- Matter Domains
-- Stellar Domains
-- Life Domains
-- Consciousness Domains
+---
 
-Domains can:
+## 3. Die Welt – ein grenzenloser Schöpfungsraum
 
-- Emerge naturally.
-- Be influenced by the player.
-- Overlap.
-- Merge.
-- Influence one another.
-- Develop new properties.
+Das Spiel beginnt in einem leeren kosmischen Raum.
 
-A player does not need to create a Domain before creating something within that space.
+Dieser Raum ist keine klassische Karte mit Grundstücken, Bauflächen oder vorgegebenen Regionen. Er bildet den räumlichen Spielraum, in dem Phänomene und Strukturen frei entstehen können.
+
+### 3.1 Freie räumliche Gestaltung
+
+- Phänomene können grundsätzlich überall erschaffen und positioniert werden.
+- Position, Entfernung und Ausrichtung können Auswirkungen auf Wechselwirkungen haben.
+- Phänomene können sich bewegen, verändern, wachsen und miteinander interagieren.
+- Räumliche Beziehungen können Synergien und neue Entwicklungen ermöglichen.
+- Es gibt keine konventionellen Bauplatzbeschränkungen.
+
+### 3.2 Kosmische Einflussbereiche – Domains
+
+Domains sind keine Grundstücke oder Bauzonen.
+
+Sie beschreiben Bereiche des Universums, die durch bestimmte Eigenschaften und Phänomene geprägt werden.
+
+Beispiele:
+
+- Resonanz-Domains
+- Materie-Domains
+- Stellar-Domains
+- Lebens-Domains
+- Bewusstseins-Domains
+
+Domains können:
+
+- Auf natürliche Weise entstehen.
+- Vom Spieler beeinflusst werden.
+- Sich überlagern.
+- Zusammenwachsen.
+- Sich gegenseitig beeinflussen.
+- Neue Eigenschaften entwickeln.
+
+Der Spieler muss keine Domain erschaffen, bevor er innerhalb dieses Raums etwas anderes erschaffen kann.
 
 ### 3.3 Realms
 
-Realms are distinct cosmic spaces or dimensions.
+Realms sind eigenständige kosmische Räume oder Dimensionen.
 
-They may have different laws of nature, environmental conditions, resources and developmental possibilities. They expand the universe without functioning as isolated mini-games.
+Sie können andere Naturgesetze, Umgebungsbedingungen, Ressourcen und Entwicklungsmöglichkeiten besitzen. Sie erweitern das Universum, ohne als voneinander isolierte Minispiele zu funktionieren.
 
 ---
 
-## 4. The fundamental properties of existence
+## 4. Die fundamentalen Eigenschaften der Existenz
 
-ECHOES does not rely on a rigid list of conventional resources. Its foundation consists of fundamental properties and elements whose interactions can create new resources and manifestations.
+ECHOES basiert nicht auf einer starren Liste klassischer Ressourcen. Seine Grundlage bilden fundamentale Eigenschaften und Elemente, aus deren Wechselwirkungen neue Ressourcen und Erscheinungsformen entstehen können.
 
-### 4.1 The six foundations
+### 4.1 Die sechs Grundlagen
 
-| Element | Meaning | Conceptual role |
+| Element | Bedeutung | Konzeptionelle Rolle |
 |---|---|---|
-| Echo | Original impulse and starting point | Foundational element and initial resource |
-| Frequency | Individual oscillation and characteristic | Property and experimental parameter |
-| Resonance | Interaction between frequencies | Process/state and potentially measurable resource |
-| Energy | Potential for change and development | Development resource |
-| Matter | Condensed existence | Existence and development resource |
-| Consciousness | Complex organization and autonomous development | Advanced state and potentially valuable resource |
+| Echo | Ursprünglicher Impuls und Ausgangspunkt | Fundamentales Element und anfängliche Ressource |
+| Frequenz | Individuelle Schwingung und charakteristische Eigenschaft | Eigenschaft und experimenteller Parameter |
+| Resonanz | Wechselwirkung zwischen Frequenzen | Prozess/Zustand und möglicherweise messbare Ressource |
+| Energie | Potenzial für Veränderung und Entwicklung | Entwicklungsressource |
+| Materie | Verdichtete Existenz | Existenz- und Entwicklungsressource |
+| Bewusstsein | Komplexe Organisation und eigenständige Entwicklung | Fortgeschrittener Zustand und potenziell wertvolle Ressource |
 
 #### Echo
 
-The original impulse from which the first developments arise.
+Der ursprüngliche Impuls, aus dem die ersten Entwicklungen hervorgehen.
 
-Each Echo has individual properties and can serve as the starting point for further developments.
+Jedes Echo besitzt individuelle Eigenschaften und kann als Ausgangspunkt weiterer Entwicklungen dienen.
 
-#### Frequency
+#### Frequenz
 
-The characteristic oscillation of an Echo or phenomenon.
+Die charakteristische Schwingung eines Echos oder Phänomens.
 
-Frequencies are properties and experimental parameters, not ordinary resources.
+Frequenzen sind Eigenschaften und experimentelle Parameter, keine gewöhnlichen Ressourcen.
 
-#### Resonance
+#### Resonanz
 
-The interaction between frequencies.
+Die Wechselwirkung zwischen Frequenzen.
 
-Resonance can amplify, alter or destabilize existing properties, or produce new patterns.
+Resonanz kann bestehende Eigenschaften verstärken, verändern oder destabilisieren sowie neue Muster hervorbringen.
 
-#### Energy
+#### Energie
 
-The potential for changes, transformations and developmental processes.
+Das Potenzial für Veränderungen, Transformationen und Entwicklungsprozesse.
 
-#### Matter
+#### Materie
 
-Condensed existence from which more complex cosmic structures and further phenomena can emerge.
+Verdichtete Existenz, aus der komplexere kosmische Strukturen und weitere Phänomene entstehen können.
 
-#### Consciousness
+#### Bewusstsein
 
-A higher form of organized existence.
+Eine höher entwickelte Form organisierter Existenz.
 
-Consciousness can process information, influence resonance and enable autonomous development.
+Bewusstsein kann Informationen verarbeiten, Resonanzen beeinflussen und eigenständige Entwicklungen ermöglichen.
 
-### 4.2 No linear production chain
+### 4.2 Keine lineare Produktionskette
 
-The six foundations do not form a rigid sequence. Their interactions can be reciprocal.
+Die sechs Grundlagen bilden keine starre Abfolge. Ihre Wechselwirkungen können in beide Richtungen stattfinden.
 
-Examples:
+Beispiele:
 
-- Matter can generate energy.
-- Energy can alter matter.
-- Consciousness can influence resonance patterns.
-- Resonance can produce new forms of energy.
-- Frequencies can change through interactions.
+- Materie kann Energie erzeugen.
+- Energie kann Materie verändern.
+- Bewusstsein kann Resonanzmuster beeinflussen.
+- Resonanz kann neue Energieformen hervorbringen.
+- Frequenzen können sich durch Wechselwirkungen verändern.
 
-The universe is an interconnected system, not a production line.
+Das Universum ist ein zusammenhängendes System und keine Produktionsstraße.
 
 ---
 
-## 5. The dynamic resource system
+## 5. Das dynamische Ressourcensystem
 
-A defining property of ECHOES is the possibility for new resources to emerge dynamically.
+Eine der wichtigsten Eigenschaften von ECHOES ist die Möglichkeit, Ressourcen dynamisch entstehen zu lassen.
 
-### 5.1 Individual Echo properties
+### 5.1 Individuelle Echo-Eigenschaften
 
-Each Echo can have different properties, including:
+Jedes Echo kann unterschiedliche Eigenschaften besitzen, darunter:
 
-- Frequency
+- Frequenz
 - Amplitude
 - Phase
-- Stability
-- Resonance compatibility
-- Further properties discovered later
+- Stabilität
+- Resonanzfähigkeit
+- Weitere Eigenschaften, die später entdeckt werden
 
-These properties influence how an Echo interacts with other elements.
+Diese Eigenschaften beeinflussen, wie ein Echo mit anderen Elementen interagiert.
 
-### 5.2 Derived resources
+### 5.2 Abgeleitete Ressourcen
 
-Interactions can produce entirely new resources.
+Durch Wechselwirkungen können vollkommen neue Ressourcen entstehen.
 
-Examples:
+Beispiele:
 
-- Particular frequency combinations create new energetic states.
-- Harmonic resonance can produce special energy forms.
-- Resonance condensation can create new material properties.
-- Complex interactions can bring forth previously unknown substances.
+- Bestimmte Frequenzkombinationen erzeugen neue energetische Zustände.
+- Harmonische Resonanzen können besondere Energieformen hervorbringen.
+- Resonanzverdichtung kann neue Materieeigenschaften erzeugen.
+- Komplexe Wechselwirkungen können bislang unbekannte Substanzen hervorbringen.
 
-Resources do not need to be completely predefined.
+Ressourcen müssen nicht von Anfang an vollständig definiert sein.
 
-The system should classify new resources according to their properties and gameplay significance.
+Das System soll neue Ressourcen anhand ihrer Eigenschaften und ihrer spielmechanischen Bedeutung klassifizieren können.
 
-### 5.3 Resource categories
+### 5.3 Ressourcenkategorien
 
-1. Fundamental existence resources.
-2. Derived resources.
-3. Rare phenomenon essences.
+1. Grundlegende Existenzressourcen.
+2. Abgeleitete Ressourcen.
+3. Seltene Phänomen-Essenzen.
 
-Not every property is a resource. Not every interaction creates a new resource.
+Nicht jede Eigenschaft ist eine Ressource. Nicht jede Wechselwirkung erzeugt eine neue Ressource.
 
-The system should support great variety without overwhelming the player with unnecessary resource management.
+Das System soll eine große Vielfalt ermöglichen, ohne den Spieler mit unnötiger Ressourcenverwaltung zu überfordern.
 
-### 5.4 Classification principle
+### 5.4 Prinzip der Klassifizierung
 
-The theoretical variety of possible resources can be enormous, but the player should only need to manage distinctions that have meaningful gameplay consequences.
+Die theoretische Vielfalt möglicher Ressourcen kann enorm sein. Der Spieler soll jedoch nur solche Unterschiede verwalten müssen, die spielmechanisch tatsächlich relevant sind.
 
-Similar resource profiles do not automatically need separate resource types. A new resource identity or discovery should be presented when its properties or behavior are meaningfully distinct.
-
----
-
-## 6. Phenomena — manifestations of existence
-
-Phenomena are the visible and interactive manifestations of fundamental elements and their interactions.
-
-They are the actual constituents of the living universe.
-
-Examples include:
-
-- Resonance vortices
-- Frequency fields
-- Matter clouds
-- Crystal formations
-- Stars
-- Gravitational phenomena
-- Life forms
-- Consciousness forms
-- Unknown cosmic anomalies
-
-Phenomena can:
-
-- Generate energy.
-- Produce resources.
-- Influence frequencies.
-- Create resonance.
-- Transform matter.
-- Influence other phenomena.
-- Evolve autonomously.
-- Give rise to new phenomena.
-
-### 6.1 Phenomenon essences
-
-Extraordinary phenomena can yield rare and valuable essences.
-
-These are not ordinary resources. They are special development catalysts.
-
-Potential uses:
-
-- Unlocking new phenomenon classes.
-- Enabling exceptional developments.
-- Creating extraordinary cosmic properties.
-- Discovering or influencing new laws of nature.
-- Enabling unique interactions.
-- Triggering exceptional developments.
-
-A phenomenon does not necessarily need to be consumed to make use of its essence.
-
-Essence extraction should be a deliberate decision and should not automatically destroy a valuable creation.
-
-### 6.2 Phenomenon versus essence
-
-A phenomenon is a manifestation that can remain in and continue to influence the universe. Its essence is a distinct, potentially limited resource derived from that phenomenon or from an exceptional event involving it.
-
-This distinction is important: the world itself should remain meaningful, not become a collection of disposable resource nodes.
+Ähnliche Ressourcenprofile benötigen nicht automatisch eigene Ressourcentypen. Eine neue Ressourcenidentität oder Entdeckung sollte dann entstehen, wenn sich Eigenschaften oder Verhalten bedeutend unterscheiden.
 
 ---
 
-## 7. Creation and player interaction
+## 6. Phänomene – Manifestationen der Existenz
 
-The player has an abstract creative presence. There is no conventional player character.
+Phänomene sind die sichtbaren und interaktiven Manifestationen fundamentaler Elemente und ihrer Wechselwirkungen.
 
-Interaction happens directly with the universe and through a contextual interface.
+Sie bilden die eigentlichen Bestandteile des lebendigen Universums.
 
-### 7.1 Direct creation
+Beispiele:
 
-- Create phenomena.
-- Position phenomena.
-- Modify phenomena.
-- Transfer energy.
-- Combine elements.
-- Establish connections.
-- Influence developments.
-- Accelerate or stabilize processes.
+- Resonanzwirbel
+- Frequenzfelder
+- Materiewolken
+- Kristallformationen
+- Sterne
+- Gravitationsphänomene
+- Lebensformen
+- Bewusstseinsformen
+- Unbekannte kosmische Anomalien
 
-### 7.2 Indirect creation
+Phänomene können:
 
-The player can define conditions under which the universe reacts autonomously.
+- Energie erzeugen.
+- Ressourcen hervorbringen.
+- Frequenzen beeinflussen.
+- Resonanzen erzeugen.
+- Materie verändern.
+- Andere Phänomene beeinflussen.
+- Sich autonom entwickeln.
+- Neue Phänomene hervorbringen.
 
-Examples:
+### 6.1 Phänomen-Essenzen
 
-- Influence frequency ranges.
-- Define resonance conditions.
-- Modify cosmic laws.
-- Influence developmental conditions.
-- Prioritize or constrain processes.
+Außergewöhnliche Phänomene können seltene und wertvolle Essenzen hervorbringen.
 
-### 7.3 Universal Interface
+Diese sind keine gewöhnlichen Ressourcen, sondern besondere Entwicklungskatalysatoren.
 
-The interface should be contextual and as unobtrusive as possible.
+Mögliche Verwendungszwecke:
 
-Potential primary areas:
+- Neue Phänomenklassen freischalten.
+- Außergewöhnliche Entwicklungen ermöglichen.
+- Besondere kosmische Eigenschaften erschaffen.
+- Neue Naturgesetze entdecken oder beeinflussen.
+- Einzigartige Wechselwirkungen ermöglichen.
+- Außergewöhnliche Entwicklungen auslösen.
 
-- Creation
-- Frequencies
-- Laws
+Ein Phänomen muss nicht zwangsläufig verbraucht werden, um seine Essenz nutzen zu können.
+
+Die Gewinnung von Essenzen soll eine bewusste Entscheidung sein und nicht automatisch eine wertvolle Schöpfung zerstören.
+
+### 6.2 Phänomen und Essenz – eine wichtige Unterscheidung
+
+Ein Phänomen ist eine Manifestation, die im Universum bestehen bleiben und es weiterhin beeinflussen kann. Seine Essenz ist eine eigenständige, möglicherweise begrenzte Ressource, die aus diesem Phänomen oder einem außergewöhnlichen Ereignis im Zusammenhang mit ihm gewonnen wird.
+
+Diese Unterscheidung ist wichtig: Die Welt selbst soll Bedeutung behalten und nicht zu einer Ansammlung austauschbarer Ressourcenvorkommen werden.
+
+---
+
+## 7. Schöpfung und Spielerinteraktion
+
+Der Spieler besitzt eine abstrakte schöpferische Präsenz. Es gibt keinen klassischen Spielercharakter.
+
+Die Interaktion erfolgt direkt mit dem Universum und über eine kontextabhängige Benutzeroberfläche.
+
+### 7.1 Direkte Schöpfung
+
+- Phänomene erschaffen.
+- Phänomene positionieren.
+- Phänomene verändern.
+- Energie übertragen.
+- Elemente kombinieren.
+- Verbindungen herstellen.
+- Entwicklungen beeinflussen.
+- Prozesse beschleunigen oder stabilisieren.
+
+### 7.2 Indirekte Schöpfung
+
+Der Spieler kann Bedingungen definieren, unter denen das Universum eigenständig reagiert.
+
+Beispiele:
+
+- Frequenzbereiche beeinflussen.
+- Resonanzbedingungen festlegen.
+- Kosmische Gesetze verändern.
+- Entwicklungsbedingungen beeinflussen.
+- Prozesse priorisieren oder begrenzen.
+
+### 7.3 Universelle Benutzeroberfläche
+
+Die Benutzeroberfläche soll kontextabhängig und möglichst unaufdringlich sein.
+
+Mögliche Hauptbereiche:
+
+- Schöpfung
+- Frequenzen
+- Gesetze
 - Evolution
-- Discoveries
-- Universe
+- Entdeckungen
+- Universum
 
-The 3D world remains the center of the experience.
-
----
-
-## 8. The living universe
-
-The universe evolves autonomously.
-
-It should not merely respond to individual clicks. It should generate new developments from its own conditions.
-
-### 8.1 Emergent evolution
-
-Phenomena can:
-
-- Change.
-- Develop new properties.
-- Influence other phenomena.
-- Reveal new interactions.
-- Give rise to more complex systems.
-
-Outcomes must arise from understandable rules.
-
-Randomness may create variety, but it must not produce arbitrary or inexplicable results.
-
-### 8.2 Player influence
-
-The player can:
-
-- Accelerate important processes.
-- Slow them down.
-- Stabilize them.
-- Redirect them.
-- Constrain them.
-- Pause them.
-
-Autonomy should relieve the player, not make the player irrelevant.
-
-### 8.3 Protection of creations
-
-- Existing progress must not be destroyed uncontrollably.
-- Resources must not disappear unpredictably.
-- Instability must be communicated clearly.
-- Critical processes must remain influenceable.
-- Mistakes may have consequences, but should not cause disproportionate losses.
+Die 3D-Welt bleibt das Zentrum des Spielerlebnisses.
 
 ---
 
-## 9. Synergies and interactions
+## 8. Das lebendige Universum
 
-The spatial and energetic relationships between phenomena are a central part of the game.
+Das Universum entwickelt sich autonom.
 
-### 9.1 Local synergies
+Es soll nicht nur auf einzelne Klicks reagieren, sondern aus seinen eigenen Bedingungen heraus neue Entwicklungen hervorbringen.
 
-Phenomena within an area influence each other.
+### 8.1 Emergente Evolution
 
-Conceptual examples:
+Phänomene können:
 
-- Resonance and matter improve matter condensation.
-- Stellar energy and matter influence cosmic processes.
-- Resonance and life can support the development of complex life forms.
+- Sich verändern.
+- Neue Eigenschaften entwickeln.
+- Andere Phänomene beeinflussen.
+- Neue Wechselwirkungen offenbaren.
+- Komplexere Systeme hervorbringen.
 
-### 9.2 Global synergies
+Ergebnisse müssen aus nachvollziehbaren Regeln entstehen.
 
-Distant phenomena can also interact.
+Zufall darf Vielfalt erzeugen, aber keine willkürlichen oder unerklärlichen Ergebnisse.
 
-Connections and resonance relationships may form across larger distances.
+### 8.2 Einfluss des Spielers
 
-### 9.3 Discoveries
+Der Spieler kann wichtige Prozesse:
 
-Synergies may be:
+- Beschleunigen.
+- Verlangsamen.
+- Stabilisieren.
+- Umlenken.
+- Begrenzen.
+- Pausieren.
 
-- Known.
-- Discovered through experimentation.
-- Created under rare conditions.
-- Hidden until particular configurations are reached.
+Autonomie soll den Spieler entlasten und nicht überflüssig machen.
 
-Position, distance, orientation, frequency compatibility and cosmic laws may influence outcomes.
+### 8.3 Schutz der Schöpfungen
 
----
-
-## 10. Progression and epochs
-
-ECHOES has a developmental history, but no prescribed play path.
-
-Epochs describe the increasing complexity and possibilities of the universe.
-
-The six planned epochs are:
-
-1. The Silence
-2. The Awakening
-3. The Formation
-4. The Genesis
-5. The Consciousness
-6. The Beyond
-
-Epochs should introduce new possibilities and visibly transform the universe.
-
-They do not replace previous systems. Earlier resources and phenomena should retain relevance in later stages.
-
-### 10.1 Long-term development
-
-Potential long-term elements:
-
-- New fundamental properties.
-- More complex phenomena.
-- New laws of nature.
-- Unknown cosmic regions.
-- Rare essences.
-- New dimensions.
-- Universe-spanning developments.
-
-A possible prestige mechanic using a resource called **Primordial Essence** is envisioned, but its details are not yet finalized.
+- Bestehender Fortschritt darf nicht unkontrolliert zerstört werden.
+- Ressourcen dürfen nicht unvorhersehbar verschwinden.
+- Instabilitäten müssen verständlich kommuniziert werden.
+- Kritische Prozesse müssen beeinflussbar bleiben.
+- Fehlentscheidungen dürfen Konsequenzen haben, aber keine unverhältnismäßigen Verluste verursachen.
 
 ---
 
-## 11. Pacing and motivation
+## 9. Synergien und Wechselwirkungen
 
-ECHOES should be engaging in short sessions and motivating over the long term.
+Die räumlichen und energetischen Beziehungen zwischen Phänomenen sind ein zentraler Bestandteil des Spiels.
 
-### 11.1 Short-term motivation
+### 9.1 Lokale Synergien
 
-- Small discoveries.
-- Visible changes.
-- New frequency combinations.
-- New resonances.
-- Unexpected phenomena.
-- Interesting experiments.
+Phänomene innerhalb eines Bereichs beeinflussen sich gegenseitig.
 
-### 11.2 Long-term motivation
+Konzeptionelle Beispiele:
 
-- More complex interactions.
-- New cosmic properties.
-- Rare phenomena.
-- Individual universe development.
-- New epochs and Realms.
-- Continuously expanding experimentation possibilities.
+- Resonanz und Materie verbessern die Materieverdichtung.
+- Stellarenergie und Materie beeinflussen kosmische Prozesse.
+- Resonanz und Leben können die Entwicklung komplexer Lebensformen fördern.
 
-### 11.3 No predefined endgame
+### 9.2 Globale Synergien
 
-The game should not have a conventional win condition.
+Auch weit voneinander entfernte Phänomene können miteinander interagieren.
 
-Milestones, challenges and special developmental goals are possible. However, the universe should remain open to further development and change.
+Verbindungen und Resonanzbeziehungen können über größere Entfernungen entstehen.
 
----
+### 9.3 Entdeckungen
 
-## 12. Visual identity
+Synergien können:
 
-ECHOES is a visually ambitious 3D game.
+- Bekannt sein.
+- Durch Experimente entdeckt werden.
+- Unter seltenen Bedingungen entstehen.
+- Bis zum Erreichen bestimmter Konfigurationen verborgen bleiben.
 
-The world is not merely a backdrop behind a user interface. It is the actual space in which the game takes place.
-
-### 12.1 Visual direction
-
-- Cosmic.
-- Abstract.
-- Hypnotic.
-- Atmospheric.
-- Organic.
-- Detailed.
-- Cinematic.
-
-### 12.2 Visual presentation
-
-Intended visual techniques include:
-
-- Volumetric lighting.
-- Particle systems.
-- Dynamic materials.
-- Luminous energy forms.
-- Organic and crystalline geometry.
-- Dynamic lighting and color effects.
-- Visible energy and resonance streams.
-- High-quality camera and zoom controls.
-
-The presentation must remain performant as the universe grows.
+Position, Entfernung, Ausrichtung, Frequenzkompatibilität und kosmische Gesetze können die Ergebnisse beeinflussen.
 
 ---
 
-## 13. Core design rules
+## 10. Fortschritt und Epochen
 
-All future systems should follow these principles:
+ECHOES besitzt eine Entwicklungsgeschichte, aber keinen vorgeschriebenen Spielweg.
 
-1. **Freedom:** Avoid unnecessary artificial restrictions on creation.
-2. **Emergence:** Complexity arises from the interaction of simple rules.
-3. **Discovery:** New possibilities should emerge through experimentation.
-4. **Autonomy:** The universe develops independently.
-5. **Understandability:** Interactions must be understandable and reproducible.
-6. **Persistence:** Progress must not be lost arbitrarily.
-7. **Aesthetics:** Development must be visible and experiential.
-8. **Scalability:** New phenomena and systems must be modularly extensible.
-9. **Accessibility:** Complexity should arise from combinations, not unnecessary micromanagement.
-10. **Openness:** The game must not prescribe one correct path.
+Die Epochen beschreiben die zunehmende Komplexität und die Möglichkeiten des Universums.
 
----
+Die sechs vorgesehenen Epochen:
 
-## 14. What ECHOES explicitly is not
+1. The Silence – Das Schweigen
+2. The Awakening – Das Erwachen
+3. The Formation – Die Formung
+4. The Genesis – Die Genesis
+5. The Consciousness – Das Bewusstsein
+6. The Beyond – Das Jenseits
 
-- Not a conventional city builder.
-- Not a factory or production-chain game.
-- Not a conventional idle clicker.
-- Not a traditional tycoon game.
-- Not a game with fixed plots or building slots.
-- Not a linear technology-tree game.
-- Not pure resource management.
-- Not a static 3D backdrop with an ordinary interface.
-- Not a game whose entire purpose is reaching a predetermined endpoint.
+Epochen sollen neue Möglichkeiten eröffnen und das Universum sichtbar verändern.
 
----
+Sie ersetzen keine vorherigen Systeme. Frühere Ressourcen und Phänomene sollen auch in späteren Entwicklungsphasen relevant bleiben.
 
-## 15. Central design philosophy
+### 10.1 Langfristige Entwicklung
 
-ECHOES is built around a simple but far-reaching idea:
+Mögliche langfristige Elemente:
 
-> **We do not simply create resources. We create the conditions under which new forms of existence become possible.**
+- Neue fundamentale Eigenschaften.
+- Komplexere Phänomene.
+- Neue Naturgesetze.
+- Unbekannte kosmische Bereiche.
+- Seltene Essenzen.
+- Neue Dimensionen.
+- Universumsübergreifende Entwicklungen.
 
-The player should not merely see progress.
-
-The player should understand, discover and experience how a single impulse gives rise to a complex, autonomous universe.
-
-**Every universe is a story of its own creation.**
+Eine mögliche Prestige-Mechanik mit einer Ressource namens **Ur-Essenz (Primordial Essence)** ist vorgesehen, aber noch nicht abschließend definiert.
 
 ---
 
-## 16. Foundational system map
+## 11. Spieltempo und Motivation
 
-The current concept can be grouped into four major interconnected systems. This is a conceptual organization, not yet a finalized technical architecture.
+ECHOES soll sowohl in kurzen Spielsitzungen fesseln als auch langfristig motivieren.
 
-### 16.1 Existence System
+### 11.1 Kurzzeitmotivation
 
-Echoes, frequencies, resonance, properties and resources.
+- Kleine Entdeckungen.
+- Sichtbare Veränderungen.
+- Neue Frequenzkombinationen.
+- Neue Resonanzen.
+- Unerwartete Phänomene.
+- Interessante Experimente.
 
-### 16.2 Phenomena System
+### 11.2 Langzeitmotivation
 
-Emergence, behavior, interactions and evolution of phenomena.
+- Komplexere Wechselwirkungen.
+- Neue kosmische Eigenschaften.
+- Seltene Phänomene.
+- Individuelle Universumsentwicklung.
+- Neue Epochen und Realms.
+- Ständig wachsende Experimentiermöglichkeiten.
 
-### 16.3 Universe System
+### 11.3 Kein vorgeschriebenes Endgame
 
-Spatial structure, Domains, Realms, laws of nature and autonomous development.
+Das Spiel soll keine klassische Siegbedingung besitzen.
 
-### 16.4 Creation and Discovery System
-
-Player interaction, experimentation, discoveries and long-term development.
-
----
-
-## 17. Open design questions
-
-The following points are intentionally not finalized by this foundation document. They require dedicated design work.
-
-- Exact mathematical model and generation rules for Echo properties.
-- Resource identity, classification, storage and presentation.
-- Rules for resonance, dissonance and transformation.
-- Exact phenomenon lifecycle and essence extraction mechanics.
-- Spatial simulation, distances and global interactions.
-- Domain emergence and Realm transitions.
-- Detailed epoch progression and unlock conditions.
-- Offline progression and simulation catch-up.
-- Prestige and universe reset mechanics.
-- First-session experience and tutorial design.
-- Detailed UI/UX and accessibility.
-- Technical architecture, simulation scale and performance budgets.
-- Save system and compatibility strategy.
-
-These questions must be resolved without compromising the identity and principles defined above.
+Meilensteine, Herausforderungen und besondere Entwicklungsziele sind möglich. Das Universum soll jedoch grundsätzlich weiterentwickelt und verändert werden können.
 
 ---
 
-## 18. Immediate next design milestone
+## 12. Visuelle Identität
 
-**The Silence → The Awakening**
+ECHOES ist ein grafisch anspruchsvolles 3D-Spiel.
 
-The next design task is to define the first 10–15 minutes of play:
+Die Welt ist nicht bloß eine Kulisse hinter einer Benutzeroberfläche. Sie ist der eigentliche Spielraum.
 
-- What does the player see on first launch?
-- How does the first Echo come into existence?
-- How does the player discover its frequency?
-- How does the first resonance occur?
-- When does the first true phenomenon emerge?
-- At what point does the universe begin to react autonomously?
+### 12.1 Visuelle Leitlinien
 
-The goal is to make the opening feel like the birth of a universe, not like a conventional click-through tutorial.
+- Kosmisch.
+- Abstrakt.
+- Hypnotisch.
+- Atmosphärisch.
+- Organisch.
+- Detailreich.
+- Filmisch.
+
+### 12.2 Visuelle Darstellung
+
+Vorgesehene visuelle Techniken:
+
+- Volumetrische Beleuchtung.
+- Partikelsysteme.
+- Dynamische Materialien.
+- Leuchtende Energieformen.
+- Organische und kristalline Geometrien.
+- Dynamische Licht- und Farbeffekte.
+- Sichtbare Energie- und Resonanzströme.
+- Hochwertige Kamera- und Zoomsteuerung.
+
+Die Darstellung muss auch bei wachsenden Universen performant bleiben.
 
 ---
 
-*End of Foundational Game Design Charter.*
+## 13. Zentrale Designregeln
+
+Alle zukünftigen Systeme müssen diesen Prinzipien folgen:
+
+1. **Freiheit:** Keine unnötigen künstlichen Einschränkungen der Schöpfung.
+2. **Emergenz:** Komplexität entsteht aus dem Zusammenspiel einfacher Regeln.
+3. **Entdeckung:** Neue Möglichkeiten sollen durch Experimente entstehen.
+4. **Autonomie:** Das Universum entwickelt sich eigenständig.
+5. **Nachvollziehbarkeit:** Wechselwirkungen müssen verständlich und reproduzierbar sein.
+6. **Beständigkeit:** Fortschritt darf nicht willkürlich verloren gehen.
+7. **Ästhetik:** Entwicklung muss sichtbar und erlebbar sein.
+8. **Skalierbarkeit:** Neue Phänomene und Systeme müssen modular ergänzt werden können.
+9. **Zugänglichkeit:** Komplexität soll aus Kombinationen entstehen, nicht aus unnötigem Mikromanagement.
+10. **Offenheit:** Das Spiel schreibt dem Spieler keinen einzigen richtigen Weg vor.
+
+---
+
+## 14. Was ECHOES ausdrücklich nicht sein soll
+
+- Kein klassischer Städtebausimulator.
+- Kein Fabrik- oder Produktionsketten-Spiel.
+- Kein gewöhnlicher Idle-Clicker.
+- Kein traditionelles Tycoon-Spiel.
+- Kein Spiel mit festen Grundstücken oder Bauplätzen.
+- Kein lineares Technologiebaum-Spiel.
+- Keine reine Ressourcenverwaltung.
+- Keine statische 3D-Kulisse mit gewöhnlicher Benutzeroberfläche.
+- Kein Spiel, dessen gesamter Sinn darin besteht, einen vorgegebenen Endpunkt zu erreichen.
+
+---
+
+## 15. Zentrale Designphilosophie
+
+ECHOES basiert auf einem einfachen, aber weitreichenden Gedanken:
+
+> **Wir erschaffen nicht einfach Ressourcen. Wir erschaffen die Bedingungen, unter denen neue Formen der Existenz möglich werden.**
+
+Der Spieler soll nicht nur Fortschritt sehen.
+
+Er soll verstehen, entdecken und erleben, wie aus einem einzigen Impuls ein komplexes, autonomes Universum entsteht.
+
+**Jedes Universum ist eine Geschichte seiner eigenen Entstehung.**
+
+---
+
+## 16. Übersicht der grundlegenden Systeme
+
+Das aktuelle Konzept lässt sich in vier große, miteinander verbundene Systeme gliedern. Diese Einteilung ist konzeptionell und noch keine endgültige technische Architektur.
+
+### 16.1 Existenzsystem
+
+Echos, Frequenzen, Resonanzen, Eigenschaften und Ressourcen.
+
+### 16.2 Phänomensystem
+
+Entstehung, Verhalten, Wechselwirkungen und Evolution von Phänomenen.
+
+### 16.3 Universumssystem
+
+Räumliche Struktur, Domains, Realms, Naturgesetze und autonome Entwicklung.
+
+### 16.4 Schöpfungs- und Entdeckungssystem
+
+Spielerinteraktion, Experimente, Entdeckungen und langfristige Entwicklung.
+
+---
+
+## 17. Offene Designfragen
+
+Die folgenden Punkte sind durch dieses Fundament bewusst noch nicht abschließend festgelegt. Sie benötigen eine eigene Ausarbeitung.
+
+- Exaktes mathematisches Modell und Generierungsregeln für Echo-Eigenschaften.
+- Ressourcenidentität, Klassifizierung, Speicherung und Darstellung.
+- Regeln für Resonanz, Dissonanz und Transformation.
+- Exakter Lebenszyklus von Phänomenen und Mechanik zur Essenzgewinnung.
+- Räumliche Simulation, Entfernungen und globale Wechselwirkungen.
+- Entstehung von Domains und Übergänge zwischen Realms.
+- Detaillierter Epochenfortschritt und Freischaltbedingungen.
+- Offline-Fortschritt und Nachberechnung der Simulation.
+- Prestige- und Universums-Neustartmechaniken.
+- Spielerlebnis und Tutorial der ersten Sitzung.
+- Detaillierte Benutzeroberfläche, Bedienung und Barrierefreiheit.
+- Technische Architektur, Simulationsumfang und Performance-Budgets.
+- Speichersystem und Strategie zur Abwärtskompatibilität.
+
+Diese Fragen müssen beantwortet werden, ohne die Identität und Prinzipien dieses Fundaments zu beeinträchtigen.
+
+---
+
+## 18. Unmittelbar nächster Design-Meilenstein
+
+**The Silence → The Awakening (Das Schweigen → Das Erwachen)**
+
+Als nächste Designaufgabe werden die ersten 10–15 Spielminuten festgelegt:
+
+- Was sieht der Spieler beim ersten Start?
+- Wie entsteht das allererste Echo?
+- Wie entdeckt der Spieler dessen Frequenz?
+- Wie entsteht die erste Resonanz?
+- Wann erscheint das erste echte Phänomen?
+- Ab welchem Moment beginnt das Universum eigenständig zu reagieren?
+
+Das Ziel ist, den Einstieg wie die Geburt eines Universums wirken zu lassen – nicht wie ein gewöhnliches Tutorial zum Durchklicken.
+
+---
+
+*Ende des grundlegenden Game-Design-Fundaments.*
