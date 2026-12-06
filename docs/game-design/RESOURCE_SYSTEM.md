@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Status:** Arbeitsentwurf – konzeptionelle Grundregeln festgelegt; konkrete Ressourcenkataloge, Zahlenwerte und technische Umsetzung offen  
 **Zuordnung:** Game Design / Simulationssysteme  
-**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENA_SYSTEM.md`  
+**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENON_SYSTEM.md`  
 **Zweck:** Dieses Dokument definiert, was in ECHOES als Ressource gilt, wie Ressourcen entstehen und wirken, wie sie sich von Eigenschaften und Energieflüssen unterscheiden und welche Rolle sie im Spielerlebnis einnehmen.
 
 ---
@@ -163,7 +163,7 @@ Sie sind:
 
 Eine Essenz kann besondere Transformationen oder neue Möglichkeiten ermöglichen. Ihre Gewinnung kann Konsequenzen für das ursprüngliche Phänomen haben.
 
-Die Detailregeln für Phänomen-Essenzen sind in `PHENOMENA_SYSTEM.md` festgelegt. Dieses Dokument beschreibt ihre Einordnung in das übergreifende Ressourcenmodell.
+Die Detailregeln für Phänomen-Essenzen sind in `PHENOMENON_SYSTEM.md` festgelegt. Dieses Dokument beschreibt ihre Einordnung in das übergreifende Ressourcenmodell.
 
 ### 4.4 Autonom erzeugte Ressourcen
 
