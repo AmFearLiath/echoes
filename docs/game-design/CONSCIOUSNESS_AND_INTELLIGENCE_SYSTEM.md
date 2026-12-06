@@ -808,16 +808,9 @@ Das Bewusstseinssystem verwaltet die interne Repräsentation dieser Identität, 
 
 ### 15.6 Ressourcen und Bewusstseinsessenz
 
-Im Systemmodell wurde Bewusstsein sowohl als Entwicklungszustand als auch als mögliche Ressource erwähnt.
+**Festgelegt:** Bewusstsein ist eine Organisations- und Existenzform beziehungsweise ein möglicher Entwicklungszustand, keine Ressource und kein Verbrauchsgegenstand.
 
-Diese Rollen müssen getrennt bleiben:
-
-- Bewusstsein als Organisations- und Existenzzustand.
-- Eine mögliche gewinnbare Essenz oder Ressource, die mit Bewusstseinsphänomenen verbunden ist.
-
-**Vorschlag:** Eine bewusste Existenzform darf nicht automatisch als Ressourcenvorkommen behandelt werden. Eine mögliche Essenz müsste ein eigenständiges, klar definiertes Ergebnis sein. Ihre Gewinnung darf nicht stillschweigend mit der Vernichtung oder Entwertung des Bewusstseins gleichgesetzt werden.
-
-Ob eine solche Ressource überhaupt benötigt wird, bleibt offen.
+Eine mögliche Bewusstseinsessenz wäre davon strikt getrennt zu behandeln. Sie wäre ein eigenständiger Katalysator mit eigener Definition und Herkunft. Ihre Existenz, Gewinnung und spielmechanische Notwendigkeit sind bislang nicht beschlossen und bleiben eine offene Designfrage. Eine bewusste Existenzform darf niemals allein aufgrund ihres Bewusstseins als Ressourcenvorkommen behandelt werden.
 
 ---
 
