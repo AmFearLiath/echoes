@@ -41,6 +41,7 @@ Dieses Dokument definiert eine fachliche Architektur. Es ist noch keine technisc
 - `DEVELOPMENT_STANDARDS.md` definiert verbindliche Entwicklungs- und Architekturgrundsätze.
 - `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md` prüft exemplarisch die Kausalität und Zuständigkeitsgrenzen zwischen Echo, Resonanz, Energiefluss, Phänomenentstehung und Spielerwissen. Es ist ein Validierungsfall, keine zusätzliche Quelle für allgemeine Systemregeln.
 - `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md` prüft einen materiell geprägten Emergenzweg, der ohne starke Resonanzkopplung auskommt. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
+- `SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md` prüft, ob mehrere bereits eigenständige Phänomene gemeinsam eine neue, nicht additive Eigenschaft und gegebenenfalls eine neue Phänomen-Instanz hervorbringen können. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
 
 Dieses Dokument ersetzt keines dieser Fachkonzepte. Es beschreibt, wie sie gemeinsam funktionieren sollen.
 
@@ -617,6 +618,20 @@ Der Ablauf verbindet:
 Der Test belegt nicht, dass Resonanz unwichtig wäre. Er prüft, dass sie nicht zur notwendigen Universalerklärung für jede Emergenz wird. Energie- und Materiebestände bleiben in ihren jeweiligen Fachsystemen bilanziert; Rückkopplung ist keine Selbstversorgung.
 
 Der vollständige Validierungsfall und seine Alternativverläufe stehen in `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md`. Er ergänzt die beiden vorherigen Durchläufe und ersetzt keine der Fachsysteme.
+
+### 7.8 Zusammengesetzte Emergenz aus mehreren eigenständigen Phänomenen
+
+Der vierte systemübergreifende Validierungsfall prüft, ob die wechselseitige Interaktion bereits eigenständiger Phänomene eine neue Eigenschaft hervorbringen kann, die nicht auf die isolierten Wirkungen der Beteiligten reduzierbar ist.
+
+Der Ablauf unterscheidet drei Ebenen:
+
+1. Die Identitäten und individuellen Zustände der beteiligten Ausgangsphänomene.
+2. Eine neue emergente Eigenschaft oder Beziehung, die aus ihrer konkreten Wechselwirkung hervorgeht.
+3. Eine mögliche neue Phänomen-Instanz, falls die gemeinsame Manifestation die vier Identitätskriterien des Phänomensystems erfüllt.
+
+Eine additive Überlagerung, räumliche Nähe oder einseitige Beeinflussung genügt nicht als Nachweis zusammengesetzter Emergenz. Die Ausgangsphänomene behalten ihre Identität, sofern kein eigener Identitätsverlust begründet ist. Das Interaktionsmodell koordiniert Beziehungen; das Phänomensystem entscheidet über die Identität einer neuen Manifestation.
+
+Der vollständige Validierungsfall und seine Alternativverläufe stehen in `SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md`. Er ergänzt die drei vorherigen Durchläufe und ersetzt keine der Fachsysteme.
 
 
 ---
