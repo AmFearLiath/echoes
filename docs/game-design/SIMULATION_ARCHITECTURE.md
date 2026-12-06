@@ -1143,4 +1143,19 @@ Ein Netzwerk aus Phänomenen ist zunächst ein Beziehungsgefüge und keine eigen
 
 ## 21. Fragmentierung, Identitätskontinuität und Auflösung
 
+---
+
+## 22. Verschmelzung und Transformation eigenständiger Phänomene
+
+Die Architektur muss Wechselwirkung, Kopplung, Kooperation, gemeinsame Manifestation, Verschmelzung und Transformation als unterschiedliche Vorgänge behandeln. Eine gemeinsame Wirkung oder räumliche Überlagerung beendet keine Identität. Das Interaktionsmodell verwaltet Beziehungen und Prozesse; ausschließlich das Phänomensystem entscheidet über Identitätsfortsetzung, Identitätsende und neue Instanzen.
+
+Bei einer Verschmelzung können beide ursprünglichen Identitäten fortbestehen, eine Identität kann transformiert weitergeführt werden, beide können enden und einer neuen gemeinsamen Identität Platz machen oder der Prozess kann zunächst ohne neue Phänomen-Instanz bleiben. Eine neue Instanz benötigt die vier Phänomenkriterien sowie eine neue ID und nachvollziehbare Herkunft. Eine bestehende ID darf niemals mehreren unabhängigen Manifestationen zugeordnet werden.
+
+Transformation eines einzelnen Phänomens erhält seine ID bei nachvollziehbarer kausaler und organisatorischer Kontinuität. Reversible Kopplung ist von irreversibler Verschmelzung zu unterscheiden. Spätere Fragmentierung folgt den Regeln des sechsten Validierungsfalls; beendete Identitäten werden nicht automatisch wiederhergestellt.
+
+Energie-, Materie- und Ressourcenbestände werden bei Integration oder Verschmelzung ausschließlich durch die jeweiligen Fachsysteme bilanziert. Eine Verschmelzung ist kein automatisches Upgrade und garantiert weder zusätzliche Energie noch größere Stärke, Komplexität oder Bewusstsein.
+
+Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Architekturregeln anhand von Kopplung, Kooperation, Verschmelzung und Transformation.
+
+
 Netzwerkfragmentierung und Phänomenfragmentierung sind getrennte Vorgänge. Beim Zerfall eines Beziehungsnetzwerks bleiben die Identitäten der beteiligten Phänomene grundsätzlich erhalten; nur Beziehungen und daraus hervorgehende gemeinsame Eigenschaften können enden. Bei der Teilung eines einzelnen Phänomens muss das Phänomensystem entscheiden, ob eine Teilmanifestation die ursprüngliche Identität kausal nachvollziehbar fortsetzt oder ob die ursprüngliche Instanz endet und eigenständige Fragmente neue IDs erhalten. Eine Instanz-ID darf niemals vervielfältigt werden. Materie, Energie und Ressourcen werden ausschließlich in ihren jeweiligen Fachsystemen bilanziert. Ruhe, Inaktivität, Fragmentierung und Auflösung bleiben unterscheidbare Zustände. Der sechste Validierungsfall ist in `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` dokumentiert.
