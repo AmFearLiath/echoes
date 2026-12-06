@@ -31,6 +31,7 @@ Ein Universum kann sich unterschiedlich entwickeln. Es muss nicht jede Möglichk
 - `PHENOMENON_SYSTEM.md` beschreibt Manifestationen, Identität, Entstehung und Lebenszyklus.
 - `EVOLUTION_AND_LIFE_SYSTEM.md` beschreibt Leben, Reproduktion, Vererbung und Evolution.
 - `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` beschreibt Bewusstsein, Intelligenz, Wahrnehmung und autonome Entscheidungen.
+- `THE_CONSCIOUSNESS.md` beschreibt die gleichnamige Epoche und ihre Bedeutung für das Spielerlebnis.
 - `SIMULATION_ARCHITECTURE.md` beschreibt das Zusammenspiel der Simulationssysteme.
 - `MULTIVERSE.md` beschreibt Universen, Realms und unterschiedliche Spiel- und Regelkontexte.
 
