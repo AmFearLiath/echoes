@@ -5,7 +5,7 @@
 **Version:** 0.3  
 **Status:** Konzeptentwurf – Dramaturgie und erste Spielerfahrung ausgearbeitet; konkrete Zeitwerte, audiovisuelle Assets und Simulationsparameter offen  
 **Zuordnung:** Game Design / Narrative Experience / Onboarding  
-**Voraussetzungen:** \`FOUNDATION.md\`, \`SYSTEM_MODEL.md\`, \`FIRST_ECHO.md\`, \`GAMEPLAY.md\`, \`RESONANCE_SYSTEM.md\`  
+**Voraussetzungen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `FIRST_ECHO.md`, `GAMEPLAY.md`, `RESONANCE_SYSTEM.md`  
 **Zweck:** Dieses Dokument beschreibt THE SILENCE als metaphysischen Ursprung und legt die Dramaturgie der ersten Spielerfahrung fest: von absoluter Nichtexistenz über THE FIRST EXISTENCE und THE FIRST ECHO bis zur allmählichen Entdeckung von Beobachtung, Interaktion und Einflussnahme.
 
 ---
@@ -517,15 +517,15 @@ Diese Fragen sollen nicht durch willkürliche Tutorial-Skripte beantwortet werde
 
 ## 13. Zusammenspiel mit anderen Dokumenten
 
-- \`FOUNDATION.md\` definiert die übergeordneten Designprinzipien und die Rolle des Spielers.
-- \`SYSTEM_MODEL.md\` beschreibt die konzeptionellen Grundlagen der Simulation.
-- \`FIRST_ECHO.md\` definiert Echo und THE FIRST ECHO.
-- \`RESONANCE_SYSTEM.md\` beschreibt Frequenzen und Resonanz.
-- \`PHENOMENA_SYSTEM.md\` beschreibt Phänomene und ihre Entstehung.
-- \`RESOURCE_SYSTEM.md\` beschreibt Ressourcen und ihre Abgrenzung von Eigenschaften und Manifestationen.
-- \`EVOLUTION_SYSTEM.md\` beschreibt langfristige Entwicklungsprozesse.
-- \`GAMEPLAY.md\` beschreibt Core Loop, Interaktionen und Spielweisen.
-- \`THE_AWAKENING.md\` beschreibt die Entwicklung des Universums nach dem Übergang zu eigenständiger Dynamik.
+- `FOUNDATION.md` definiert die übergeordneten Designprinzipien und die Rolle des Spielers.
+- `SYSTEM_MODEL.md` beschreibt die konzeptionellen Grundlagen der Simulation.
+- `FIRST_ECHO.md` definiert Echo und THE FIRST ECHO.
+- `RESONANCE_SYSTEM.md` beschreibt Frequenzen und Resonanz.
+- `PHENOMENA_SYSTEM.md` beschreibt Phänomene und ihre Entstehung.
+- `RESOURCE_SYSTEM.md` beschreibt Ressourcen und ihre Abgrenzung von Eigenschaften und Manifestationen.
+- `EVOLUTION_SYSTEM.md` beschreibt langfristige Entwicklungsprozesse.
+- `GAMEPLAY.md` beschreibt Core Loop, Interaktionen und Spielweisen.
+- `THE_AWAKENING.md` beschreibt die Entwicklung des Universums nach dem Übergang zu eigenständiger Dynamik.
 
 Dieses Dokument definiert die Dramaturgie des Ursprungs und der ersten Spielerfahrung. Es ersetzt keine mathematischen oder technischen Systemdefinitionen.
 
