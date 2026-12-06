@@ -535,6 +535,22 @@ Konzeptionelle Beispiele:
 
 Diese Beispiele sind keine festgelegten Rezepte oder garantierten Ergebnisse.
 
+#### 9.4.1 Von Synergie zu zusammengesetzter Emergenz
+
+Eine Synergie ist zunächst eine gemeinsame Wirkung mehrerer Phänomene. Sie wird nicht automatisch zu einer neuen Phänomen-Instanz.
+
+Für die Einordnung sind drei Ebenen zu unterscheiden:
+
+- **Additive oder überlagerte Wirkung:** Die Gesamtwirkung lässt sich aus den Einzelwirkungen erklären. Es entsteht keine neue emergente Eigenschaft.
+- **Emergente Eigenschaft oder Beziehung:** Die konkrete Wechselwirkung bringt ein neues Verhalten oder eine neue Eigenschaft hervor, die keinem beteiligten Phänomen allein zukommt. Sie kann vollständig an die Beziehung und deren Bedingungen gebunden bleiben.
+- **Zusammengesetzte Phänomen-Instanz:** Aus der emergenten Eigenschaft kann eine neue Manifestation hervorgehen. Sie wird nur dann als Phänomen geführt, wenn die vier Kriterien aus Abschnitt 3.1 erfüllt sind: unterscheidbare Manifestation, eigene Identität, eigenständige Wirkung und zeitliche Kontinuität.
+
+Die Ausgangsphänomene behalten ihre Identität, solange kein eigenständiger Prozess einen Identitätsverlust, eine Fragmentierung oder Verschmelzung begründet. Eine neue Phänomen-Instanz muss nicht vollständig unabhängig von ihren Entstehungsbedingungen sein. Entscheidend ist, dass ihre eigene Identität und Wirkung im Simulationsverlauf nachvollziehbar bleiben.
+
+Komplexität, Dauer, visuelle Auffälligkeit oder die bloße Zahl beteiligter Phänomene ersetzen diese Kriterien nicht. Auch eine lang anhaltende Synergie kann eine Beziehung bleiben, ohne eine neue Phänomen-Instanz hervorzubringen.
+
+Der vierte systemübergreifende Validierungsfall `SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md` illustriert diese Abgrenzung. Er ist ein Prüfszenario und kein festes Entstehungsrezept.
+
 ### 9.5 Beziehungen und Netzwerke
 
 **Arbeitsmodell:** Beziehungen zwischen Phänomenen sollen eigenständig modellierbar sein.
