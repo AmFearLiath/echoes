@@ -5,6 +5,7 @@
 **Status:** Arbeitsentwurf – grundlegende Spielerrolle und Spielschleife festgelegt; Tätigkeitsbereiche in `PLAYER_CAPABILITIES.md` und das Bediengrundmodell in `PLAYER_INTERACTION_MODEL.md` präzisiert; konkrete Eingabebelegung, Zahlenwerte und Balancing offen  
 **Zuordnung:** Game Design / Gameplay  
 **Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENA_SYSTEM.md`, `RESOURCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
+**Vertiefung:** `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` – Emergenz, Entdeckungen und persönliches Wissenssystem  
 **Zweck:** Dieses Dokument beschreibt, was der Spieler in ECHOES tut, warum er es tut und wie Beobachtung, Entdeckung, Einfluss und autonome Universumsentwicklung zu einem zusammenhängenden Spielerlebnis werden.
 
 ---
@@ -313,7 +314,7 @@ Im Einzelspiel gehört das Wissen zum Fortschritt des Spielers beziehungsweise s
 
 In kooperativen Spielvarianten kann Wissen geteilt werden. Dabei muss erkennbar bleiben, welche Erkenntnisse persönlich, gemeinsam oder von anderen Spielern eingebracht wurden.
 
-Die konkrete Datenstruktur und Darstellung des Wissenssystems werden in einem späteren Konzept festgelegt.
+Die konkrete spielerische Ausgestaltung ist in `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` beschrieben. Das Konzept legt kontrollierte Emergenz, einzigartige Erscheinungen und wiederkehrende Phänomenarten sowie ein kombiniertes Entdeckungsarchiv und Wissensnetzwerk fest. Die fachlichen Regeln der Simulation bleiben den jeweiligen Systemkonzepten vorbehalten.
 
 ## 8. Spielerprogression
 
@@ -643,13 +644,14 @@ Diese Entscheidungen dürfen die festgelegte Spielerrolle, die Autonomie des Uni
 
 ## 19. Zusammenspiel mit den übrigen Konzepten
 
-Dieses Dokument beschreibt die Gameplay-Ebene und ersetzt keine Fachkonzepte der Simulation. Die sieben grundlegenden Tätigkeitsbereiche, die Trennung von Möglichkeiten und Werkzeugen sowie die Vermittlung neuer Interaktionen werden in `PLAYER_CAPABILITIES.md` detailliert. Das konkrete Bediengrundmodell für Navigation, Auswahl, Fokus, kontextbezogene Aktionen und Einflussnahme ist in `PLAYER_INTERACTION_MODEL.md` beschrieben.
+Dieses Dokument beschreibt die Gameplay-Ebene und ersetzt keine Fachkonzepte der Simulation. Die sieben grundlegenden Tätigkeitsbereiche, die Trennung von Möglichkeiten und Werkzeugen sowie die Vermittlung neuer Interaktionen werden in `PLAYER_CAPABILITIES.md` detailliert. Das konkrete Bediengrundmodell für Navigation, Auswahl, Fokus, kontextbezogene Aktionen und Einflussnahme ist in `PLAYER_INTERACTION_MODEL.md` beschrieben. Das spielerorientierte Konzept für kontrollierte Emergenz, Entdeckungen und dauerhaftes Wissen ist in `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` ausgearbeitet.
 
 | Konzept | Verantwortung im Zusammenspiel |
 |---|---|
 | `FOUNDATION.md` | Vision, Identität und übergeordnete Designprinzipien |
 | `PLAYER_CAPABILITIES.md` | Spielerfähigkeiten, Tätigkeitsbereiche und Vermittlung der Möglichkeiten |
 | `PLAYER_INTERACTION_MODEL.md` | Navigation, Auswahl, Fokus, Werkzeuge und konkrete Interaktionslogik |
+| `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` | Kontrollierte Emergenz, Entdeckungsarten, Erkenntnisvermittlung, Archiv und Wissensnetzwerk |
 | `SYSTEM_MODEL.md` | Fachliche Kategorien und Beziehungen der Simulation |
 | `RESONANCE_SYSTEM.md` | Frequenzen, Resonanzbeziehungen und Resonanzwirkungen |
 | `PHENOMENA_SYSTEM.md` | Entstehung, Verhalten, Zustände und Entdeckung von Phänomenen |
