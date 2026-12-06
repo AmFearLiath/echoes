@@ -534,6 +534,59 @@ Wenn ein Prozess einen energetischen Überschuss hervorbringt, muss dieser aus e
 Das Modell darf vereinfacht sein, aber keine beliebigen Energiegewinne aus bloßer Umbenennung oder Verstärkung zulassen.
 
 ### 9.4 Rückkopplungen
+### 9.5 Energiemenge als Auslöser qualitativer Veränderungen
+
+**Vorschlag:** Die Energiemenge, die der Spieler einem Phänomen, einem Prozess oder einem räumlichen Bereich zuführt, kann nicht nur die Stärke oder Dauer einer Wirkung beeinflussen. Sie kann auch darüber entscheiden, welche qualitative Entwicklung oder Manifestation überhaupt möglich wird.
+
+Eine bestimmte Energiemenge kann beispielsweise:
+
+- Einen bestehenden Zustand lediglich verstärken.
+- Einen bislang nicht erreichbaren Entwicklungszustand ermöglichen.
+- Eine neue Form oder Variante eines Phänomens hervorbringen.
+- Einen Schwellenübergang auslösen, durch den ein Prozess in eine andere Entwicklungsstufe wechselt.
+- Unter besonderen Bedingungen eine grundsätzlich andere Phänomenklasse ermöglichen.
+
+Damit wird Energiemenge zu einem möglichen Faktor für Emergenz und Entdeckung – nicht nur zu einem Kosten- oder Verbrauchswert.
+
+#### Keine lineare Größenskala
+
+Mehr Energie soll nicht automatisch bedeuten, dass dasselbe Ergebnis lediglich größer, heller oder stärker ausfällt.
+
+Qualitative Schwellen können dazu führen, dass sich das Verhalten eines Systems ab einem bestimmten Zustand grundlegend verändert. Eine geringe, mittlere oder sehr hohe Energiezufuhr kann daher unterschiedliche Arten von Ergebnissen ermöglichen.
+
+Die konkreten Schwellenwerte müssen nicht von Anfang an sichtbar oder bekannt sein. Sie können Teil des Experimentierens und der Entdeckung sein.
+
+#### Energie ist ein Faktor unter mehreren
+
+Die Energiemenge entscheidet nicht allein über das Ergebnis. Maßgeblich kann das Zusammenspiel mehrerer Bedingungen sein:
+
+- Zugeführte Energiemenge und Intensität der Zufuhr.
+- Energieprofil beziehungsweise Qualität.
+- Frequenzprofile und Resonanzbedingungen.
+- Vorhandene Phänomene und ihre Zustände.
+- Räumliche Position, Ausdehnung und Nähe.
+- Bereits laufende Prozesse.
+- Kosmische Gesetze und Umgebungsbedingungen.
+- Zeitpunkt, Dauer und Verlauf der Energiezufuhr.
+
+Daher kann dieselbe Energiemenge unter unterschiedlichen Bedingungen vollkommen unterschiedliche Manifestationen hervorbringen.
+
+Auch die Art der Zufuhr kann relevant sein: Eine große Energiemenge, die langsam und stabil eingebracht wird, muss nicht dasselbe bewirken wie ein kurzer, intensiver Energieimpuls.
+
+#### Emergenz statt festem Rezept
+
+Das System soll keine starre Liste nach dem Muster „Energiemenge X erzeugt Phänomen Y“ benötigen.
+
+Stattdessen sollen regelbasierte Bedingungen und ihre Wechselwirkungen bestimmen, welche Ergebnisse möglich sind. Bekannte Zusammenhänge können mit zunehmender Erfahrung nachvollziehbar werden. Unbekannte Kombinationen bleiben experimentell entdeckbar.
+
+Die Ergebnisse müssen dennoch reproduzierbar sein: Gleiche relevante Ausgangsbedingungen und Eingaben sollen unter denselben Regeln zum gleichen Ergebnis führen.
+
+#### Kontrolle und Schutz
+
+Energieexperimente dürfen bestehende Schöpfungen nicht ohne klare und verständliche Konsequenzen zerstören. Kritische Schwellen, Instabilitäten und mögliche irreversible Veränderungen müssen erkennbar sein und dem Spieler sinnvolle Eingriffsmöglichkeiten lassen.
+
+**Offen:** Ob Energiezufuhr in bestimmten Situationen begrenzt, schrittweise dosiert oder zunächst als freier Impuls möglich ist. Ebenso offen bleiben konkrete Schwellen, Übergangsregeln und die Frage, wie viel davon der Spieler im Voraus erkennen kann.
+
 
 Energie kann Prozesse ermöglichen, deren Ergebnisse wiederum die Bedingungen der Energieerzeugung, Übertragung oder Speicherung verändern.
 
@@ -1067,6 +1120,8 @@ Das Energie- und Flusssystem erfüllt seine konzeptionelle Aufgabe, wenn folgend
 13. Autonome Energieprozesse bleiben nachvollziehbar und kontrollierbar.
 14. Energieflüsse existieren unabhängig von ihrer grafischen Darstellung.
 15. Zeitabhängige und Offline-Berechnungen berücksichtigen dieselben fachlichen Regeln.
+16. Die Menge und das Profil einer Energiezufuhr können qualitative Schwellen und unterschiedliche Manifestationen ermöglichen.
+17. Dieselbe Energiemenge kann unter unterschiedlichen Bedingungen unterschiedliche Ergebnisse hervorbringen.
 
 ---
 
@@ -1116,6 +1171,15 @@ Die folgenden Punkte benötigen weitere Ausarbeitung. Dieses Dokument legt sie b
 - Welche Priorisierungsmechanik ist sinnvoll?
 - Wie viel Kontrolle übernehmen autonome Phänomene?
 - Wie werden Engpässe und kritische Zustände kommuniziert?
+
+### 19.8 Energiemenge und qualitative Emergenz
+
+- Welche qualitativen Schwellen können durch Energiezufuhr erreicht werden?
+- Welche Rolle spielen Energiemenge, Intensität und Dauer der Zufuhr jeweils?
+- Wie stark beeinflussen Energieprofil, Frequenz und Resonanz das Ergebnis?
+- Wie werden neue Phänomenklassen aus dem Zusammenspiel mehrerer Bedingungen möglich?
+- Welche Risiken und Schutzmechanismen gelten bei extremen Energieimpulsen?
+- Wie viel Wissen über mögliche Schwellen erhält der Spieler durch Beobachtung und Experimente?
 
 ### 19.7 Fortschritt und Epochen
 
