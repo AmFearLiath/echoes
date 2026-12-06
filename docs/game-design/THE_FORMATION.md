@@ -808,4 +808,42 @@ Materie gibt dem Universum Substanz. Resonanz gibt ihr Beziehungen. Energie erm�
 
 ---
 
+## 3.3 Ergänzung – Drei Ebenen der Materiebeschreibung
+
+Die Materiebeschreibung unterscheidet verbindlich drei voneinander unabhängige, aber miteinander verknüpfte Ebenen:
+
+1. **Materieprofil:** Beschreibt die charakteristischen Eigenschaften einer materiellen Ausprägung, beispielsweise Dichte, Kohärenz, Stabilität, Resonanzempfindlichkeit oder Energiebindung.
+2. **Materiezustand:** Beschreibt die aktuelle Verfassung dieser Materie. Zustände können sich verändern, ohne dass dadurch automatisch das zugrunde liegende Profil oder die Identität eines Phänomens ersetzt wird.
+3. **Organisationsform:** Beschreibt, wie Materie räumlich und innerlich angeordnet ist und welche Verbindungen oder Strukturen bestehen.
+
+Diese Ebenen dürfen nicht zu einer einzigen Kategorie zusammengezogen werden. Eine Formation kann beispielsweise ein bestimmtes Materieprofil besitzen, sich momentan in einem instabilen Zustand befinden und zugleich eine komplexe selbstorganisierende Struktur ausbilden.
+
+### 3.3.1 Erscheinungs- und Organisationsformen als flexible Orientierung
+
+Für die konzeptionelle Beschreibung werden fünf grundlegende Erscheinungs- und Organisationsformen verwendet:
+
+- **Diffuse Materie:** Räumlich verteilte Materie ohne stark ausgeprägte innere Struktur. Sie kann sich sammeln, verdichten und auf Energie- oder Resonanzbedingungen reagieren.
+- **Verdichtete Materie:** Kompaktere, zusammenhängende Manifestationen mit stärkerem innerem Zusammenhalt. Sie können Energie binden und stabile oder instabile Formationen hervorbringen.
+- **Strukturierte Materie:** Materie mit erkennbarer innerer Ordnung, Verbindungen oder unterschiedlichen Bereichen. Wechselwirkungen innerhalb der Formation können relevant werden.
+- **Dynamische Materie:** Materie, deren Form und Anordnung sich fortlaufend verändern können. Sie kann sich umformen, aufteilen, verbinden oder auf äußere Einflüsse reagieren.
+- **Selbstorganisierende Materie:** Materielle Strukturen, die unter geeigneten Bedingungen eigene Organisations- und Stabilisierungsprozesse entwickeln können.
+
+Diese fünf Formen sind ausdrücklich **keine starren Materialtypen, exklusiven Zustandsklassen oder linearen Entwicklungsstufen**. Sie können gleichzeitig innerhalb derselben Formation auftreten und sich überlagern. Eine Formation kann beispielsweise verdichtete Bereiche besitzen, zugleich dynamisch bleiben und lokal selbstorganisierende Prozesse zeigen.
+
+Die Begriffe dienen der verständlichen Beschreibung möglicher Erscheinungen. Die Simulation muss nicht für jede Form eine eigene technische Kategorie oder einen eigenen Ressourcentyp anlegen.
+
+### 3.3.2 Selbstorganisation ist nicht automatisch Leben
+
+Selbstorganisierende Materie kann komplexe Strukturen und eigenständige Organisationsprozesse hervorbringen. Das allein macht sie jedoch noch nicht zu einer Lebensform.
+
+Die Abgrenzung von selbstorganisierender Materie, biologisch oder anderweitig lebenden Systemen und Bewusstsein wird in den dafür vorgesehenen Lebens- und Bewusstseinssystemen behandelt. Dadurch bleibt zwischen komplexer Materie und Leben ein offener, spielerisch spannender Entwicklungsraum bestehen.
+
+> **Leitregel:** Materie kann sich selbst organisieren, ohne deshalb bereits lebendig zu sein. Komplexität ist eine Voraussetzung möglicher Entwicklungen, aber kein automatischer Beweis für Leben.
+
+### 3.3.3 Keine verpflichtende Reihenfolge
+
+Die fünf Erscheinungs- und Organisationsformen bilden keinen Technologiebaum und keine vorgeschriebene Abfolge. Eine diffuse Ausprägung muss nicht zwingend alle anderen Formen durchlaufen. Unterschiedliche Formen können direkt aus geeigneten Bedingungen entstehen, nebeneinander existieren oder sich gegenseitig beeinflussen.
+
+Der Spieler entdeckt, was Materie unter bestimmten Bedingungen werden kann. Er arbeitet keine festgelegte Liste von Materialstufen ab.
+
 *Ende des Arbeitsentwurfs.*
