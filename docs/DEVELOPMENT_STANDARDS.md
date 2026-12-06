@@ -545,7 +545,7 @@ KI-gestützte Werkzeuge wie Gemini Neon in Antigravity sind Entwicklungsassisten
 Vor einer Änderung muss das Werkzeug:
 
 1. Die relevante Projektdokumentation lesen.
-2. Die betroffenen Dateien und vorhandenen Implementierungen prüfen.
+2. Die betroffenen Dateien und vorhandenen Implementierungen prüfen; bei konzeptionellen Änderungen zusätzlich die Zuständigkeits- und Konsolidierungsregeln in `docs/DESIGN_COHERENCE.md` berücksichtigen.
 3. Abhängigkeiten und Auswirkungen der geplanten Änderung ermitteln.
 4. Die Änderung in die bestehende Architektur einordnen.
 5. Die Implementierung vollständig und konsistent durchführen.
