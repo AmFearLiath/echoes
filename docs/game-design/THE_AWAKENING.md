@@ -14,7 +14,7 @@
 
 **The Awakening** ist die zweite Epoche von ECHOES. Sie beginnt nicht mit einem vollständigen Neustart und auch nicht mit einer neuen Sammlung klassischer Ressourcen. Sie ist die unmittelbare Fortsetzung von **The Silence**.
 
-In The Silence hat der Spieler die ersten Impulse erschaffen, ihre Eigenschaften entdeckt und erste Wechselwirkungen ermöglicht. Das Universum hat erstmals eine eigene Reaktion gezeigt.
+In The Silence sind THE FIRST EXISTENCE und THE FIRST ECHO unabhängig vom Spieler entstanden. Der Spieler hat erste Manifestationen beobachtet, Eigenschaften entdeckt und – sobald geeignete Voraussetzungen bestanden – Bedingungen beeinflusst und Wechselwirkungen ermöglicht. Das Universum hat erstmals eine eigene Reaktion gezeigt.
 
 In The Awakening wird aus dieser ersten Reaktion eine erkennbare Dynamik.
 
@@ -43,7 +43,7 @@ Der emotionale Höhepunkt ist nicht eine möglichst große Zahl neuer Ressourcen
 
 | The Silence | The Awakening |
 |---|---|
-| Erste Impulse entstehen | Impulse bilden dauerhafte Wechselwirkungen |
+| Erste Existenz und erste Manifestation treten auf; der Spieler beginnt zu beobachten | Geeignete Wechselwirkungen können zu dauerhafter Dynamik werden |
 | Einzelne Echos werden entdeckt | Echo-Gruppen und Resonanzmuster beeinflussen sich |
 | Erste Resonanz tritt auf | Resonanz wird zu einem wiederkehrenden Prozess |
 | Energie wird erstmals nutzbar | Energieflüsse werden sichtbar und funktional |
@@ -82,7 +82,7 @@ Die Epoche erweitert die Möglichkeiten des bestehenden Systems. Sie baut keine 
 
 ### 3.1 Dauerhafte Resonanzmuster
 
-In The Silence hat der Spieler erste Resonanzen beobachtet. In The Awakening soll er entdecken, dass bestimmte Resonanzbeziehungen über einen einzelnen Moment hinaus bestehen können.
+In The Silence kann der Spieler erste Wechselwirkungen und – sofern die Voraussetzungen erfüllt sind – Resonanzen beobachten. In The Awakening soll er entdecken, dass geeignete Resonanzbeziehungen über einen einzelnen Moment hinaus bestehen können.
 
 Ein Resonanzmuster kann unter geeigneten Bedingungen:
 
@@ -357,7 +357,7 @@ Der Spieler bleibt die schöpferische Präsenz. Er wird nicht zu einem Verwalter
 
 Mit The Awakening verschiebt sich der Schwerpunkt schrittweise:
 
-- In The Silence setzt der Spieler erste Impulse.
+- In The Silence entstehen THE FIRST EXISTENCE und THE FIRST ECHO unabhängig vom Spieler; der Spieler beginnt zu beobachten und kann später geeignete Bedingungen beeinflussen.
 - In The Awakening beeinflusst er Beziehungen und Bedingungen.
 - Spätere Epochen werden komplexere Formen der Gestaltung und Evolution ermöglichen.
 
@@ -367,7 +367,7 @@ Direkte Schöpfung bleibt verfügbar.
 
 Der Spieler kann weiterhin:
 
-- Echos erschaffen und untersuchen.
+- Vorhandene Manifestationen untersuchen und weitere Manifestationen nur unter geeigneten Bedingungen ermöglichen.
 - Phänomene auswählen und positionieren.
 - Eigenschaften beeinflussen.
 - Energie übertragen.
@@ -653,7 +653,7 @@ Vor einer konkreten Implementierung müssen folgende Punkte weiter ausgearbeitet
 
 The Awakening ist der Moment, in dem Schöpfung in Eigenleben übergeht.
 
-Der Spieler hat nicht einfach eine Ansammlung von Elementen erschaffen. Er hat Bedingungen geschaffen, aus denen Wechselwirkungen, Prozesse und neue Formen der Existenz entstehen.
+Der Spieler hat nicht einfach eine Ansammlung von Elementen erschaffen. Er hat eine bereits spontan entstandene Existenz beobachtet und später Bedingungen beeinflusst, aus denen Wechselwirkungen, Prozesse und neue Formen der Existenz hervorgehen können.
 
 > **Das Universum beginnt, seine eigene Geschichte weiterzuschreiben.**
 
