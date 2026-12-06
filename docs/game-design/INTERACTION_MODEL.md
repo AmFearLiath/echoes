@@ -764,3 +764,18 @@ Mehrere eigenständige Phänomene können ein räumlich verteiltes Netzwerk loka
 - Ein mögliches Netzwerkphänomen benötigt eine unterscheidbare Manifestation, eigene Identität und Herkunft, eigene Wirkung sowie zeitliche Identitätskontinuität.
 
 Die Ausbreitung darf keine unkontrollierte Kettenreaktion voraussetzen. Nur fachlich relevante lokale Änderungen begründen Folgeprüfungen; konkrete Schwellenwerte und Optimierungsverfahren bleiben offen. Das Netzwerkmodell führt keine eigene Energie- oder Materiebilanz. Der vollständige Prüfdurchlauf ist in `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` dokumentiert.
+
+---
+
+## 21. Fragmentierung von Beziehungen und Phänomenen
+
+Die Trennung eines Netzwerks ist nicht mit der Teilung eines Phänomens gleichzusetzen.
+
+- **Netzwerkfragmentierung:** Beziehungen enden oder werden getrennt. Die beteiligten Phänomen-Identitäten bleiben grundsätzlich bestehen; das Netzwerk kann in mehrere Teilnetzwerke zerfallen.
+- **Phänomenfragmentierung:** Eine einzelne Instanz bildet mehrere Teilmanifestationen. Das Phänomensystem prüft für jede Manifestation, ob sie eine eigenständige Identität besitzt.
+- **Identitätsfortsetzung:** Eine Teilmanifestation kann die bisherige Instanz-ID nur dann behalten, wenn ihre kausale und organisatorische Kontinuität nachvollziehbar ist.
+- **Neue Identität:** Eigenständige Fragmente ohne Fortsetzung der ursprünglichen Identität erhalten neue IDs und Herkunftsbeziehungen.
+- **Keine Identitätskopie:** Eine Instanz-ID darf niemals mehreren unabhängigen Phänomenen zugeordnet sein.
+- **Auflösung:** Das Ende einer Identität benötigt einen nachvollziehbaren Prozess. Ruhe oder Unsichtbarkeit bedeuten nicht Auflösung.
+
+Ein gemeinsames Fragmentierungsereignis muss die beteiligten Zustandsänderungen und Herkunftsbeziehungen nachvollziehbar verknüpfen. Energie-, Materie- und Ressourcenbilanzen bleiben in den jeweiligen Fachsystemen. Der sechste Validierungsfall `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` prüft diese Regeln.
