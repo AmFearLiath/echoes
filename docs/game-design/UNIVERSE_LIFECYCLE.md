@@ -29,7 +29,8 @@ Ein Universum kann sich unterschiedlich entwickeln. Es muss nicht jede Möglichk
 - `RESONANCE_SYSTEM.md` beschreibt Resonanzbeziehungen, Muster, Felder und Netzwerke.
 - `ENERGY_FLOW_SYSTEM.md` beschreibt Energiezustände, Quellen, Flüsse, Speicherung und Umwandlung.
 - `PHENOMENON_SYSTEM.md` beschreibt Manifestationen, Identität, Entstehung und Lebenszyklus.
-- `EVOLUTION_AND_LIFE_SYSTEM.md` beschreibt Leben, Reproduktion, Vererbung und Evolution.
+- `EVOLUTION_SYSTEM.md` beschreibt die allgemeinen Regeln langfristiger Evolution und Entwicklungslinien.
+- `EVOLUTION_AND_LIFE_SYSTEM.md` konkretisiert Lebensentstehung, Lebensformen, Reproduktion, Vererbung und Ökosysteme.
 - `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` beschreibt Bewusstsein, Intelligenz, Wahrnehmung und autonome Entscheidungen.
 - `THE_CONSCIOUSNESS.md` beschreibt die gleichnamige Epoche und ihre Bedeutung für das Spielerlebnis.
 - `THE_BEYOND.md` beschreibt die letzte Epoche als Horizont für autonome Schöpfung und Beziehungen zwischen Universen.
