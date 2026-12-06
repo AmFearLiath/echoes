@@ -2,7 +2,7 @@
 ## Grundlegendes Game-Design-Fundament
 
 **Dokument:** Grundlegendes Game Design  
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** Konzeptfundament festgelegt; Detaildesign noch offen  
 **Zweck:** Dokumentation der Identität, der zentralen Vision und der verbindlichen Designprinzipien von ECHOES.
 
@@ -16,7 +16,7 @@ Der Ursprung jedes Universums ist THE SILENCE: absolute Nichtexistenz ohne Raum,
 
 Das Universum entwickelt sich nicht ausschließlich als Reaktion auf direkte Eingaben des Spielers. Es reagiert auf die geschaffenen Bedingungen, entwickelt eigene Prozesse und bringt neue Phänomene hervor.
 
-Der Spieler ist kein klassischer Baumeister, sondern eine schöpferische Präsenz, die die fundamentalen Eigenschaften der Existenz beeinflusst.
+Der Spieler ist **Observer und Resonator**: Er beobachtet die Entwicklung des Universums, entdeckt Zusammenhänge und beeinflusst die Bedingungen, unter denen neue Entwicklungen möglich werden. Er kann bestimmte Strukturen oder Prozesse initiieren, ist aber kein allmächtiger Baumeister und kontrolliert nicht jedes Ergebnis. Das Universum entwickelt sich eigenständig und reagiert auf Eingriffe entsprechend seiner Regeln.
 
 **ECHOES besitzt keinen vorgeschriebenen Spielweg und kein festgelegtes Endziel. Jedes Universum kann seine eigene Entwicklungsgeschichte hervorbringen.**
 
@@ -28,7 +28,8 @@ Der Spieler ist kein klassischer Baumeister, sondern eine schöpferische Präsen
 
 Der Spieler soll erleben:
 
-- Aus absoluter Nichtsheit etwas entstehen zu lassen.
+- Den Übergang von THE SILENCE zur ersten Existenz und die Entstehung des ersten Echos mitzuerleben.
+- Bedingungen zu beeinflussen, unter denen neue Formen der Existenz entstehen können.
 - Die fundamentalen Eigenschaften seines Universums zu entdecken.
 - Mit kosmischen Kräften zu experimentieren.
 - Unbekannte Ressourcen und Phänomene hervorzubringen.
@@ -78,7 +79,9 @@ Dieser Raum ist keine klassische Karte mit Grundstücken, Bauflächen oder vorge
 
 ### 3.1 Freie räumliche Gestaltung
 
-- Phänomene können grundsätzlich überall erschaffen und positioniert werden.
+- Phänomene können grundsätzlich überall entstehen und sich entwickeln.
+- Der Spieler kann geeignete Phänomene oder Strukturen initiieren, positionieren oder verändern, sofern ihre Eigenschaften und die geltenden Regeln dies zulassen.
+- Ein großer Teil der Phänomene entsteht autonom aus den Bedingungen und Wechselwirkungen des Universums.
 - Position, Entfernung und Ausrichtung können Auswirkungen auf Wechselwirkungen haben.
 - Phänomene können sich bewegen, verändern, wachsen und miteinander interagieren.
 - Räumliche Beziehungen können Synergien und neue Entwicklungen ermöglichen.
@@ -285,20 +288,21 @@ Diese Unterscheidung ist wichtig: Die Welt selbst soll Bedeutung behalten und ni
 
 ## 7. Schöpfung und Spielerinteraktion
 
-Der Spieler besitzt eine abstrakte schöpferische Präsenz. Es gibt keinen klassischen Spielercharakter.
+Der Spieler besitzt eine abstrakte Präsenz. Es gibt keinen klassischen Spielercharakter.
 
-Die Interaktion erfolgt direkt mit dem Universum und über eine kontextabhängige Benutzeroberfläche.
+Seine Rolle ist die eines Observers und Resonators: Er beobachtet, untersucht und beeinflusst das Universum direkt über eine kontextabhängige Benutzeroberfläche. Direkte Schöpfung oder Initiierung ist eine mögliche Interaktionsform, aber nicht die Ursache sämtlicher Entwicklungen.
 
-### 7.1 Direkte Schöpfung
+### 7.1 Direkte Einflussnahme
 
-- Phänomene erschaffen.
-- Phänomene positionieren.
-- Phänomene verändern.
+- Geeignete Phänomene oder Strukturen initiieren.
+- Vorhandene Phänomene positionieren oder verändern, sofern dies regelbedingt möglich ist.
 - Energie übertragen.
-- Elemente kombinieren.
-- Verbindungen herstellen.
+- Elemente in Wechselwirkung bringen.
+- Verbindungen herstellen oder lösen.
 - Entwicklungen beeinflussen.
-- Prozesse beschleunigen oder stabilisieren.
+- Prozesse beschleunigen, verlangsamen oder stabilisieren.
+
+Direkte Eingriffe sind von autonomen Manifestationen zu unterscheiden. Nicht jedes Phänomen wird vom Spieler erschaffen; viele entstehen aus den Bedingungen und Prozessen des Universums.
 
 ### 7.2 Indirekte Schöpfung
 
@@ -413,7 +417,7 @@ Die Epochen beschreiben die zunehmende Komplexität und die Möglichkeiten des U
 
 THE SILENCE ist der metaphysische Ursprungszustand und kein regulärer Simulationszustand oder spielbarer Epochenabschnitt. Die Darstellung des Ursprungs kann als Prolog beziehungsweise Einstieg inszeniert werden. Die erste eigentliche Entwicklungsphase beginnt mit THE AWAKENING, sobald erste Existenz, Echos und Wechselwirkungen vorhanden sind.
 
-Die fünf vorgesehenen Entwicklungsepochen:
+Als mögliche qualitative Bezeichnungen für große Entwicklungszustände wurden bisher folgende Epochen gesammelt:
 
 1. The Awakening – Das Erwachen
 2. The Formation – Die Formung
@@ -421,7 +425,7 @@ Die fünf vorgesehenen Entwicklungsepochen:
 4. The Consciousness – Das Bewusstsein
 5. The Beyond – Das Jenseits
 
-Epochen beschreiben qualitative Entwicklungszustände und sind keine zwingend lineare Produktionskette. Ein Universum kann unterschiedliche Bereiche und Systeme mit verschiedenen Entwicklungsgraden besitzen.
+Diese Bezeichnungen sind **keine verbindliche Fortschrittsleiter und keine Pflichtphasen**. Sie dienen vorerst als Orientierung für mögliche Zustände oder Entwicklungsschwerpunkte. Ein Universum muss sie weder vollständig noch in dieser Reihenfolge durchlaufen. Unterschiedliche Bereiche und Systeme können gleichzeitig sehr verschiedene Entwicklungsgrade besitzen. Ob diese Epochen später als sichtbare Gameplay-Begriffe verwendet werden, bleibt offen.
 
 Epochen sollen neue Möglichkeiten eröffnen und das Universum sichtbar verändern. Sie ersetzen keine vorherigen Systeme. Frühere Ressourcen und Phänomene sollen auch in späteren Entwicklungsphasen relevant bleiben.
 
@@ -465,9 +469,9 @@ ECHOES soll sowohl in kurzen Spielsitzungen fesseln als auch langfristig motivie
 
 ### 11.3 Kein vorgeschriebenes Endgame
 
-Das Spiel soll keine klassische Siegbedingung besitzen.
+Das Spiel soll keine klassische Siegbedingung und keinen vorgeschriebenen Endpunkt besitzen.
 
-Meilensteine, Herausforderungen und besondere Entwicklungsziele sind möglich. Das Universum soll jedoch grundsätzlich weiterentwickelt und verändert werden können.
+Meilensteine, optionale Herausforderungen und besondere Entwicklungsziele sind möglich. Sie sollen Orientierung und zusätzliche Motivation bieten, aber keinen Pflichtpfad bilden. Das Universum soll grundsätzlich weiterentwickelt und verändert werden können.
 
 ---
 
@@ -585,6 +589,7 @@ Die folgenden Punkte sind durch dieses Fundament bewusst noch nicht abschließen
 - Offline-Fortschritt und Nachberechnung der Simulation.
 - Prestige- und Universums-Neustartmechaniken.
 - Spielerlebnis und Tutorial der ersten Sitzung.
+- Konkrete Gameplay-Schleife, Spielerrolle und Interaktionsformen (siehe `GAMEPLAY.md`).
 - Detaillierte Benutzeroberfläche, Bedienung und Barrierefreiheit.
 - Technische Architektur, Simulationsumfang und Performance-Budgets.
 - Speichersystem und Strategie zur Abwärtskompatibilität.
