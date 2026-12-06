@@ -317,111 +317,86 @@ Welche Eingriffe bei welchen Prozessen sinnvoll sind, wird in den jeweiligen Sys
 
 ## 6. Ressourcenmodell
 
-Ressourcen sind Größen, die für den Spieler einen konkreten spielmechanischen Nutzen besitzen und angesammelt, übertragen, umgewandelt oder eingesetzt werden können.
+Ressourcen sind nutzbare Bestände oder Größen, die innerhalb eines definierten Prozesses einen konkreten Zweck erfüllen können. Sie können angesammelt, übertragen, umgewandelt, gebunden, freigesetzt oder eingesetzt werden.
 
-Nicht jede Grundlage, Eigenschaft oder jeder Prozess ist eine Ressource.
+Nicht jede Grundlage, Eigenschaft, jeder Messwert oder Prozess ist eine Ressource. Eine Größe wird nur dann als eigenständige Ressource geführt, wenn sie einen nachvollziehbaren Bestand oder eine nutzbare Ausprägung besitzt und sich daraus ein relevanter spielmechanischer Zweck ergibt.
 
-### 6.1 Ressourcenklassen
+Die verbindlichen Detailregeln sind in `RESOURCE_SYSTEM.md` festgelegt.
 
-Das aktuelle Arbeitsmodell unterscheidet drei Hauptklassen:
+### 6.1 Abgrenzung der Kategorien
 
-#### A. Grundlegende Existenzressourcen
+Das System unterscheidet:
 
-Ressourcen, die grundlegende Entwicklungs- und Simulationsprozesse ermöglichen.
+- **Grundlagen:** Fundamentale Elemente der Existenz.
+- **Eigenschaften:** Merkmale, die Elemente und ihr Verhalten beschreiben.
+- **Messwerte:** Quantifizierte Zustände oder Verläufe.
+- **Prozesse:** Vorgänge, die Elemente oder Zustände verändern.
+- **Flüsse:** Übertragungen oder Veränderungen pro Zeiteinheit.
+- **Ressourcen:** Nutzbare Bestände oder nutzbare Größen.
+- **Erkenntnisse:** Wissen des Spielers über das Universum.
 
-Mögliche Beispiele:
+Eine Eigenschaft wie Frequenz, ein Messwert wie Resonanzintensität oder eine aktive Resonanzbeziehung wird nicht allein durch ihre Messbarkeit zu einer Ressource.
 
-- Echo.
-- Energie.
-- Materie.
-- Bewusstsein, sofern es als nutzbarer Bestand auftritt.
+### 6.2 Ressourcenklassen
 
-#### B. Abgeleitete Ressourcen
+Das übergreifende Arbeitsmodell unterscheidet:
 
-Ressourcen, die durch spezifische Wechselwirkungen oder Prozesse entstehen.
+1. **Fundamentale Ressourcen:** Nutzbare Bestände, die mit Grundlagen wie Energie oder Materie verbunden sein können. Die Grundlage selbst ist nicht automatisch ein sammelbarer Bestand.
+2. **Abgeleitete Ressourcen:** Bestände, die aus nachvollziehbaren Prozessen und Wechselwirkungen hervorgehen.
+3. **Phänomen-Essenzen und seltene Katalysatoren:** Besondere, nicht garantierte Katalysatoren, die vom Phänomen selbst getrennt bleiben.
+4. **Autonom erzeugte Ressourcen:** Bestände, die durch natürliche oder autonome Prozesse entstehen, ohne dass der Spieler sie direkt erzeugen muss.
 
-Beispiele:
+Diese Klassen sind keine Produktionsstufen und keine verpflichtende Reihenfolge.
 
-- Besondere Energieformen.
-- Verdichtete Materieformen.
-- Resonanzprodukte.
-- Neu entdeckte Substanzen oder Zustände mit eigenständiger Nutzung.
+### 6.3 Bestand, Fluss und Verfügbarkeit
 
-#### C. Seltene Phänomen-Essenzen
+Für jede relevante Ressource sind drei Aspekte getrennt zu betrachten:
 
-Besondere Katalysatoren, die mit außergewöhnlichen Phänomenen oder Ereignissen verbunden sind.
+- **Bestand:** Die aktuell vorhandene Menge innerhalb eines Bezugsbereichs.
+- **Fluss:** Zu- oder Abnahme beziehungsweise Übertragung pro Zeiteinheit.
+- **Verfügbarkeit:** Der Anteil eines Bestands, der unter den aktuellen Bedingungen tatsächlich genutzt werden kann.
 
-Sie ermöglichen seltene Entwicklungen und sollen nicht wie gewöhnliche Massenressourcen behandelt werden.
+Eine Ressource kann lokal konzentriert, global verteilt, in einem Phänomen gebunden oder für einen bestimmten Prozess ungeeignet sein. Ein global vorhandener Bestand bedeutet daher nicht automatisch lokale Verfügbarkeit.
 
-Die genaue Rolle von Resonanz als messbarer Bestand und von Bewusstsein als Ressource bleibt weiter zu präzisieren.
+### 6.4 Energie, Materie und Resonanz
 
-### 6.2 Wann entsteht eine neue Ressourcenidentität?
+Energie kann als Zustand, Feld, Bestand oder Fluss auftreten. Ein Energiefluss ist nicht automatisch speicherbar oder ein Inventargegenstand. Speicherbare Energie wird nur dann als Spielerressource behandelt, wenn Speicherung oder gezielte Nutzung eine eigenständige Spielentscheidung ermöglicht.
 
-Eine neue Eigenschaft oder Kombination wird nicht automatisch als neue Ressource angelegt.
+Materie kann als verteilte Konzentration, gebundener Bestandteil einer Struktur oder abtrennbarer Bestand auftreten. Sie ist kein automatisch einheitlicher Rohstoff.
 
-Eine eigene Ressourcenidentität ist gerechtfertigt, wenn sie einen relevanten Unterschied besitzt, beispielsweise:
+Resonanz bleibt eine Beziehung beziehungsweise Wechselwirkung. Ein Resonanzprodukt kann nur dann Ressource sein, wenn ein eigenständiger, nutzbarer Bestand entsteht. Nicht jede Resonanz erzeugt ein solches Produkt.
 
-- Andere Einsatzmöglichkeiten.
-- Andere Umwandlungsregeln.
-- Andere Wechselwirkungen.
-- Eine eigenständige Funktion im Fortschritt.
-- Eine besondere Seltenheit oder Bedeutung.
-- Eine für den Spieler sinnvolle Entdeckungs- oder Entscheidungsrelevanz.
+Ein Echo ist nicht automatisch ein verbrauchbarer Echo-Bestand. Bewusstsein ist nicht automatisch ein sammelbarer Gegenstand. Erkenntnisse gehören grundsätzlich zum Spielerwissen und nicht zum physischen Ressourcenbestand.
 
-Ähnliche Profile können stattdessen Varianten, Qualitätsstufen oder Eigenschaftsausprägungen einer bestehenden Ressource sein.
+### 6.5 Herkunft, Umwandlung und Lebenszyklus
 
-### 6.3 Ressourcenprofil
+Ressourcen entstehen aus nachvollziehbaren Prozessen. Sie können akkumulieren, gebunden, übertragen, umgewandelt, verbraucht, freigesetzt oder aufgelöst werden.
 
-**Arbeitsmodell:** Eine Ressource kann durch ein Profil beschrieben werden, das je nach Ressourcenklasse unterschiedliche Felder enthält.
+Ihre Herkunft kann relevant sein, wenn sie Verhalten, Qualität, Seltenheit oder Konsequenzen beeinflusst. Nicht jeder gewöhnliche Bestand benötigt eine individuelle Historie.
 
-Mögliche Bestandteile:
+Gewinnung und Umwandlung können Auswirkungen auf Phänomene und Prozesse haben. Diese Konsequenzen müssen aus den Systemregeln hervorgehen und dürfen nicht als willkürliche Strafe eingesetzt werden.
 
-- Eindeutige Ressourcenidentität.
-- Ressourcenklasse.
-- Menge beziehungsweise Bestand.
-- Qualität oder Profil.
-- Herkunft beziehungsweise Entstehungsprozess.
-- Relevante Eigenschaften.
-- Mögliche Verwendungen.
-- Umwandlungs- und Übertragungsregeln.
-- Seltenheit, sofern spielmechanisch relevant.
+### 6.6 Ressourcen und Spielerbesitz
 
-Nicht jedes Feld muss bei jeder Ressource vorhanden sein.
+Das System trennt:
 
-### 6.4 Bestand, Fluss und Verfügbarkeit
+- Universumsbestand.
+- Lokale oder phänomengebundene Bestände.
+- Tatsächlich vom Spieler gewonnene Bestände.
+- Ressourcen in Übertragung oder Transport.
 
-Die Simulation muss zwischen drei Größen unterscheiden:
+Nicht jede Ressource muss gesammelt, gespeichert, transportiert oder gehandelt werden. Viele Ressourcen wirken unmittelbar im Universum und ermöglichen Prozesse, ohne jemals ins Spielerinventar zu gelangen.
 
-- **Bestand:** Wie viel einer Ressource aktuell vorhanden ist.
-- **Fluss:** Wie viel pro Zeiteinheit erzeugt, übertragen oder verbraucht wird.
-- **Verfügbarkeit:** Welcher Anteil für einen bestimmten Prozess tatsächlich nutzbar ist.
+### 6.7 Leitregeln
 
-Ein hoher Bestand bedeutet nicht zwingend, dass eine Ressource schnell genug an einem benötigten Ort verfügbar ist.
+- Ressourcen entstehen aus dem Universum und nicht aus einer bloßen Liste von Produktionsrezepten.
+- Eigenschaften, Messwerte, Prozesse und Flüsse werden nicht automatisch zu Ressourcentypen.
+- Ressourcentypen benötigen einen relevanten funktionalen Unterschied.
+- Autonome Prozesse können Ressourcen ohne direkte Spielereingabe hervorbringen oder verändern.
+- Ressourcenvielfalt darf nicht in Mikromanagement oder künstliche Ressourcensenken münden.
+- Das Universum bleibt die primäre Quelle und der eigentliche Träger seiner Ressourcen.
 
-### 6.5 Entstehung und Verbrauch
-
-Ressourcen können:
-
-- Direkt entstehen.
-- Durch Phänomene erzeugt werden.
-- Aus anderen Ressourcen umgewandelt werden.
-- Durch Wechselwirkungen hervorgebracht werden.
-- Übertragen oder gespeichert werden.
-- Von Prozessen verbraucht oder gebunden werden.
-- Unter definierten Bedingungen wieder freigesetzt werden.
-
-Ressourcen dürfen nicht ohne nachvollziehbaren Prozess aus dem System verschwinden.
-
-### 6.6 Lagerung und Verwaltung
-
-**Festgelegt aus dem Game-Design-Fundament:** Ressourcenknappheit soll Entscheidungen ermöglichen, aber nicht in permanentes Mikromanagement ausarten. Speicher soll großzügig und erweiterbar sein; Durchsatz und Verarbeitung können relevantere Grenzen darstellen.
-
-**Arbeitsmodell:**
-
-- Ressourcen können als globale Bestände, lokale Konzentrationen oder an Phänomene gebundene Größen auftreten.
-- Die Darstellung soll Bestände und relevante Flüsse verständlich machen.
-- Lokale Verfügbarkeit kann für räumliche Prozesse wichtig sein.
-- Die konkrete Speicher- und Transportmechanik wird später definiert.
+Die konkrete Klassifikation, Profile, Gewinnung, Speicherung, Automatisierung und spätere Handelsregeln sind in `RESOURCE_SYSTEM.md` beschrieben.
 
 ---
 
