@@ -86,6 +86,16 @@ Es erschafft die Existenz nicht. Es macht erstmals eine Veränderung unterscheid
 
 Das Echo ist keine zwingend akustische Welle. Visuelle und akustische Mittel dürfen verwendet werden, um das Ereignis für den Spieler erfahrbar zu machen. Diese Mittel sind zunächst eine Darstellungs- und Wahrnehmungssprache, keine vollständige physikalische Erklärung.
 
+### 2.3.1 Der erste energetische Zustand
+
+Während THE SILENCE existiert ausdrücklich keine Energie. Auch THE FIRST EXISTENCE und THE FIRST ECHO werden nicht nachträglich als Energiequelle oder Energieform definiert.
+
+Mit THE FIRST DISTURBANCE beginnt jedoch der kosmologische Anfangszustand des entstehenden Universums. Zu diesem Anfangszustand gehört ein erstes energetisches Potenzial. Es ist weder die Ursache der ersten Existenz noch eine Eigenschaft, mit der THE FIRST EXISTENCE gleichgesetzt werden darf. Es ist eine eigenständige Grundlage des nun beginnenden Universums.
+
+Dieses Potenzial muss zu diesem Zeitpunkt weder sichtbar noch unmittelbar nutzbar sein. Erst spätere geeignete Bedingungen und Prozesse machen Energie für Wechselwirkungen verfügbar. Die laufende Energiebilanz und die möglichen Quellen werden im Energie- und Flusssystem definiert.
+
+Damit gilt: In THE SILENCE gibt es keine Energie. Mit dem Übergang zum ersten kosmischen Zustand beginnt ein energetisches Potenzial, ohne dass THE FIRST EXISTENCE oder THE FIRST ECHO zu Energie erklärt werden.
+
 ### 2.4 Die verbindliche Reihenfolge
 
 1. **THE SILENCE:** absolute Nichtexistenz.
