@@ -40,6 +40,7 @@ Dieses Dokument definiert eine fachliche Architektur. Es ist noch keine technisc
 - `MULTIVERSE.md` beschreibt die Beziehungen zwischen Universen, Spielmodi und Regelwerken.
 - `DEVELOPMENT_STANDARDS.md` definiert verbindliche Entwicklungs- und Architekturgrundsätze.
 - `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md` prüft exemplarisch die Kausalität und Zuständigkeitsgrenzen zwischen Echo, Resonanz, Energiefluss, Phänomenentstehung und Spielerwissen. Es ist ein Validierungsfall, keine zusätzliche Quelle für allgemeine Systemregeln.
+- `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md` prüft einen materiell geprägten Emergenzweg, der ohne starke Resonanzkopplung auskommt. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
 
 Dieses Dokument ersetzt keines dieser Fachkonzepte. Es beschreibt, wie sie gemeinsam funktionieren sollen.
 
@@ -599,6 +600,23 @@ Der Ablauf verbindet:
 Die Rückkopplung verändert Bedingungen und Übertragungskapazitäten. Sie erzeugt keine Energie und ist kein geschlossener Perpetuum-mobile-Kreislauf. Selbstorganisation ist nicht automatisch Leben oder Bewusstsein.
 
 Der vollständige Validierungsfall und seine Alternativverläufe stehen in `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`. Er ergänzt den ersten Test `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md`, ersetzt aber keine der Fachsysteme.
+
+### 7.7 Ein materieller Emergenzweg ohne starke Resonanzkopplung
+
+Der dritte systemübergreifende Validierungsfall prüft, ob Materieprofile, Energieverfügbarkeit, räumliche Bedingungen und Prozesse gemeinsam eine eigenständige Entwicklung ermöglichen, ohne dass Resonanz dafür die tragende Ursache ist.
+
+Der Ablauf verbindet:
+
+1. Unterschiedliche lokale Bedingungen und materielle Ausgangsprofile.
+2. Einen vorhandenen Energiebestand und einen von starker Resonanz unabhängigen Freisetzungs- oder Umwandlungsprozess.
+3. Materielle Verdichtung und Organisation auf Grundlage der jeweiligen Profile und Zustände.
+4. Eine Formation, die ihre Umgebung beeinflussen kann, ohne automatisch ein Phänomen zu sein.
+5. Die gesonderte Prüfung der vier Kriterien für eine eigenständige Phänomen-Instanz.
+6. Rückkopplungen, autonome Fortführung und mögliche Ruhe- oder Endzustände.
+
+Der Test belegt nicht, dass Resonanz unwichtig wäre. Er prüft, dass sie nicht zur notwendigen Universalerklärung für jede Emergenz wird. Energie- und Materiebestände bleiben in ihren jeweiligen Fachsystemen bilanziert; Rückkopplung ist keine Selbstversorgung.
+
+Der vollständige Validierungsfall und seine Alternativverläufe stehen in `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md`. Er ergänzt die beiden vorherigen Durchläufe und ersetzt keine der Fachsysteme.
 
 
 ---
