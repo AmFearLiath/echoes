@@ -125,7 +125,7 @@ Die Entstehung hängt von den tatsächlichen Eigenschaften und Wechselwirkungen 
 
 ## 4. Energie wird zu einem sichtbaren Kreislauf
 
-Energie wurde in The Silence erstmals als Ergebnis geeigneter Prozesse eingeführt. The Awakening erweitert dieses Verständnis.
+Das erste energetische Potenzial gehört zum kosmischen Anfangszustand, der mit THE FIRST DISTURBANCE beginnt. In The Silence selbst existiert keine Energie. Erst geeignete Prozesse nach dem Ursprungsgeschehen machen das vorhandene Potenzial nutzbar. The Awakening erweitert diese frühe Verfügbarkeit zu sichtbaren und miteinander verbundenen Energieflüssen.
 
 Energie soll nicht nur als Zahl in einer Ressourcenanzeige existieren. Ihre Entstehung, Bewegung, Bindung und Nutzung sollen im Universum beobachtbar werden.
 
@@ -142,11 +142,11 @@ In The Awakening wird der Energiefluss erstmals zu einem zentralen sichtbaren El
 
 ### 4.2 Energiequellen und Energieverbrauch
 
-Erste Resonanzmuster und Phänomene können Energie erzeugen, aufnehmen, speichern, binden oder weitergeben.
+Erste Resonanzmuster und Phänomene können vorhandene Energie aufnehmen, speichern, binden, übertragen oder durch definierte Umwandlungsprozesse in nutzbare Formen überführen. Als Energiequelle gelten sie nur, wenn ein entsprechender Bestand oder eine nachvollziehbare Umwandlung zugrunde liegt.
 
 Mögliche Vorgänge:
 
-- Ein stabiles Resonanzmuster hält einen Energiefluss aufrecht.
+- Ein stabiles Resonanzmuster hält einen Energiefluss aufrecht, dessen Quelle an anderer Stelle oder in einem gebundenen Bestand liegt.
 - Ein Phänomen nimmt Energie aus seiner Umgebung auf.
 - Eine Wechselwirkung überträgt Energie zwischen zwei Bereichen.
 - Ein Prozess bindet Energie vorübergehend.
