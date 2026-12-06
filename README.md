@@ -4,7 +4,7 @@
 
 ECHOES ist eine grafisch anspruchsvolle **Incremental-Sandbox-Simulation**, in der der Spieler ein lebendiges Universum erschafft, entdeckt und beobachtet.
 
-Der Spieler beginnt in absoluter Leere. Aus Echos, Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entstehen neue Formen der Existenz. Das Universum wartet nicht einfach auf Eingaben: Es entwickelt sich eigenständig anhand der Bedingungen und Beziehungen, die der Spieler geschaffen hat.
+Der Ursprung von ECHOES ist THE SILENCE: absolute Nichtexistenz. Ohne bekannten Auslöser entsteht spontan die erste Existenz. Ihre erste erkennbare Veränderung wird zum THE FIRST ECHO. Aus Echos, Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entwickeln sich neue Formen der Existenz. Das Universum wartet nicht einfach auf Eingaben: Es entwickelt sich eigenständig anhand seiner Bedingungen und Wechselwirkungen.
 
 ECHOES ist kein gewöhnliches Idle-Spiel, kein Städtebau-, Fabrik- oder Tycoon-Spiel. Es ist eine offene kosmische Schöpfungs-Sandbox, deren Systeme durch Experimente und emergente Wechselwirkungen immer neue Möglichkeiten hervorbringen.
 
