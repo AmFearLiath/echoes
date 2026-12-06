@@ -2,8 +2,8 @@
 ## Player Capabilities & Interaction System
 
 **Dokument:** Spielerfähigkeiten, Tätigkeitsbereiche und Interaktionsvermittlung  
-**Version:** 0.1  
-**Status:** Konzeptentwurf – grundlegende Tätigkeitsbereiche und Vermittlungsprinzipien definiert; konkrete Werkzeuge, Bedienabläufe und Freischaltbedingungen offen  
+**Version:** 0.2  
+**Status:** Konzeptentwurf – grundlegende Tätigkeitsbereiche und Vermittlungsprinzipien definiert; das Bediengrundmodell ist in `PLAYER_INTERACTION_MODEL.md` beschrieben; konkrete Eingabebelegung und Detailwerkzeuge bleiben offen  
 **Zuordnung:** Game Design / Gameplay / UX  
 **Grundlagen:** \`FOUNDATION.md\`, \`GAMEPLAY.md\`, \`THE_SILENCE.md\`, \`SYSTEM_MODEL.md\`, \`RESONANCE_SYSTEM.md\`, \`PHENOMENA_SYSTEM.md\`, \`RESOURCE_SYSTEM.md\`, \`EVOLUTION_SYSTEM.md\`  
 **Zweck:** Dieses Dokument definiert, was der Spieler in ECHOES grundsätzlich tun kann, wie diese Möglichkeiten voneinander abgegrenzt sind, wie sie durch Werkzeuge umgesetzt werden und wie das Spiel sie verständlich und organisch vermittelt.
@@ -535,7 +535,7 @@ Die UI muss zwischen folgenden Zuständen unterscheiden:
 - unbekannt;
 - nicht anwendbar.
 
-Die konkrete visuelle Gestaltung wird im UI/UX-Konzept festgelegt.
+Die konkrete visuelle Gestaltung wird im UI/UX-Konzept festgelegt. Das übergreifende Bedienmodell für Navigation, Auswahl, Fokus und kontextbezogene Aktionen ist in `PLAYER_INTERACTION_MODEL.md` beschrieben.
 
 ---
 
@@ -567,6 +567,8 @@ ECHOES soll ausdrücklich nicht werden:
 ---
 
 ## 12. Offene Designentscheidungen
+
+Die konkrete Interaktionslogik wird nicht hier, sondern im ergänzenden Dokument `PLAYER_INTERACTION_MODEL.md` ausgearbeitet. Dieses Dokument konzentriert sich auf die Frage, welche Tätigkeiten und Möglichkeiten dem Spieler grundsätzlich zur Verfügung stehen.
 
 Folgende Punkte benötigen spätere Detailkonzepte und Prototyping:
 
