@@ -364,7 +364,7 @@ Daraus folgen verbindliche Regeln:
 - Der Anfangszustand enthält ein begrenztes, aber nicht zwingend gleichmäßig verteiltes energetisches Potenzial.
 - Dieses Potenzial kann zunächst gebunden, konzentriert, verteilt oder nur teilweise verfügbar sein.
 - Die erste nutzbare Energie wird verfügbar, sobald innerhalb des entstehenden Universums geeignete Bedingungen und Prozesse bestehen.
-- Die erste Energiequelle muss deshalb kein sichtbares Objekt und kein stellare Phänomen sein. Sie kann zunächst als energetischer Zustand oder Prozess des jungen Universums auftreten.
+- Die erste Energiequelle muss deshalb weder ein sichtbares Objekt noch eine stellare Erscheinung sein. Sie kann zunächst als energetischer Zustand oder Prozess des jungen Universums auftreten.
 - Spätere Quellen müssen auf vorhandenen Beständen, definierten Umwandlungen oder ausdrücklich festgelegten kosmischen Vorgängen beruhen.
 - Innerhalb der laufenden Simulation darf Energie nicht ohne Quelle, Umwandlungsregel oder klar gekennzeichnetes kosmisches Ereignis hinzugefügt werden.
 
