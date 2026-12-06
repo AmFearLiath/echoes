@@ -125,12 +125,12 @@ ECHOES basiert nicht auf einer starren Liste klassischer Ressourcen. Seine Grund
 
 | Element | Bedeutung | Konzeptionelle Rolle |
 |---|---|---|
-| Echo | Erste erkennbare Manifestation beziehungsweise Veränderung einer Existenz | Fundamentales Element; kann in späteren Spielmechaniken als Ressource auftreten |
-| Frequenz | Individuelle Schwingung und charakteristische Eigenschaft | Eigenschaft und experimenteller Parameter |
-| Resonanz | Wechselwirkung zwischen Frequenzen | Prozess/Zustand und möglicherweise messbare Ressource |
-| Energie | Potenzial für Veränderung und Entwicklung | Entwicklungsressource |
-| Materie | Verdichtete Existenz | Existenz- und Entwicklungsressource |
-| Bewusstsein | Komplexe Organisation und eigenständige Entwicklung | Fortgeschrittener Zustand und potenziell wertvolle Ressource |
+| Echo | Erste erkennbare Manifestation beziehungsweise Veränderung einer Existenz | Fundamentales Element; eine abgrenzbare Echo-Ausprägung kann unter definierten Bedingungen als Ressource auftreten |
+| Frequenz | Individuelle Schwingung und charakteristische Eigenschaft | Eigenschaft und experimenteller Parameter, keine gewöhnliche Ressource |
+| Resonanz | Wechselwirkung zwischen Frequenzen | Beziehung, Prozess oder Zustand; ein eigenständiges Resonanzprodukt kann gegebenenfalls Ressource sein |
+| Energie | Potenzial für Veränderung und Entwicklung | Grundlage, die als Zustand, Feld, Bestand oder Fluss auftreten kann; nicht automatisch sammelbar |
+| Materie | Verdichtete Existenz | Grundlage, die als verteilte, gebundene oder abtrennbare Bestände auftreten kann |
+| Bewusstsein | Komplexe Organisation und eigenständige Entwicklung | Fortgeschrittener Zustand; nicht automatisch eine Ressource oder ein Verbrauchsgegenstand |
 
 #### Echo
 
@@ -182,53 +182,50 @@ Das Universum ist ein zusammenhängendes System und keine Produktionsstraße.
 
 ## 5. Das dynamische Ressourcensystem
 
-Eine der wichtigsten Eigenschaften von ECHOES ist die Möglichkeit, Ressourcen dynamisch entstehen zu lassen.
+Eine der wichtigsten Eigenschaften von ECHOES ist die Möglichkeit, Ressourcen dynamisch aus den Bedingungen, Prozessen und Wechselwirkungen eines Universums hervorgehen zu lassen.
+
+Dabei ist eine klare Unterscheidung erforderlich: Nicht jede Grundlage ist automatisch ein sammelbarer Bestand, nicht jede Eigenschaft ist eine Ressource und nicht jeder messbare Zustand kann gespeichert oder übertragen werden.
+
+Das Universum ist die primäre Quelle und der eigentliche Träger seiner Ressourcen. Manche Ressourcen wirken unmittelbar im Universum und ermöglichen Prozesse, ohne jemals in den Besitz des Spielers zu gelangen. Andere können unter geeigneten Bedingungen gewonnen, gespeichert, übertragen oder eingesetzt werden.
 
 ### 5.1 Individuelle Echo-Eigenschaften
 
 Jedes Echo kann unterschiedliche Eigenschaften besitzen, darunter:
 
-- Frequenz
-- Amplitude
-- Phase
-- Stabilität
-- Resonanzfähigkeit
-- Weitere Eigenschaften, die später entdeckt werden
+- Frequenz, sofern ein Frequenzprofil ausgebildet wurde.
+- Amplitude und Phase.
+- Stabilität.
+- Resonanzfähigkeit.
+- Weitere Eigenschaften, die später entdeckt werden.
 
-Diese Eigenschaften beeinflussen, wie ein Echo mit anderen Elementen interagiert.
+Diese Eigenschaften beeinflussen, wie ein Echo mit anderen Elementen interagiert. Sie sind nicht automatisch Ressourcen.
 
 ### 5.2 Abgeleitete Ressourcen
 
-Durch Wechselwirkungen können vollkommen neue Ressourcen entstehen.
+Durch Wechselwirkungen können neue Ressourcen entstehen, sofern ein eigenständiger nutzbarer Bestand hervorgebracht wird.
 
 Beispiele:
 
-- Bestimmte Frequenzkombinationen erzeugen neue energetische Zustände.
-- Harmonische Resonanzen können besondere Energieformen hervorbringen.
-- Resonanzverdichtung kann neue Materieeigenschaften erzeugen.
-- Komplexe Wechselwirkungen können bislang unbekannte Substanzen hervorbringen.
+- Bestimmte Prozesse erzeugen neue energetische Zustände oder speicherbare Energieformen.
+- Resonanzwirkungen können besondere Energie- oder Materieausprägungen ermöglichen.
+- Verdichtungsprozesse können neue stoffliche Bestände hervorbringen.
+- Komplexe Wechselwirkungen können bislang unbekannte Substanzen erzeugen.
 
-Ressourcen müssen nicht von Anfang an vollständig definiert sein.
-
-Das System soll neue Ressourcen anhand ihrer Eigenschaften und ihrer spielmechanischen Bedeutung klassifizieren können.
+Eine Wechselwirkung erzeugt nicht automatisch eine Ressource. Ihre Ergebnisse müssen nachvollziehbar sein und einen eigenständigen Zweck besitzen.
 
 ### 5.3 Ressourcenkategorien
 
-1. Grundlegende Existenzressourcen.
-2. Abgeleitete Ressourcen.
-3. Seltene Phänomen-Essenzen.
+Das detaillierte Ressourcenmodell unterscheidet fundamentale beziehungsweise grundlagenbezogene Ressourcen, abgeleitete Ressourcen, seltene Phänomen-Essenzen und autonom erzeugte Ressourcen.
 
-Nicht jede Eigenschaft ist eine Ressource. Nicht jede Wechselwirkung erzeugt eine neue Ressource.
-
-Das System soll eine große Vielfalt ermöglichen, ohne den Spieler mit unnötiger Ressourcenverwaltung zu überfordern.
+Diese Kategorien sind keine linearen Produktionsstufen. Bestand, Fluss und Verfügbarkeit bleiben getrennte Größen.
 
 ### 5.4 Prinzip der Klassifizierung
 
 Die theoretische Vielfalt möglicher Ressourcen kann enorm sein. Der Spieler soll jedoch nur solche Unterschiede verwalten müssen, die spielmechanisch tatsächlich relevant sind.
 
-Ähnliche Ressourcenprofile benötigen nicht automatisch eigene Ressourcentypen. Eine neue Ressourcenidentität oder Entdeckung sollte dann entstehen, wenn sich Eigenschaften oder Verhalten bedeutend unterscheiden.
+Ähnliche Ressourcenprofile benötigen nicht automatisch eigene Ressourcentypen. Eine neue Ressourcenidentität ist dann sinnvoll, wenn sich Verhalten, Verwendung oder Wechselwirkungen bedeutend unterscheiden.
 
----
+Die verbindlichen Regeln zu Ressourcentypen, Beständen, Energie, Materie, Resonanzprodukten, Gewinnung und Spielerbesitz sind in `RESOURCE_SYSTEM.md` beschrieben.
 
 ## 6. Phänomene – Manifestationen der Existenz
 
