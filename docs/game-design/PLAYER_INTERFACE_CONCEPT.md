@@ -2,7 +2,7 @@
 ## Player Interface Concept
 
 **Dokument:** Zusammenhängendes UI-/UX-Konzept für die Spieleroberfläche  
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Konzeptentwurf – Informationsarchitektur, visuelle Hierarchie und zentrale UI-Verhalten vorgeschlagen; konkrete Maße, Eingabebelegung und visuelle Assets bleiben offen  
 **Zuordnung:** Game Design / UI / UX  
 **Grundlagen:** `FOUNDATION.md`, `GAMEPLAY.md`, `THE_SILENCE.md`, `THE_AWAKENING.md`, `PLAYER_CAPABILITIES.md`, `PLAYER_INTERACTION_MODEL.md`  
@@ -548,6 +548,17 @@ Ein erster Prototyp gilt als konzeptionell erfolgreich, wenn:
 - Cosmic Diorama und Living Universe dieselbe Interaktionslogik verwenden,
 - die Oberfläche auch bei mehreren sichtbaren Zielen übersichtlich bleibt,
 - die Welt nicht durch permanente UI-Elemente verdrängt wird.
+
+## 20.1 Visuelle Referenz
+
+Die Datei [`UI-Reference.png`](UI-Reference.png) ist eine illustrative visuelle Referenz für die zuvor beschriebenen UI-/UX-Prinzipien.
+
+Sie dient als Ausgangspunkt für die weitere Gestaltung und soll insbesondere die mögliche räumliche Anordnung von World View, Navigation, Focus Panel und kontextbezogenen Werkzeugen veranschaulichen. Sie ist ausdrücklich **kein finales UI-Design und keine verbindliche Vorgabe** für Layout, Farben, Informationsumfang oder Interaktionsabläufe.
+
+Einige Elemente der Grafik – beispielsweise beispielhafte Messwerte, Fortschrittsanzeigen oder Aktionsleisten – sind rein illustrativ. Sie stellen keine beschlossenen Spielmechaniken, Ressourcenanzeigen oder dauerhaft sichtbaren HUD-Elemente dar. Maßgeblich bleiben die konzeptionellen Grundsätze dieses Dokuments: World first, Context over clutter, Progressive disclosure und Clarity without certainty.
+
+![Illustrative UI-Referenz für ECHOES](UI-Reference.png)
+
 
 ## 20. Zusammenfassung
 
