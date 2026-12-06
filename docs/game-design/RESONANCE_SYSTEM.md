@@ -2,8 +2,8 @@
 ## Das Resonanzsystem
 
 **Dokument:** Fachkonzept für Frequenzen, Resonanzbeziehungen und resonanzbasierte Wechselwirkungen  
-**Version:** 0.1  
-**Status:** Arbeitsentwurf – fachliche Struktur und Designprinzipien ausgearbeitet, mathematische Modelle und Balancing offen  
+**Version:** 0.2  
+**Status:** Arbeitsentwurf – mit der Trennung von THE FIRST EXISTENCE und THE FIRST ECHO abgeglichen; mathematische Modelle und Balancing offen  
 **Zuordnung:** Game Design / Simulationssysteme  
 **Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `THE_SILENCE.md`, `THE_AWAKENING.md`  
 **Zweck:** Dieses Dokument definiert, was Resonanz in ECHOES bedeutet, wie sie aus individuellen Frequenzeigenschaften entsteht, welche Wirkungen sie haben kann und wie der Spieler sie untersucht und beeinflusst.
@@ -80,9 +80,9 @@ Wenn eine Resonanz einen Energiefluss erzeugt oder verändert, muss dieser Vorga
 
 ## 3. Frequenzprofile
 
-Jedes Echo besitzt ein individuelles Frequenzprofil. Auch Phänomene können Frequenzen erzeugen, aufnehmen oder beeinflussen.
+Echos können ein individuelles Frequenzprofil ausbilden, sobald ihre Eigenschaften eine entsprechende Beschreibung zulassen. Auch Phänomene können Frequenzen erzeugen, aufnehmen oder beeinflussen.
 
-Das Frequenzprofil ist die Grundlage für Resonanzbeziehungen.
+Ein vorhandenes und ausreichend beschreibbares Frequenzprofil ist eine Grundlage für Resonanzbeziehungen. Nicht jede Existenz oder Manifestation muss bereits von Anfang an eine Frequenz besitzen.
 
 ### 3.1 Mögliche Profilmerkmale
 
@@ -101,9 +101,9 @@ Diese Merkmale sind ein fachliches Arbeitsmodell. Nicht jedes Element muss alle 
 
 ### 3.2 Individuelle Identität
 
-Echos sollen nicht bloß Kopien eines generischen Frequenzwerts sein.
+Frequenztragende Echos sollen nicht bloß Kopien eines generischen Frequenzwerts sein.
 
-Ihre Profile können sich unterscheiden. Unterschiede können aus Schöpfungsbedingungen, gezielten Eingriffen, Wechselwirkungen und kontrollierter Variation hervorgehen.
+Wenn Echos ein Frequenzprofil ausgebildet haben, können sich diese Profile unterscheiden. Unterschiede können aus Entstehungsbedingungen, gezielten Eingriffen, Wechselwirkungen und kontrollierter Variation hervorgehen.
 
 Die individuelle Identität eines Echos bleibt erhalten, auch wenn sein Frequenzprofil durch Prozesse verändert wird.
 
@@ -117,7 +117,7 @@ Technische Hilfswerte müssen nicht automatisch zu sichtbaren Spielwerten werden
 
 ### 3.4 Veränderliche Frequenzprofile
 
-Ein Frequenzprofil ist nicht zwingend statisch.
+Sobald ein Echo oder Phänomen ein Frequenzprofil ausgebildet hat, ist dieses nicht zwingend statisch.
 
 Es kann sich verändern durch:
 
@@ -933,7 +933,7 @@ Resonanz ist das Prinzip, durch das einzelne Eigenschaften zu Beziehungen werden
 
 Sie soll dem Spieler nicht einfach einen weiteren Zahlenwert liefern. Sie soll ihn dazu bringen, Zusammenhänge zu beobachten, Hypothesen aufzustellen, Bedingungen zu verändern und die Folgen seiner Schöpfungen zu entdecken.
 
-> **Ein Echo ist ein Impuls. Eine Resonanz ist eine Beziehung. Und aus Beziehungen kann etwas entstehen, das zuvor nicht existierte.**
+> **Ein Echo macht eine Veränderung unterscheidbar. Eine Frequenz beschreibt ein wiederkehrendes Muster. Eine Resonanz ist eine Beziehung – und aus Beziehungen kann etwas entstehen, das zuvor nicht existierte.**
 
 Das Resonanzsystem bildet damit eine der grundlegenden Säulen des lebendigen Universums von ECHOES.
 
