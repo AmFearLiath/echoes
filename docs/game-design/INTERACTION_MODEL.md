@@ -751,6 +751,25 @@ Es ist ein zusammenhängendes Gefüge aus Eigenschaften, Beziehungen, Energiefl�
 
 ---
 
+## 22. Kopplung, Kooperation und Verschmelzung von Phänomenen
+
+Wechselwirkungen zwischen Phänomenen können unterschiedliche Intensitäten und Organisationsformen annehmen. Räumliche Nähe oder überlagerte Einflussbereiche begründen noch keine Kopplung und erst recht keine Verschmelzung.
+
+- **Wechselwirkung:** Phänomene beeinflussen einander; ihre Identitäten bleiben getrennt.
+- **Kopplung:** Eine gemeinsame Beziehung koordiniert oder verändert Prozesse. Sie kann temporär oder dauerhaft sein.
+- **Kooperation / Symbiose:** Phänomene unterstützen oder stabilisieren einander, bleiben aber eigenständige Instanzen.
+- **Gemeinsame Manifestation:** Eine geteilte Wirkung oder Struktur entsteht, ohne dass daraus automatisch eine neue Identität folgt.
+- **Verschmelzung:** Ein kausaler Prozess verändert oder beendet mindestens eine bisher eigenständige Manifestation und führt zu einer gemeinsamen Organisation.
+
+Die Identitätsentscheidung liegt beim Phänomensystem. Das Interaktionsmodell beschreibt die Beziehungen und den Prozess, darf aber weder IDs vergeben noch Identitäten beenden. Bleiben beide Identitäten eigenständig, ist das Ergebnis keine vollständige Verschmelzung. Setzt sich eine Identität fort, bleibt ihre ID erhalten. Enden beide Identitäten und entsteht eine neue eigenständige Manifestation, vergibt das Phänomensystem eine neue ID mit Herkunftsbeziehungen. Entsteht noch keine eigenständige Manifestation, bleibt der Vorgang ein Prozess.
+
+Eine Transformation eines einzelnen Phänomens ist von der Wechselwirkung mehrerer Phänomene zu trennen. Reversibilität ist eine Eigenschaft des jeweiligen Prozesses; sie darf nicht aus einer sichtbaren Verbindung abgeleitet werden. Energie-, Materie- und Ressourcenbestände verbleiben in den jeweiligen Fachsystemen.
+
+Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Systemgrenzen.
+
+
+---
+
 ## 20. Netzwerkartige Ausbreitung lokaler Wechselwirkungen
 
 Mehrere eigenständige Phänomene können ein räumlich verteiltes Netzwerk lokaler Beziehungen bilden. Eine Veränderung kann entlang geeigneter Beziehungen weitere lokale Wechselwirkungen beeinflussen, muss aber nicht unverändert oder unbegrenzt weitergegeben werden.
