@@ -307,6 +307,9 @@ Der Spieler kann:
 
 Autonomie darf nicht zur Blackbox werden. Ursachen und Auswirkungen müssen nachvollziehbar bleiben.
 
+
+**Systemübergreifender Validierungsfall:** `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md` spielt beispielhaft durch, wie Energiefluss, Resonanz, Materie und mehrere Phänomene ein autonomes Mikrosystem mit begrenzter Rückkopplung bilden können. Der Test ist ein möglicher Verlauf, keine vorgeschriebene Entwicklung für jedes Universum.
+
 ### 5.6 Erste Domains
 
 Domains können als dynamische Einflussregionen entstehen, wenn bestimmte Phänomene, Beziehungen und Bedingungen einen Bereich prägen.
