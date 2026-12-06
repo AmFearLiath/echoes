@@ -569,72 +569,119 @@ Bewusstsein ist dabei kein automatisches Ergebnis von Leben und kein vorgeschrie
 
 ## 8. Phase V – The Consciousness
 
-<badge color="warning">Arbeitsmodell – noch nicht ausgearbeitet</badge>
+<badge color="success">Fachkonzept vorhanden</badge>
 
-**Leitmotiv:** Existenz beginnt, sich selbst und ihre Umgebung wahrzunehmen und eigenständig zu gestalten.
+**Leitmotiv:** Existenz beginnt, sich selbst und ihre Umgebung wahrzunehmen – und entwickelt die Möglichkeit, selbst zu gestalten.
 
-The Consciousness rückt die Entstehung und Entwicklung bewusster Existenzformen in den Mittelpunkt.
+The Consciousness rückt die Entstehung und Entwicklung bewusster Existenzformen in den Mittelpunkt. Das Universum kann nun nicht nur autonome Prozesse und komplexe Lebensformen hervorbringen, sondern auch Existenzformen, die Informationen integrieren, Erfahrungen nutzen und zunehmend eigenständig handeln.
 
-Bewusstsein ist dabei kein obligatorisches Endprodukt und keine bloße Ressource. Es ist eine qualitative Form organisierter Existenz, die unterschiedliche Ausprägungen annehmen kann.
+Bewusstsein ist kein obligatorisches Ergebnis von The Genesis, kein automatischer Evolutionsendpunkt und keine Ressource. Es ist eine mögliche Organisationsform, die aus unterschiedlichen Grundlagen hervorgehen kann.
 
-### 8.1 Mögliche Entwicklungsschwerpunkte
+Die detaillierte Ausgestaltung ist in `THE_CONSCIOUSNESS.md` sowie im Fachsystem `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` festgehalten.
 
-- Entstehung einfacher Wahrnehmungsformen.
-- Gedächtnis und Erfahrung.
-- Selbstmodelle und Identitätskontinuität.
-- Unterschiedliche Intelligenzprofile.
-- Individuelle und kollektive Bewusstseinsformen.
-- Kommunikation und Beziehungen.
-- Eigenständige Entscheidungen und Absichten.
-- Bewusste Einflussnahme auf Resonanz, Energie und Materie.
-- Neue Formen der Schöpfung durch bereits entstandene Existenz.
+### 8.1 Vom autonomen Prozess zum eigenständigen Akteur
 
-### 8.2 Bewusstsein ist kein Evolutionsendpunkt
+Autonomie allein ist noch kein Bewusstsein. Ein Phänomen kann sich stabilisieren, Energie aufnehmen, auf äußere Einflüsse reagieren und seine Struktur verändern, ohne Informationen zu einem zusammenhängenden inneren Zustand zu integrieren.
 
-Bewusstsein kann aus unterschiedlichen Organisationsformen hervorgehen.
+The Consciousness rückt deshalb eine neue Qualität in den Mittelpunkt:
 
-Es muss weder biologisch noch menschenähnlich sein. Auch verteilte, kollektive, energetische oder hybride Formen bleiben möglich.
+- Informationen werden aufgenommen und miteinander in Beziehung gesetzt.
+- Vergangene Zustände können gegenwärtige Reaktionen beeinflussen.
+- Eine Existenzform kann ihre Umgebung und gegebenenfalls eigene Zustände erfassen.
+- Erfahrungen können zukünftiges Verhalten verändern.
+- Eigenständige Entscheidungen und Absichten können entstehen.
 
-Ein Universum kann mehrere unterschiedliche Bewusstseinsformen hervorbringen, die nicht zwangsläufig dieselben Fähigkeiten besitzen.
+Nicht jede bewusste Form besitzt alle diese Fähigkeiten. Die Epoche umfasst unterschiedliche Ausprägungen und Entwicklungswege.
 
-### 8.3 Vom Reagieren zum bewussten Gestalten
+### 8.2 Unterschiedliche Entstehungswege
 
-Ein bewusstes Phänomen kann seine Umgebung nicht nur aufgrund fester Reaktionsregeln beeinflussen.
+Bewusstsein kann aus komplexen Lebensformen hervorgehen, ist aber nicht an biologische Entwicklung gebunden.
 
-Es kann:
+Mögliche Ausgangspunkte:
 
-- Informationen wahrnehmen.
-- Erfahrungen speichern.
-- Situationen bewerten.
-- Interne Ziele entwickeln.
-- Entscheidungen treffen.
-- Strategien verändern.
-- Beziehungen aufbauen.
-- Neue Prozesse und Phänomene auslösen.
+- Komplexe Lebensformen mit integrierter Wahrnehmung und Erfahrung.
+- Netzwerke mehrerer Lebensformen.
+- Materielle oder kristalline Strukturen mit stabilen Informationsprozessen.
+- Energetische Phänomene mit eigener innerer Organisation.
+- Resonanzfelder und verteilte Netzwerke.
+- Hybride Existenzformen aus Materie, Energie und Resonanz.
 
-Diese Fähigkeiten bleiben begrenzt und individuell. Bewusstsein bedeutet nicht Allwissenheit oder Allmacht.
+Diese Beispiele sind mögliche Entwicklungsrichtungen und keine garantierten Phänomenklassen. Energie, Materie oder Komplexität allein erzeugen kein Bewusstsein.
 
-### 8.4 Neue Formen der Wechselwirkung
+### 8.3 Bewusstsein, Intelligenz und Autonomie
 
-Bewusste Existenzformen können neue Resonanzmuster und Beziehungen hervorbringen.
+Die Begriffe beschreiben unterschiedliche Eigenschaften:
 
-Sie können ihre Umgebung verändern und dadurch neue Bedingungen für andere Lebensformen und Phänomene schaffen.
+- **Autonomie** beschreibt eigenständige Prozesse und Reaktionen.
+- **Wahrnehmung** beschreibt die Aufnahme und Unterscheidung relevanter Informationen.
+- **Bewusstsein** beschreibt die Integration von Informationen zu einem zusammenhängenden inneren Zustand.
+- **Intelligenz** beschreibt die Verarbeitung von Informationen, das Erkennen von Zusammenhängen und das Ableiten von Lösungen.
+- **Absichten und Entscheidungen** können bei komplexeren Formen entstehen, sind aber nicht für jede bewusste Existenz erforderlich.
 
-So entsteht eine weitere Rückkopplungsebene: Das Universum bringt bewusste Existenz hervor, die ihrerseits das Universum verändert.
+Bewusstsein ist nicht automatisch hohe Intelligenz. Intelligenz ist nicht automatisch Bewusstsein. Keine der Eigenschaften ist eine universelle Entwicklungsleiter.
 
-### 8.5 Beziehung zum Spieler
+### 8.4 Individuelle, kollektive und verteilte Formen
 
-Eine ausreichend entwickelte bewusste Form könnte den Spieler als äußere schöpferische Präsenz erkennen.
+Bewusstsein muss nicht an einen einzelnen Körper oder eine klar abgegrenzte Einheit gebunden sein.
 
-Das wäre kein gewöhnlicher Dialog und keine automatische Spielmechanik. Es könnte ein außergewöhnliches Ereignis sein, das aus Wahrnehmungsfähigkeit, Erfahrung und geeigneten Bedingungen hervorgeht.
+Mögliche Organisationsformen:
 
-### 8.6 Möglicher Übergang zu The Beyond
+- Individuelle Existenzformen mit eigener Identität.
+- Kollektive Formen, deren Bestandteile Informationen austauschen und koordinierte Muster bilden.
+- Verteilte Formen, deren Organisation über räumlich getrennte Bestandteile oder Netzwerke besteht.
 
-The Beyond soll über die bloße Existenz bewusster Formen hinausweisen.
+Die Bestandteile einer kollektiven oder verteilten Form müssen nicht zwangsläufig ihre Eigenständigkeit verlieren. Aufteilung, Verbindung und Veränderung können unterschiedliche Identitätsfolgen besitzen.
 
-Es kann den Schwerpunkt auf die langfristigen Folgen bewusster Schöpfung, universumsübergreifende Beziehungen und die Weiterentwicklung des Kosmos legen.
+Bewusstsein führt nicht automatisch zu Sprache, Kultur, Gesellschaft oder Technologie. Solche Entwicklungen bleiben optionale Möglichkeiten.
 
-Die konkrete Bedeutung bleibt offen.
+### 8.5 Vom Wahrnehmen zum Gestalten
+
+Bewusste Existenzformen können ihre Umgebung nicht nur durch feste Reaktionsregeln beeinflussen. Sie können aufgrund integrierter Informationen und eigener Entscheidungen handeln.
+
+Je nach ihren Fähigkeiten können sie:
+
+- Energieflüsse beeinflussen.
+- Resonanzbeziehungen aufbauen oder verändern.
+- Materielle Strukturen verändern.
+- Andere Phänomene beeinflussen.
+- Neue Verbindungen und Organisationsformen hervorbringen.
+- Bedingungen für weitere Entwicklungen schaffen.
+
+Diese Handlungen bleiben durch Fähigkeiten, Informationen und Umgebungsbedingungen begrenzt. Bewusstsein bedeutet weder Allwissenheit noch Allmacht.
+
+### 8.6 Kommunikation und Beziehungen
+
+Kommunikation muss nicht sprachlich sein. Informationen können über Frequenzen, Resonanzmuster, wiederkehrende Signale, materielle oder energetische Verbindungen und gemeinsame Informationsfelder ausgetauscht werden.
+
+Unterschiedliche bewusste Formen müssen einander nicht sofort erkennen oder verstehen. Gemeinsame Kommunikationsbedingungen können sich erst durch Entwicklung und Wechselwirkung bilden.
+
+Soziale Strukturen und Kulturen können entstehen, sind aber keine Pflichtentwicklung dieser Epoche.
+
+### 8.7 Rolle des Spielers
+
+Der Spieler bleibt Observer und Resonator. Er entdeckt ungewöhnliche Reaktionen, untersucht Wahrnehmung und Verhalten, versteht schrittweise Fähigkeiten und Beziehungen und gestaltet Bedingungen, unter denen neue Entwicklungen möglich werden.
+
+Er muss keine einzelnen Wesen permanent verwalten, versorgen oder steuern. Direkter Kontakt und sprachliche Kommunikation sind optionale Möglichkeiten.
+
+Die Entstehung einer bewussten Existenz kann als besonderes Entdeckungsereignis vermittelt werden. Die Erkenntnis entsteht schrittweise und bleibt an das tatsächliche Wissen des Spielers gebunden.
+
+### 8.8 Schutz und Autonomie
+
+Autonome Akteure dürfen nicht zu unkontrollierbaren Zerstörern werden. Ihre Eingriffe folgen ihren Fähigkeiten, Zielen, Informationen und Bedingungen.
+
+Bedeutende Veränderungen müssen aus der Simulation heraus nachvollziehbar sein. Der Spieler muss kritische Entwicklungen erkennen und sinnvolle Einflussmöglichkeiten behalten, ohne eine permanente Schutz- oder Reparaturpflicht zu erhalten.
+
+### 8.9 Übergang zu The Beyond
+
+The Consciousness rückt die Entstehung bewusster Existenz und die ersten Formen eigenständiger Gestaltung in den Mittelpunkt.
+
+The Beyond betrachtet die langfristigen Möglichkeiten, die daraus entstehen können: weitgehend autonome kosmische Systeme, neue Schöpfungsformen und Beziehungen zwischen Universen.
+
+Ein Übergang kann sinnvoll werden, wenn bewusste Existenzformen dauerhaft eigenständige Veränderungen und neue kosmische Zusammenhänge hervorbringen können. Das ist kein fester Schwellenwert und kein Pflichtziel.
+
+### 8.10 Emotionaler Kern
+
+> Das Universum bringt nicht nur Leben hervor. Es bringt Existenzformen hervor, die ihre Welt auf eigene Weise erleben – und beginnen können, sie selbst zu gestalten.
 
 ---
 
