@@ -79,14 +79,6 @@ Ein Stern ist beispielsweise nicht mit der Energie gleichzusetzen, die er abgibt
 
 ### 2.4 Keine vollständige physikalische Simulation
 
-### 2.5 Kosmologischer Anfangszustand und laufende Energiebilanz
-
-Der Ursprung der ersten Energie ist von gewöhnlicher Energieerzeugung innerhalb eines bereits bestehenden Universums zu unterscheiden. Der kosmische Anfangszustand setzt den ersten energetischen Bestand beziehungsweise das erste energetische Potenzial. Sobald die reguläre Simulation einsetzt, müssen alle weiteren Bestandsänderungen durch Quellen, Senken, Übertragungen oder definierte Umwandlungen erklärbar sein.
-
-Damit bleiben zwei Ebenen sauber getrennt: Der Ursprung des Universums ist eine gesetzte kosmologische Anfangsbedingung; die Entwicklung des Universums folgt anschließend nachvollziehbaren Simulationsregeln.
-
-
-
 ECHOES muss keine reale Thermodynamik, Quantenphysik oder Astrophysik vollständig nachbilden.
 
 Das Energiemodell benötigt jedoch:
@@ -99,6 +91,12 @@ Das Energiemodell benötigt jedoch:
 - Verständliche Auswirkungen für den Spieler.
 
 Spielmechanische Vereinfachungen sind zulässig, solange sie innerhalb des Universums konsistent bleiben.
+
+### 2.5 Kosmologischer Anfangszustand und laufende Energiebilanz
+
+Der Ursprung der ersten Energie ist von gewöhnlicher Energieerzeugung innerhalb eines bereits bestehenden Universums zu unterscheiden. Der kosmische Anfangszustand setzt den ersten energetischen Bestand beziehungsweise das erste energetische Potenzial. Sobald die reguläre Simulation einsetzt, müssen alle weiteren Bestandsänderungen durch Quellen, Senken, Übertragungen oder definierte Umwandlungen erklärbar sein.
+
+Damit bleiben zwei Ebenen sauber getrennt: Der Ursprung des Universums ist eine gesetzte kosmologische Anfangsbedingung; die Entwicklung des Universums folgt anschließend nachvollziehbaren Simulationsregeln.
 
 ---
 
