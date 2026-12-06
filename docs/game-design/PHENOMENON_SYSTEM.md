@@ -1080,3 +1080,28 @@ Das Universum soll dadurch nicht wie eine Sammlung platzierter Objekte wirken, s
 ---
 
 *Ende des Phänomensystem-Arbeitsentwurfs.*
+
+---
+
+## 1. Netzwerkphänomene und verteilte Emergenz
+
+Mehrere eigenständige Phänomene können durch lokale Beziehungen ein größeres Wirkungsgefüge bilden. Das Phänomensystem muss dabei drei Ebenen unterscheiden:
+
+1. Die Identitäten der beteiligten Einzelphänomene.
+2. Das Netzwerk aus Beziehungen und lokalen Wechselwirkungen.
+3. Eine möglicherweise emergente Eigenschaft oder eigenständige Manifestation auf Netzwerkebene.
+
+Ein Beziehungsnetzwerk wird nicht allein durch Größe, Dauer oder Komplexität zu einem Phänomen. Auch eine emergente Eigenschaft – etwa eine selektive Weitergabe von Veränderungen – ist zunächst nur eine Eigenschaft des Netzwerks.
+
+Eine eigenständige Netzwerk-Phänomeninstanz darf nur entstehen, wenn alle vier Kriterien erfüllt sind:
+
+- unterscheidbare Manifestation;
+- eigene Identität und nachvollziehbare Herkunft;
+- eigene, von den Einzelwirkungen unterscheidbare Wirkung;
+- zeitliche Kontinuität dieser Identität über einen relevanten Verlauf.
+
+Die ursprünglichen Phänomene behalten ihre Identität, solange keine eigenständige Identitätsregel eine Veränderung, Teilung oder Verschmelzung begründet. Ein Netzwerkphänomen ist keine automatische Verschmelzung seiner Bestandteile und impliziert weder Bewusstsein noch kollektive Intelligenz.
+
+Netzwerkartige Wechselwirkungen können sich lokal fortsetzen, verzweigen, abschwächen, enden oder in Teilnetzwerke zerfallen. Räumliche Nähe allein erzeugt keine Beziehung. Eine Ausbreitung benötigt bei jedem Übergang eine nachvollziehbare Beziehung und passende Bedingungen. Das Phänomensystem verantwortet Identität und Lebenszyklus; Resonanz, Energie, Materie, Raum und Prozesse verbleiben in den jeweiligen Fachsystemen.
+
+Der fünfte Validierungsfall `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` prüft diese Abgrenzungen anhand mehrerer eigenständiger Phänomene.
