@@ -2,7 +2,7 @@
 
 **Dokument:** Konzeptioneller End-to-End-Test der frühen Universumssimulation  
 **Version:** 0.1  
-**Status:** Arbeitsmodell – Systemübergänge und Kausalität geprüft; konkrete Parameter, Formeln und Energieursprung weiterhin offen  
+**Status:** Konzeptuell konsolidierter Validierungsfall – die fünf im Durchlauf erkannten Grundsatzfragen sind durch abgestimmte Systemregeln beantwortet; konkrete Parameter, Formeln und technische Umsetzung bleiben offen  
 **Zuordnung:** Game Design / Simulationsarchitektur / Gameplay  
 **Grundlagen:** `FOUNDATION.md`, `THE_SILENCE.md`, `FIRST_ECHO.md`, `THE_AWAKENING.md`, `RESONANCE_SYSTEM.md`, `ENERGY_FLOW_SYSTEM.md`, `PHENOMENON_SYSTEM.md`, `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md`, `GAMEPLAY.md`, `PLAYER_INTERACTION_MODEL.md`, `SIMULATION_ARCHITECTURE.md`  
 **Zweck:** Dieses Dokument spielt einen kleinen, zusammenhängenden Ausschnitt der ECHOES-Simulation durch. Es prüft, ob Echo, Frequenz, Resonanz, Energiefluss, Phänomenentstehung, Spielerwissen und Einflussnahme logisch ineinandergreifen.
@@ -527,33 +527,59 @@ Der Durchlauf gilt konzeptionell als konsistent, wenn alle folgenden Aussagen zu
 
 ---
 
-## 9. Erkannte offene Punkte
+## 9. Geklärte Grundsatzfragen und verbleibende Detailarbeit
 
-Der Durchlauf zeigt, welche Fragen vor einer konkreten Implementierung noch geklärt werden müssen.
+Der Durchlauf hat fünf Grundsatzfragen sichtbar gemacht. Sie sind nun durch die zuständigen Fachkonzepte beantwortet. Offen bleiben nur konkrete Parameter, Balancing-Werte, Algorithmen und technische Datenstrukturen.
 
-### 9.1 Ursprung der ersten verfügbaren Energie
+### 9.1 Ursprung der ersten verfügbaren Energie – geklärt
 
-Der Test benötigt einen bereits vorhandenen Energiebestand, dessen Ursprung nachvollziehbar ist. Das Energiesystem beschreibt Quellen, Senken, Bestände und Umwandlungen, legt aber noch nicht abschließend fest, wie die erste nutzbare Energie im Universum entsteht.
+Die erste Energie gehört zum kosmischen Anfangszustand. THE FIRST DISTURBANCE begründet den ersten energetischen Zustand des entstehenden Universums. Das ist eine kosmologische Anfangsbedingung und keine gewöhnliche Energieproduktion innerhalb eines bereits laufenden Universums.
 
-**Bedeutung:** Dies ist eine grundlegende Abhängigkeit. Sie darf nicht durch die Behauptung ersetzt werden, Resonanz erzeuge Energie.
+Ab Beginn der regulären Simulation gelten die normalen Bilanzregeln: Jede weitere Energieänderung benötigt eine identifizierbare Quelle, einen vorhandenen Bestand oder eine definierte Umwandlung. THE FIRST EXISTENCE ist nicht mit Energie gleichzusetzen; THE FIRST ECHO erzeugt nicht automatisch Energie.
 
-### 9.2 Entstehung späterer Echo-Manifestationen
+Maßgebliche Quelle: ENERGY_FLOW_SYSTEM.md, Abschnitt 6.5.
 
-Die Grundlagen erlauben spätere Manifestationen unter geeigneten Bedingungen. Noch genauer zu definieren ist, welche Prozesse eine weitere Echo-Manifestation hervorbringen können und wie sich ihre Identität von der ursprünglichen Manifestation unterscheidet.
+### 9.2 Entstehung späterer Echo-Manifestationen – geklärt
 
-### 9.3 Mindestmerkmale eines eigenständigen Phänomens
+Weitere Echos entstehen, wenn ein Prozess aus einer bestehenden Existenz oder Manifestation eine neue, unterscheidbare Veränderung hervorbringt. Das kann durch Zustandsänderung, Wechselwirkung, Energie- oder Materieprozesse, Resonanz oder autonome kosmische Vorgänge geschehen. Eine Resonanz ist keine Pflichtvoraussetzung.
 
-Das Phänomensystem unterscheidet Muster und Phänomen bereits konzeptionell. Für die spätere Simulation müssen die Mindestmerkmale einer eigenständigen Identität präzisiert werden, ohne jede Erscheinung in starre Pflichtfelder zu pressen.
+Jede neue Echo-Manifestation besitzt eine eigene Identität und Herkunft. Eine bloße Zustandsänderung derselben Manifestation erzeugt dagegen kein neues Echo.
 
-### 9.4 Energiefluss und Resonanzwirkung
+Maßgebliche Quelle: FIRST_ECHO.md, Abschnitt 6.1.
 
-Die Systeme sind fachlich getrennt. Noch offen sind die konkreten Regeln, mit denen Resonanz Übertragungskapazität, Stabilität oder Verfügbarkeit beeinflussen kann, ohne die Energiebilanz zu verletzen.
+### 9.3 Mindestmerkmale eines eigenständigen Phänomens – geklärt
 
-### 9.5 Zeitliche Stabilität und Autonomie
+Eine Erscheinung wird als Phänomen-Instanz geführt, wenn sie eine unterscheidbare Manifestation, eine eigene Identität, mindestens eine eigenständige Wirkung und zeitliche Kontinuität besitzt. Kontinuität kann auch durch eigenständige Entwicklung oder Selbsterneuerung entstehen; eine lange Lebensdauer ist keine Pflicht. Dauer oder visuelle Auffälligkeit allein reichen nicht aus.
 
-Es fehlen konkrete, aber nicht zwingend numerisch sichtbare Kriterien dafür, wann ein wiederkehrendes Muster als dauerhaft gilt und wann ein Prozess eigenständig fortgeführt werden kann.
+Grenzfälle bleiben zunächst als unklassifizierte Manifestation, Prozess oder Muster bestehen.
 
-Diese Fragen sind keine Fehler des Durchlaufs. Sie sind die nächsten fachlichen Entscheidungen, die der Test sichtbar macht.
+Maßgebliche Quelle: PHENOMENON_SYSTEM.md, Abschnitt 3.1.
+
+### 9.4 Energiefluss und Resonanzwirkung – geklärt
+
+Resonanz kann einen Energiefluss ermöglichen, blockieren, stabilisieren, abschwächen, umlenken oder seine Kapazität beeinflussen. Sie kann außerdem einen Freisetzungs- oder Umwandlungsprozess auslösen, sofern dafür ein vorhandener Bestand und eine definierte Regel existieren.
+
+Resonanz ist jedoch keine eigenständige Energiequelle. Das Energiesystem verbucht jede tatsächliche Energieänderung und hält die Bilanz konsistent.
+
+Maßgebliche Quelle: RESONANCE_SYSTEM.md, Abschnitt 5.6.1, sowie ENERGY_FLOW_SYSTEM.md.
+
+### 9.5 Zeitliche Stabilität und Autonomie – geklärt
+
+Stabilität bedeutet, dass eine Struktur oder ein Phänomen seine identitätsprägenden Merkmale unter bestimmten Bedingungen bewahrt. Stabilität ist kein Stillstand und keine Garantie ewiger Existenz. Ein Muster kann stabil sein, ohne ein Phänomen zu werden.
+
+Ein Prozess ist autonom, wenn er nach seinem Start anhand eigener Zustände, Eigenschaften und Umgebungsbedingungen ohne fortlaufende Spieleranweisung weiterläuft. Autonomie ist begrenzt und regelgebunden. Sie kann ruhen, sich verändern oder enden, wenn ihre Voraussetzungen entfallen. Der Spieler muss solche Prozesse nicht permanent beaufsichtigen.
+
+Maßgebliche Quellen: RESONANCE_SYSTEM.md, Abschnitt 8, PHENOMENON_SYSTEM.md, Abschnitt 8, und SIMULATION_ARCHITECTURE.md.
+
+### 9.6 Verbleibende Detailarbeit
+
+- Konkrete Regeln und Daten für die frühe Bereitstellung des Anfangspotenzials.
+- Welche frühen Phänomene oder Prozesse das vorhandene Potenzial zuerst nutzbar machen.
+- Numerische beziehungsweise qualitative Gewichtung von Resonanz und Übertragungskapazität.
+- Technische Erkennung von Eigenstruktur, Identität und Kontinuität einer Manifestation.
+- Simulationsintervalle, Ereignisprotokollierung und Performance-Grenzen.
+
+Diese Punkte sind keine offenen Grundsatzentscheidungen. Sie gehören in die spätere Balancing-, Detail- und Implementierungsphase.
 
 ---
 
@@ -573,11 +599,10 @@ Der Simulationsdurchlauf bestätigt das grundlegende Zusammenspiel der Konzepte 
 
 ### Empfohlene Reihenfolge der nächsten Arbeit
 
-1. Den Ursprung und die erste Verfügbarkeit von Energie konzeptionell klären.
-2. Die Entstehung weiterer Echo-Manifestationen präzisieren.
-3. Die Mindestmerkmale eines eigenständigen Phänomens festlegen.
-4. Die Wechselwirkung zwischen Resonanz und Energiefluss konkretisieren.
-5. Erst danach ein vereinfachtes, datengetriebenes Simulationsmodell mit Beispielzuständen und nachvollziehbaren Testfällen definieren.
+1. Die beschlossenen Grundregeln in einem vereinfachten, datengetriebenen Simulationsmodell zusammenführen.
+2. Beispielzustände und alternative Verläufe als reproduzierbare Testfälle definieren.
+3. Qualitative Regeln anschließend mit vorsichtigen Parametern und Balancing-Werten konkretisieren.
+4. Prüfen, ob die Spieleroberfläche die Ergebnisse weiterhin ohne wissenschaftliche Vorkenntnisse verständlich vermittelt.
 
 > **Das Ziel ist nicht, eine festgelegte Kette abzuspielen. Das Ziel ist, Regeln zu schaffen, aus denen viele unterschiedliche, aber nachvollziehbare Entwicklungen entstehen können.**
 
