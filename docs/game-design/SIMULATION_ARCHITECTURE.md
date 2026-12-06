@@ -581,6 +581,26 @@ Die Rückkopplung kann beispielsweise so verlaufen:
 
 Die Architektur muss solche Kreisläufe zulassen, ohne Bewusstsein zum allmächtigen Steuerungssystem zu machen.
 
+
+### 7.6 Aus Energiefluss, Resonanz und Materie entsteht ein autonomes Mikrosystem
+
+Der zweite systemübergreifende Validierungsfall beschreibt, wie mehrere Phänomene ohne permanente Spieleranweisungen ein lokales dynamisches System bilden können.
+
+Der Ablauf verbindet:
+
+1. Einen gebundenen Energiebestand aus dem kosmischen Anfangspotenzial und einen definierten Freisetzungsprozess.
+2. Bestehende Echo-Manifestationen und ein daraus hervorgegangenes Resonanzmuster.
+3. Resonanzabhängige Energieübertragung mit durchgängiger Energiebilanz.
+4. Ein eigenständiges Resonanzphänomen.
+5. Materielle Verdichtung und eine mögliche zweite Phänomen-Instanz.
+6. Rückkopplungen zwischen Phänomenen, Resonanzbedingungen und Energieverfügbarkeit.
+7. Autonome Fortführung, Ruhe und Veränderung bei begrenzten Beständen.
+
+Die Rückkopplung verändert Bedingungen und Übertragungskapazitäten. Sie erzeugt keine Energie und ist kein geschlossener Perpetuum-mobile-Kreislauf. Selbstorganisation ist nicht automatisch Leben oder Bewusstsein.
+
+Der vollständige Validierungsfall und seine Alternativverläufe stehen in `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`. Er ergänzt den ersten Test `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md`, ersetzt aber keine der Fachsysteme.
+
+
 ---
 
 ## 8. Ressourcen, Energie und Erhaltung der Kausalität
