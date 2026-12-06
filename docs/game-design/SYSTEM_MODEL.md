@@ -1,8 +1,8 @@
 # ECHOES – Systemmodell
 
 **Dokument:** Ontologie und Zusammenwirken der Simulationssysteme  
-**Version:** 0.2  
-**Status:** Arbeitsentwurf auf Basis des festgelegten Game-Design-Fundaments  
+**Version:** 0.3  
+**Status:** Arbeitsentwurf – mit dem Phänomen- und Resonanzkonzept abgeglichen  
 **Geltungsbereich:** Grundlagen, Eigenschaften, Prozesse, Ressourcen, Phänomene und Zustände der Universumssimulation
 
 ---
@@ -73,7 +73,7 @@ THE FIRST EXISTENCE entsteht zuvor spontan und ohne bekannten Auslöser aus dem 
 Eigenschaften und Rolle:
 
 - Echos können individuelle Merkmale besitzen.
-- Jedes Echo besitzt ein Frequenzprofil.
+- Echos können ein Frequenzprofil ausbilden, sobald ihre Eigenschaften eine entsprechende Beschreibung zulassen. Ein Frequenzprofil ist keine zwingende Voraussetzung für die Existenz eines Echos.
 - Echos können miteinander interagieren.
 - Echos können verstärkt, abgeschwächt, verändert oder gebündelt werden.
 - Echos bilden den ersten beobachtbaren Ansatzpunkt für die nachfolgenden Wechselwirkungen.
@@ -275,8 +275,8 @@ Prozesse können aufeinander aufbauen, parallel stattfinden und sich gegenseitig
 
 Beispiel einer möglichen Entwicklung:
 
-1. Ein Echo besitzt ein bestimmtes Frequenzprofil.
-2. Ein zweites Echo tritt in eine kompatible Wechselwirkung.
+1. Zwei bereits frequenztragende Echos treten unter geeigneten Bedingungen in eine Wechselwirkung.
+2. Ihre Frequenzprofile ermöglichen eine Resonanzbeziehung.
 3. Eine Resonanz entsteht.
 4. Die Resonanz verändert die lokalen Bedingungen.
 5. Energie wird gebündelt oder übertragen.
@@ -452,7 +452,7 @@ Welche Merkmale tatsächlich benötigt werden, hängt von der jeweiligen Phänom
 
 Die folgenden Familien sind eine Strukturierung des bisherigen Konzepts und noch keine abschließende Taxonomie.
 
-1. **Ursprüngliche Phänomene:** Echos, Impulse, elementare Frequenzfelder.
+1. **Ursprüngliche Phänomene:** frühe Echos und Manifestationen der Existenz sowie – sofern entsprechende Eigenschaften entstanden sind – elementare Frequenzfelder. Impulse können als zeitlich begrenzte Ereignisse auftreten, sind aber nicht mit THE FIRST EXISTENCE oder THE FIRST ECHO gleichzusetzen.
 2. **Resonanzphänomene:** Resonanzwirbel, harmonische Muster, Resonanzfelder.
 3. **Materiephänomene:** Materiewolken, Verdichtungen, Kristallformationen.
 4. **Stellare Phänomene:** Sterne, stellare Energiequellen, Gravitationsphänomene.
@@ -895,7 +895,7 @@ Nach dem Systemmodell wird der Einstieg **The Silence → The Awakening** konkre
 Dafür wird zunächst ein bewusst kleiner, vollständig nachvollziehbarer Ausschnitt des Modells ausgewählt:
 
 - Das erste Echo.
-- Sein Frequenzprofil.
+- Seine bis dahin ausgebildeten Eigenschaften und – sofern vorhanden – sein Frequenzprofil.
 - Die erste Resonanz.
 - Die erste Energieveränderung.
 - Das erste Phänomen.
@@ -906,4 +906,4 @@ Der Einstieg soll zeigen, dass das Systemmodell funktioniert und ein emotionales
 
 ---
 
-*Ende des Systemmodells – Arbeitsentwurf Version 0.1.*
+*Ende des Systemmodells – Arbeitsentwurf Version 0.3.*
