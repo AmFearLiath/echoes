@@ -13,8 +13,9 @@ ECHOES ist kein gewöhnliches Idle-Spiel, kein Städtebau-, Fabrik- oder Tycoon-
 **Aktuelle Phase:** Konzept und grundlegendes Game Design  
 **Implementierung:** Noch nicht begonnen  
 **Design-Grundlage:** [Game-Design-Fundament](docs/game-design/FOUNDATION.md)
+**Konzeptabgleich und Dokumentationsübersicht:** [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md)
 
-Das Fundament dokumentiert die gemeinsam festgelegten Designentscheidungen, Leitprinzipien, das angestrebte Spielerlebnis und die Grenzen des Projekts. Detaillierte Spielmechaniken, Balancing, technische Architektur und Umsetzungspläne werden separat ausgearbeitet.
+Das Fundament dokumentiert die gemeinsam festgelegten Designentscheidungen, Leitprinzipien, das angestrebte Spielerlebnis und die Grenzen des Projekts. Die Zuständigkeiten der Fachkonzepte, verbindliche gemeinsame Regeln und der Umgang mit Überschneidungen sind in [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md) zusammengeführt. Detaillierte Spielmechaniken, Balancing, technische Architektur und Umsetzungspläne werden in den jeweils zuständigen Dokumenten ausgearbeitet.
 
 ## Die fünf Säulen
 
