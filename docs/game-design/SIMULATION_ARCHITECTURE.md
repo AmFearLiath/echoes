@@ -42,6 +42,7 @@ Dieses Dokument definiert eine fachliche Architektur. Es ist noch keine technisc
 - `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md` prüft exemplarisch die Kausalität und Zuständigkeitsgrenzen zwischen Echo, Resonanz, Energiefluss, Phänomenentstehung und Spielerwissen. Es ist ein Validierungsfall, keine zusätzliche Quelle für allgemeine Systemregeln.
 - `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md` prüft einen materiell geprägten Emergenzweg, der ohne starke Resonanzkopplung auskommt. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
 - `SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md` prüft, ob mehrere bereits eigenständige Phänomene gemeinsam eine neue, nicht additive Eigenschaft und gegebenenfalls eine neue Phänomen-Instanz hervorbringen können. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
+- `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` prüft die Ausbreitung lokaler Wechselwirkungen in einem Netzwerk mehrerer eigenständiger Phänomene, einschließlich Verzweigung, Begrenzung und möglicher Netzwerk-Emergenz. Auch dieser Durchlauf ist ein Validierungsfall und keine zusätzliche Quelle für allgemeine Systemregeln.
 
 Dieses Dokument ersetzt keines dieser Fachkonzepte. Es beschreibt, wie sie gemeinsam funktionieren sollen.
 
@@ -1131,3 +1132,9 @@ Das Ziel ist eine Simulation, deren Komplexität aus nachvollziehbaren Wechselwi
 ---
 
 *Ende des Arbeitsentwurfs für die übergeordnete Simulationsarchitektur.*
+
+---
+
+## 1. Netzwerke aus mehreren eigenständigen Phänomenen
+
+Ein Netzwerk aus Phänomenen ist zunächst ein Beziehungsgefüge und keine eigene Phänomen-Instanz. Lokale Wirkungen können sich entlang geeigneter Beziehungen fortsetzen, verzweigen, abschwächen oder enden. Nicht jede theoretische Verbindung wird geprüft und nicht jede Wechselwirkung erzeugt eine neue Manifestation. Eine emergente Netzwerkeigenschaft bleibt von einem möglichen Netzwerkphänomen zu unterscheiden; eine neue Instanz muss alle vier Identitätskriterien des Phänomensystems erfüllen. Energie- und Materiebilanzen verbleiben vollständig in ihren jeweiligen Fachsystemen. Der fünfte Validierungsfall ist in `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` dokumentiert.
