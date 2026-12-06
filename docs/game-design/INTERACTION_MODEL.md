@@ -751,7 +751,7 @@ Es ist ein zusammenhängendes Gefüge aus Eigenschaften, Beziehungen, Energiefl�
 
 ---
 
-## 1. Netzwerkartige Ausbreitung lokaler Wechselwirkungen
+## 20. Netzwerkartige Ausbreitung lokaler Wechselwirkungen
 
 Mehrere eigenständige Phänomene können ein räumlich verteiltes Netzwerk lokaler Beziehungen bilden. Eine Veränderung kann entlang geeigneter Beziehungen weitere lokale Wechselwirkungen beeinflussen, muss aber nicht unverändert oder unbegrenzt weitergegeben werden.
 
