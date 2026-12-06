@@ -924,3 +924,15 @@ Der Spieler beobachtet diese Geschichte, untersucht ihre Zusammenhänge und beei
 ---
 
 *Ende des Arbeitsentwurfs – EVOLUTION_SYSTEM.md*
+
+---
+
+## 21. Fragmentierung und neue Entwicklungslinien
+
+Die Fragmentierung eines Phänomens kann eine oder mehrere neue Entwicklungslinien ermöglichen, ist aber nicht automatisch Evolution. Zunächst muss das Phänomensystem entscheiden, ob die ursprüngliche Identität fortbesteht oder eigenständige neue Instanzen entstehen.
+
+Neue Instanzen können eine gemeinsame Herkunft besitzen und anschließend unterschiedliche Eigenschaften, Organisationsformen und Entwicklungswege ausbilden. Die Herkunftsbeziehung ersetzt weder ihre individuelle Identität noch garantiert sie die Weitergabe bestimmter Merkmale.
+
+Eine Fragmentierung ist erst dann ein Ausgangspunkt evolutionärer Entwicklung, wenn die jeweiligen Voraussetzungen des Evolutionssystems erfüllt sind: Fortbestand oder Wiederholung, Variation, Weitergabe oder Erhaltung relevanter Merkmale, unterschiedliche Konsequenzen sowie ein wirksamer zeitlicher Verlauf. Eine einmalige Teilung ohne Weitergabe oder Entwicklungslinie ist nicht automatisch Evolution.
+
+Eine Entwicklungslinie kann sich aufteilen, ruhen, sich vereinfachen oder enden. Gemeinsame Abstammung erzwingt keine identischen Entwicklungsergebnisse. Der sechste Validierungsfall `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` grenzt die Identitätsentscheidung von der späteren evolutionären Entwicklung ab.
