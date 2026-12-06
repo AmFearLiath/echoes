@@ -1,7 +1,7 @@
 # ECHOES – Systemmodell
 
 **Dokument:** Ontologie und Zusammenwirken der Simulationssysteme  
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Arbeitsentwurf auf Basis des festgelegten Game-Design-Fundaments  
 **Geltungsbereich:** Grundlagen, Eigenschaften, Prozesse, Ressourcen, Phänomene und Zustände der Universumssimulation
 
@@ -66,7 +66,9 @@ Die sechs Grundlagen sind das konzeptionelle Fundament der Existenz in ECHOES. S
 
 **Status: Festgelegt**
 
-Das Echo ist der ursprüngliche Impuls und der Ausgangspunkt der ersten Entwicklung.
+Ein Echo ist eine erkennbare Manifestation beziehungsweise Veränderung einer bereits vorhandenen Existenz. Es ist nicht die Ursache oder der Schöpfer dieser Existenz.
+
+THE FIRST EXISTENCE entsteht zuvor spontan und ohne bekannten Auslöser aus dem ursprünglichen Zustand THE SILENCE. THE FIRST ECHO ist die erste erkennbare Manifestation dieser Existenz.
 
 Eigenschaften und Rolle:
 
@@ -74,10 +76,10 @@ Eigenschaften und Rolle:
 - Jedes Echo besitzt ein Frequenzprofil.
 - Echos können miteinander interagieren.
 - Echos können verstärkt, abgeschwächt, verändert oder gebündelt werden.
-- Echos bilden den anfänglichen Ausgangspunkt der ersten Spielphase.
-- Echo kann als grundlegende Ressource auftreten.
+- Echos bilden den ersten beobachtbaren Ansatzpunkt für die nachfolgenden Wechselwirkungen.
+- Echo kann in späteren Spielmechaniken als grundlegende Ressource auftreten; die Existenz eines Echos und ein verbrauchbarer Echo-Bestand müssen dabei getrennt modelliert werden.
 
-Ein Echo ist nicht mit seiner Frequenz gleichzusetzen. Das Echo ist das Element beziehungsweise der Impuls; die Frequenz beschreibt eine seiner Eigenschaften.
+Ein Echo ist nicht mit seiner Frequenz gleichzusetzen. Das Echo ist die Manifestation beziehungsweise das Element; die Frequenz beschreibt eine seiner Eigenschaften.
 
 **Arbeitsmodell:** Ein Echo erhält eine eindeutige Identität und ein eigenes Eigenschaftsprofil. Ob alle Echos eigenständige persistente Objekte sein müssen oder in größeren Mengen statistisch zusammengefasst werden können, wird technisch später entschieden.
 
