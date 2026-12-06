@@ -707,6 +707,86 @@ Keiner dieser Übergänge darf einen unnötigen Szenenwechsel, einen Verlust des
 Die konkreten Pixelmaße, Animationstiming, responsiven Grenzwerte und finalen visuellen Assets bleiben Gegenstand des UI-Prototypings. Die hier festgehaltenen Verhaltens- und Layoutentscheidungen bilden die konzeptionelle Grundlage dafür.
 
 
+### 21.6 Focus Panel – Accordion und Beziehungsdarstellung
+
+**Verbindliche Festlegungen:**
+
+- Vertiefende Informationsbereiche werden als unabhängig aufklappbare Bereiche (Accordion) dargestellt.
+- Mehrere Bereiche dürfen gleichzeitig geöffnet sein.
+- Beim erstmaligen Öffnen eines Focus Panels sind die wesentlichen Bereiche geöffnet: Grundzustand und Eigenschaften. Beziehungen sowie Entwicklung und Historie sind zunächst geschlossen.
+- Der Zustand der Bereiche soll beim Wechsel zwischen Phänomenen sinnvoll erhalten bleiben.
+- Neue Erkenntnisse können den jeweils betroffenen Bereich dezent hervorheben.
+- Bereiche ohne verfügbare Informationen werden nicht als leere Standardfelder angezeigt.
+- Der Informationsbereich zwischen Header und Aktionsbereich ist scrollbar. Phänomen-Header und Aktionsbereich bleiben erreichbar und sollen beim Scrollen sichtbar bleiben.
+
+**Beziehungsdarstellung im Focus Panel:**
+
+Bekannte Beziehungen werden als kompakte, nach Relevanz sortierte Liste dargestellt. Ein Eintrag kann den Namen des verbundenen Phänomens, den bekannten Beziehungstyp und – sofern tatsächlich ermittelt – die Stärke der Verbindung zeigen. Die Stärke darf nur visualisiert werden, wenn das zugrunde liegende Wissen eine solche Aussage unterstützt.
+
+Ein Klick auf einen Beziehungseintrag kann das verbundene Phänomen fokussieren. Umfangreiche Netzwerke und komplexe Zusammenhänge gehören in die Analysefläche von Screen C und nicht in die kompakte Beziehungsübersicht des Focus Panels.
+
+### 21.7 Screen C – Analysefläche und Visualisierungen
+
+**Dynamische räumliche Aufteilung:**
+
+Die World View und die Analysefläche teilen sich den verfügbaren Raum abhängig vom tatsächlichen Informationsbedarf:
+
+- Bei einfachen Beobachtungen und Messungen bleibt die World View dominant.
+- Bei Untersuchungen mit mehreren Messwerten oder Zusammenhängen erhält die Analysefläche mehr Raum.
+- Bei komplexen Analysen kann die Analysefläche dominant werden; die World View bleibt jedoch als räumlicher und visueller Bezugspunkt sichtbar.
+- Übergänge erfolgen fließend und ohne Verlust von Untersuchungsziel, Auswahl, Kontext oder bisherigen Ergebnissen.
+
+**Kontextabhängige Visualisierung:**
+
+ECHOES wählt zunächst automatisch eine zur Untersuchung und zur verfügbaren Datenlage passende Darstellung. Alternative Darstellungen können angeboten werden, wenn sie einen tatsächlichen zusätzlichen Erkenntniswert liefern. Es wird keine Auswahlmöglichkeit angeboten, wenn eine alternative Darstellung für die vorhandenen Daten nicht sinnvoll ist.
+
+Mögliche Darstellungsformen sind beispielsweise Resonanzkurven, Beziehungsnetzwerke, Zeitverläufe und Spektralanalysen. Diese Beispiele sind keine abschließende oder verbindliche Liste.
+
+Visualisierungen sollen als modulare, wiederverwendbare Komponenten konzipiert werden. Unterschiedliche Untersuchungen sollen möglichst vorhandene Darstellungskomponenten mit jeweils passenden Daten verwenden können. Die konkrete Komponentenbibliothek und ihr Umfang bleiben der späteren technischen Planung vorbehalten.
+
+### 21.8 Untersuchungen – Dauer, Parallelität und Kapazität
+
+Untersuchungen können je nach Umfang und Methode sofortige oder länger laufende Vorgänge sein:
+
+- **Sofortige Untersuchungen:** liefern ihre Ergebnisse unmittelbar und belegen keinen dauerhaften Untersuchungsslot.
+- **Laufende Untersuchungen:** benötigen Simulationszeit und können Ergebnisse sowie Erkenntnisse schrittweise bereitstellen. Sie belegen jeweils einen Untersuchungsslot.
+
+Eine laufende Untersuchung ist ein eigenständiger Simulationsprozess und nicht an die gerade geöffnete Benutzeroberfläche gebunden. Sie läuft weiter, wenn der Spieler Screen C oder das Focus Panel verlässt, ein anderes Phänomen untersucht oder zur freien Beobachtung zurückkehrt. Das Schließen der Analysefläche oder der Wechsel des Screens bricht sie nicht ab.
+
+Mehrere laufende Untersuchungen dürfen parallel stattfinden. Ihre Anzahl ist durch eine begrenzte Untersuchungskapazität beschränkt:
+
+- Zu Beginn steht eine geringe Anzahl an Untersuchungsslots zur Verfügung.
+- Weitere Slots können im Verlauf durch Erkenntnisse, Entdeckungen und das wachsende Verständnis des Universums freigeschaltet werden.
+- Die konkrete Anzahl, Freischaltbedingungen und Progressionskurve werden im späteren Balancing festgelegt.
+- Eine abgeschlossene Untersuchung gibt ihren Slot automatisch frei.
+- Eine laufende Untersuchung kann jederzeit abgebrochen werden. Bereits bestätigte Erkenntnisse bleiben erhalten; noch nicht ausgewertete Zwischenergebnisse können verloren gehen. Der Slot wird unmittelbar freigegeben.
+- Ein abgebrochener Vorgang kann später erneut gestartet werden, sofern seine Voraussetzungen weiterhin erfüllt sind.
+
+Die Untersuchungskapazität ist damit eine durch Erkenntnis und Fortschritt erweiterbare, aber bewusst begrenzte Möglichkeit. Sie soll keine willkürliche Warte- oder Beschäftigungsmechanik erzeugen.
+
+### 21.9 Untersuchungsübersicht und Benachrichtigungen
+
+Eine kompakte, jederzeit erreichbare Untersuchungsübersicht hält den Status aller Untersuchungsvorgänge nachvollziehbar. Sie ist kein verpflichtender eigener Verwaltungsbildschirm und soll die World View nicht verdrängen.
+
+Die Übersicht umfasst:
+
+- laufende Untersuchungen einschließlich ihres aktuellen Fortschritts,
+- neu eingetroffene Zwischenergebnisse,
+- abgeschlossene Untersuchungen,
+- belegte und verfügbare Untersuchungsslots,
+- den direkten Zugriff auf eine Untersuchung sowie die Möglichkeit, sie abzubrechen.
+
+**Benachrichtigungsverhalten:**
+
+- Neue Zwischenergebnisse werden durch dezente Hinweise signalisiert.
+- Abgeschlossene Untersuchungen erhalten eine etwas deutlichere, aber nicht aufdringliche Benachrichtigung.
+- Es gibt keine erzwungenen Pop-ups und keine Unterbrechung der laufenden Spieleraktivität.
+- Meldungen bleiben in einer Ereignisübersicht nachvollziehbar.
+- Der Spieler entscheidet selbst, wann er die Ergebnisse öffnet und betrachtet.
+
+Die Benachrichtigungen informieren über relevante Veränderungen, ohne den Spieler ständig aus der Beobachtung des Universums herauszureißen.
+
+
 ---
 
 **Verwandte Dokumente:**
