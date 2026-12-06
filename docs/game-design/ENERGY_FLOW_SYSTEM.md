@@ -98,6 +98,13 @@ Der Ursprung der ersten Energie ist von gewöhnlicher Energieerzeugung innerhalb
 
 Damit bleiben zwei Ebenen sauber getrennt: Der Ursprung des Universums ist eine gesetzte kosmologische Anfangsbedingung; die Entwicklung des Universums folgt anschließend nachvollziehbaren Simulationsregeln.
 
+
+### 2.6 Energieerzeugung innerhalb der Simulation
+
+Wenn dieses Konzept davon spricht, dass ein Phänomen oder Prozess Energie „erzeugt“, bedeutet dies eine definierte Bereitstellung innerhalb des betrachteten Systems. Sie muss auf dem kosmologischen Anfangspotenzial, einem vorhandenen Bestand oder einer ausdrücklich beschriebenen Umwandlung beruhen.
+
+Eine Quelle kann Energie für einen lokalen Bereich verfügbar machen, obwohl sie diese Energie nicht als neue Gesamtmenge aus dem Nichts erschafft. Die Begriffe Erzeugung, Freisetzung und Umwandlung müssen in der konkreten Fachregel unterscheidbar bleiben. Eine reine Verstärkung oder höhere Intensität ist kein Nachweis für eine Zunahme des Energiebestands.
+
 ---
 
 ## 3. Energieformen und Energieprofile
