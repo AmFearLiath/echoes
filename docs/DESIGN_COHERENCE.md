@@ -158,7 +158,6 @@ Eine Ressource ist ein spielmechanisch nutzbarer Bestand oder eine nutzbare Grö
 | `EVOLUTION_SYSTEM.md` | Systemübergreifende Regeln langfristiger Evolution und Entwicklungslinien |
 | `EVOLUTION_AND_LIFE_SYSTEM.md` | Lebensentstehung, Lebensformen, Reproduktion, Vererbung, Ökosysteme und Anwendung evolutionärer Regeln auf Leben |
 | `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` | Bewusstsein, Wahrnehmung, Gedächtnis, Informationsverarbeitung, Intelligenz und Identität |
-
 | `RESOURCE_SYSTEM.md` | Ressourcenidentität, Bestände, Flüsse, Verfügbarkeit, Gewinnung, Nutzung und Besitz |
 | `MULTIVERSE.md` | Eigenständigkeit von Universen, Realms, Verbindungen, Berechtigungen, Schutz und Spielmodi |
 
