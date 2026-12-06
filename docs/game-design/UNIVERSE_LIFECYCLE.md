@@ -32,6 +32,7 @@ Ein Universum kann sich unterschiedlich entwickeln. Es muss nicht jede Möglichk
 - `EVOLUTION_AND_LIFE_SYSTEM.md` beschreibt Leben, Reproduktion, Vererbung und Evolution.
 - `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` beschreibt Bewusstsein, Intelligenz, Wahrnehmung und autonome Entscheidungen.
 - `THE_CONSCIOUSNESS.md` beschreibt die gleichnamige Epoche und ihre Bedeutung für das Spielerlebnis.
+- `THE_BEYOND.md` beschreibt die letzte Epoche als Horizont für autonome Schöpfung und Beziehungen zwischen Universen.
 - `SIMULATION_ARCHITECTURE.md` beschreibt das Zusammenspiel der Simulationssysteme.
 - `MULTIVERSE.md` beschreibt Universen, Realms und unterschiedliche Spiel- und Regelkontexte.
 
@@ -688,57 +689,124 @@ Ein Übergang kann sinnvoll werden, wenn bewusste Existenzformen dauerhaft eigen
 
 ## 9. Phase VI – The Beyond
 
-<badge color="warning">Arbeitsmodell – noch nicht ausgearbeitet</badge>
+<badge color="success">Fachkonzept vorhanden</badge>
 
-**Leitmotiv:** Das Universum überschreitet seine bisherigen Grenzen und eröffnet neue Formen der Existenz.
+**Leitmotiv:** Ein Universum entdeckt, dass seine Grenzen nicht das Ende aller Möglichkeiten sind.
 
-The Beyond ist als Horizont für langfristige Entwicklung gedacht. Es soll nicht einfach eine weitere Stufe mit größeren Zahlen und stärkeren Ressourcen sein.
+The Beyond beschreibt den Entwicklungshorizont, in dem die bisherige kosmische Ordnung nicht mehr die Grenze aller Möglichkeiten darstellt.
 
-Es kann die Frage aufwerfen, was ein Universum werden kann, wenn seine Existenzformen selbstständig gestalten, lernen, kommunizieren und neue kosmische Zusammenhänge hervorbringen.
+Ein Universum kann komplexe Phänomene, eigenständige Kreisläufe, Leben und Bewusstsein hervorgebracht haben. Bewusste Existenzformen können ihre Umgebung verstehen, verändern und an ihrer weiteren Entwicklung mitwirken. Unter geeigneten Bedingungen können daraus neue Formen der Schöpfung und Beziehungen entstehen, die über die Grenzen eines einzelnen Universums hinausweisen.
 
-### 9.1 Mögliche Entwicklungsschwerpunkte
+The Beyond ist keine bloße Steigerung von Zahlen oder Ressourcen. Es erweitert den Schöpfungsraum qualitativ.
 
-- Hochkomplexe und weitgehend autonome kosmische Systeme.
-- Kollektive und verteilte Bewusstseinsformen.
-- Bewusste Gestaltung von Resonanz- und Energiebedingungen.
-- Neue Formen der Existenz und Phänomenbildung.
-- Universumsübergreifende Beziehungen.
-- Neue Realms oder veränderte kosmische Gesetzmäßigkeiten.
-- Langfristige Entwicklung über die bisherigen Epochen hinaus.
+Die detaillierte Ausgestaltung ist in `THE_BEYOND.md` festgehalten. Das Multiversum und seine Spielmodi werden ergänzend in `MULTIVERSE.md` definiert.
 
-Diese Punkte sind Möglichkeiten und keine festgelegten Inhalte.
+### 9.1 Neue Schöpfung durch bewusste Existenz
 
-### 9.2 Das Universum als weitgehend eigenständiges System
+Bewusste Existenzformen können unter geeigneten Bedingungen selbst an der Gestaltung des Universums mitwirken.
 
-Der Spieler kann erleben, dass sein Universum nicht mehr für jeden Prozess direkte Eingriffe benötigt.
+Mögliche Entwicklungen:
 
-Phänomene, Lebensformen und bewusste Entitäten können eigenständig handeln und miteinander interagieren.
+- Neue Phänomene aus bekannten Grundlagen hervorbringen.
+- Bestehende Phänomene zu neuen Organisationsformen verbinden.
+- Neue Resonanzmuster und Energiebeziehungen schaffen.
+- Eigenständige Lebensräume oder komplexe Umgebungen ermöglichen.
+- Neue Formen der Informations- und Bewusstseinsorganisation entwickeln.
+- An der Entstehung bislang unbekannter kosmischer Strukturen mitwirken.
 
-Die zentrale Spielerfantasie bleibt jedoch erhalten: Der Spieler ist der Schöpfer und kann weiterhin beobachten, experimentieren und eingreifen.
+Diese Fähigkeiten sind nicht universell. Bewusstsein bedeutet weder Allwissenheit noch Allmacht. Eine neue Schöpfung bleibt durch die Fähigkeiten der Existenzform und die geltenden kosmischen Bedingungen begrenzt.
 
-### 9.3 Kein endgültiger Endzustand
+Nicht jede neue Manifestation ist ein Realm oder ein vollständiges Universum. Diese Formen besitzen unterschiedliche Identitäten und Anforderungen.
 
-The Beyond muss nicht bedeuten, dass die Entwicklung abgeschlossen ist.
+### 9.2 Die Grenze eines Universums
 
-Ein Universum kann neue Möglichkeiten hervorbringen, die zuvor nicht bekannt waren.
+The Beyond erweitert den bisherigen kosmischen Horizont um die Möglichkeit, Beziehungen zu anderen Universen zu entdecken und herzustellen.
 
-Der langfristige Fortschritt soll deshalb nicht ausschließlich aus einer endlosen Zahlensteigerung bestehen, sondern aus neuen qualitativen Entwicklungen und Entdeckungen.
+Dabei bleiben die Begriffe getrennt:
 
-### 9.4 Beziehung zum Multiversum
+- Ein **Realm** ist ein eigenständiger kosmischer Raum innerhalb eines Universums.
+- Ein **Universum** besitzt eine eigene Identität, Simulation, Geschichte und Regeln.
+- Das **Multiversum** umfasst mehrere eigenständige Universen und ihre möglichen Beziehungen.
 
-The Beyond kann eine engere Verbindung zum Multiversum herstellen.
+Eine Verbindung zwischen Universen bedeutet nicht, dass ihre Zustände oder Identitäten verschmelzen. Sie benötigt eigene Regeln und überträgt keine Zugriffs- oder Verwaltungsrechte.
 
-Unterschiedliche Universen können eigene Entwicklungswege, Naturgesetze und Existenzformen besitzen.
+### 9.3 Das Multiversum wird erfahrbar
 
-Universumsübergreifende Interaktionen dürfen jedoch nicht automatisch den Schutz bestehender Universen aufheben. Die Regeln des jeweiligen Spielmodus bleiben maßgeblich.
+Der Spieler kann Hinweise auf andere Universen entdecken, fremde kosmische Ordnungen beobachten und Unterschiede untersuchen.
 
-### 9.5 Prestige und Ur-Essenz
+Mögliche Formen der Beziehung:
 
-Im bisherigen Konzept ist die Ur-Essenz als mögliche Meta-Fortschrittsressource vorgesehen, die mit einer bewussten Neuerschaffung oder einem Prestigeprozess verbunden sein kann.
+- Beobachtung ohne Eingriff.
+- Resonanzverbindungen.
+- Zeitlich oder räumlich begrenzte Übergänge.
+- Definierte Austauschmechanismen.
+- Gemeinsame multiversale Ereignisse.
 
-**Offen:** Die konkrete Verbindung zwischen The Beyond, Ur-Essenz, Prestige und einem möglichen Neubeginn muss separat entschieden werden.
+Nicht jede Verbindung muss dauerhaft bestehen. Sie kann neue Wechselwirkungen und Grenzphänomene ermöglichen.
 
-Ein Neubeginn darf nicht als verpflichtender Verlust des bestehenden Universums gestaltet werden.
+Ein Universum muss sich jedoch nicht mit anderen Universen verbinden, um The Beyond sinnvoll zu erleben. Vernetzung ist eine Möglichkeit und kein Fortschrittszwang.
+
+### 9.4 Vielfalt statt einheitlicher Multiversumsordnung
+
+Universen können eigene Naturgesetze, kosmische Charaktere, Phänomenfamilien, Lebensformen und Bewusstseinsformen entwickeln.
+
+Ein fremdes Universum muss nicht dieselben Erscheinungsformen hervorbringen wie das eigene. Seine Regeln dürfen anders sein, müssen innerhalb dieses Universums jedoch konsistent und schrittweise verständlich werden.
+
+Es gibt keine allgemeine Rangordnung, die alle Universen anhand einer einzigen Fortschrittsskala bewertet.
+
+### 9.5 Neue Phänomene an den Grenzen der Existenz
+
+Beziehungen zwischen Universen können Wechselwirkungen hervorbringen, die innerhalb eines einzelnen Universums nicht oder nur unter außergewöhnlichen Bedingungen auftreten.
+
+Mögliche Manifestationen:
+
+- Resonanzmuster, die von mehreren kosmischen Ordnungen beeinflusst werden.
+- Übergangsphänomene zwischen getrennten Universen.
+- Strukturen, die nur während einer Verbindung bestehen.
+- Neue Phänomenfamilien aus multiversalen Bedingungen.
+
+Solche Phänomene besitzen eine eigene Identität und nachvollziehbare Entwicklung. Verbindungen sind keine kostenlosen oder unbegrenzten Ressourcenquellen.
+
+### 9.6 Rolle des Spielers
+
+Der Spieler bleibt Observer und Resonator. Er kann:
+
+- Fremde kosmische Ordnungen entdecken und untersuchen.
+- Neue Schöpfungen bewusster Existenzformen beobachten.
+- Bedingungen für neue Entwicklungen schaffen.
+- Verbindungen ermöglichen, stabilisieren, verändern oder beenden.
+- Weiterhin selbst direkt und indirekt schöpferisch tätig sein.
+
+Er muss keine fremden Universen besuchen, keine Akteure permanent steuern und keine multiversalen Verbindungen verwalten.
+
+### 9.7 Schutz und Eigenständigkeit
+
+Die bestehenden Schutzregeln des Multiversums bleiben uneingeschränkt gültig.
+
+- Geschützte Universen bleiben geschützt.
+- Beobachtung gewährt keine Veränderungsberechtigung.
+- Austausch und Übergänge sind auf ausdrücklich erlaubte Inhalte und Aktionen begrenzt.
+- PvP bleibt auf dafür vorgesehene Spielmodi beschränkt.
+- Multiversale Verbindungen dürfen keine Schutz- oder Berechtigungsregeln umgehen.
+- Wettbewerbs- und Konfliktuniversen bleiben von geschützten Hauptuniversen getrennt.
+
+### 9.8 Meta-Fortschritt, Ur-Essenz und Prestige
+
+The Beyond bietet einen thematischen Rahmen für Meta-Fortschritt. Universumsfortschritt und Meta-Fortschritt bleiben jedoch getrennte Ebenen.
+
+Die Ur-Essenz ist weiterhin als mögliche Meta-Fortschrittsressource vorgesehen. Ihre genaue Entstehung und Verwendung werden separat definiert. Sie ist keine gewöhnliche Ressource eines Universums und keine Pflichtwährung für den Zugang zu The Beyond.
+
+The Beyond selbst setzt keinen Prestige-Reset voraus. Ein Spieler kann seine bestehende Schöpfung behalten und weiterentwickeln. Ein möglicher Neubeginn muss eine bewusste, transparente und eigenständige Entscheidung bleiben.
+
+### 9.9 Kein endgültiger Endzustand
+
+The Beyond ist der letzte benannte Entwicklungshorizont des aktuellen Epochenmodells, aber kein vorgeschriebener Endzustand jedes Universums.
+
+Neue Entdeckungen, Schöpfungen und kosmische Beziehungen können weiterhin entstehen. Ein Universum kann sich ebenso auf seine eigene Entwicklung konzentrieren, ohne das Multiversum zu nutzen.
+
+### 9.10 Emotionaler Kern
+
+> Das Universum war nie das Ende der Schöpfung. Es war nur der Anfang dessen, was möglich ist.
 
 ---
 
