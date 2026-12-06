@@ -21,6 +21,7 @@ func _run_all() -> void:
 
 	var runner := TestRunner.new()
 	TestSimulationCore.run(runner)
+	TestResonanceAndUiSync.run_simulation_coupling_tests(runner)
 	TestDefinitionsAndValidation.run(runner)
 	TestPersistenceSqlite.run(runner)
 	TestLocalizationAndUiContract.run(runner)
@@ -80,5 +81,8 @@ func _run_scene_boot_and_camera_test(t: TestRunner) -> void:
 	t.assert_eq(main_node.localization.get_locale(), "en", "Runtime locale switch to EN works")
 	main_node.localization.set_locale("de")
 	t.assert_eq(main_node.localization.get_locale(), "de", "Runtime locale switch back to DE works")
+
+	# Live FocusPanel-Synchronisation & Tab-Pruefung auf echter Einstiegsszene
+	TestResonanceAndUiSync.run_ui_sync_tests(t, main_node)
 
 	main_node.queue_free()

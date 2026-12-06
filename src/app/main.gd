@@ -97,14 +97,7 @@ func _connect_signals() -> void:
 func _process(delta: float) -> void:
 	world_view.set_pointer_over_ui(hud.is_pointer_over_ui())
 
-	var ticks := engine.advance_realtime(delta)
-	if ticks > 0:
-		world_view.sync_from_state(engine)
-
-	_ui_refresh_accum += delta
-	if _ui_refresh_accum >= 0.12:
-		_ui_refresh_accum = 0.0
-		hud.sync_from_engine()
+	engine.advance_realtime(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -162,7 +155,10 @@ func _clear_selection() -> void:
 
 
 func _on_sim_tick_completed(_sim_time: float, _tick_count: int) -> void:
-	world_view.sync_from_state(engine)
+	if world_view != null:
+		world_view.sync_from_state(engine)
+	if hud != null:
+		hud.sync_from_engine()
 
 
 func _on_state_reloaded() -> void:
@@ -196,6 +192,9 @@ func _on_perspective_changed(perspective: String) -> void:
 
 
 func _on_save_requested() -> void:
+	if not SqlitePersistenceService.is_sqlite_available():
+		hud.show_toast(localization.tr_key("TOAST_SQLITE_MISSING"), 5.0)
+		return
 	var res := persistence.save_universe(engine.state, definitions)
 	if res.ok:
 		hud.show_toast(localization.tr_key("TOAST_SAVE_OK"))
@@ -204,6 +203,9 @@ func _on_save_requested() -> void:
 
 
 func _on_load_requested() -> void:
+	if not SqlitePersistenceService.is_sqlite_available():
+		hud.show_toast(localization.tr_key("TOAST_SQLITE_MISSING"), 5.0)
+		return
 	if not persistence.has_saved_universe(engine.state.universe_id):
 		hud.show_toast(localization.tr_key("TOAST_LOAD_EMPTY"))
 		return

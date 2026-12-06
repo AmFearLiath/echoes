@@ -20,7 +20,11 @@ static func is_sqlite_available() -> bool:
 
 func _open_db() -> Dictionary:
 	if not is_sqlite_available():
-		return {"ok": false, "db": null, "error": "GDExtension class 'SQLite' (godot-sqlite) is not loaded."}
+		return {
+			"ok": false,
+			"db": null,
+			"error": "GDExtension class 'SQLite' (godot-sqlite v4.9) is not loaded. Run tools/install_godot_sqlite.ps1 to install binaries into addons/godot-sqlite/bin/."
+		}
 
 	var db: Object = ClassDB.instantiate(&"SQLite")
 	db.path = db_path

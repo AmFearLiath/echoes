@@ -14,6 +14,7 @@ var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
 var _relationship_mesh_inst: MeshInstance3D
 var _relationship_mesh: ImmediateMesh
+var _relationship_mat: StandardMaterial3D
 var _show_relationships: bool = true
 
 var _hovered_id: String = ""
@@ -133,11 +134,11 @@ func _setup_relationship_layer() -> void:
 	_relationship_mesh_inst = MeshInstance3D.new()
 	_relationship_mesh_inst.name = "RelationshipOverlays"
 	_relationship_mesh_inst.mesh = _relationship_mesh
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.45, 0.78, 1.0, 0.58)
-	_relationship_mesh_inst.material_override = mat
+	_relationship_mat = StandardMaterial3D.new()
+	_relationship_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_relationship_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_relationship_mat.albedo_color = Color(0.45, 0.78, 1.0, 0.58)
+	_relationship_mesh_inst.material_override = _relationship_mat
 	add_child(_relationship_mesh_inst)
 
 
@@ -188,6 +189,8 @@ func _update_relationship_lines(state: UniverseState) -> void:
 	if not _show_relationships or state.relationships.is_empty():
 		return
 
+	var avg_strength := 0.0
+	var drawn := 0
 	_relationship_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	for rel in state.relationships:
 		var src := state.get_instance(String(rel.get("source_id", "")))
@@ -196,7 +199,13 @@ func _update_relationship_lines(state: UniverseState) -> void:
 			continue
 		_relationship_mesh.surface_add_vertex(src.position)
 		_relationship_mesh.surface_add_vertex(dst.position)
+		avg_strength += float(rel.get("strength", 0.5))
+		drawn += 1
 	_relationship_mesh.surface_end()
+	if drawn > 0 and _relationship_mat != null:
+		var s := clampf(avg_strength / float(drawn), 0.1, 1.0)
+		var col := Color(0.38, 0.62, 1.0).lerp(Color(0.55, 0.96, 1.0), s)
+		_relationship_mat.albedo_color = Color(col.r, col.g, col.b, 0.28 + s * 0.65)
 
 
 func set_selection_and_focus(selected_id: String, focused_id: String) -> void:

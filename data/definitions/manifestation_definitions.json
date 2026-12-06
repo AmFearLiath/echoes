@@ -17,22 +17,22 @@
       },
       "base_properties": {
         "frequency_hz": 0.732,
-        "resonance": 0.86,
+        "resonance": 0.82,
         "stability": 0.78,
         "intensity": 0.64,
-        "coherence": 0.91,
+        "coherence": 0.86,
         "energy_potential": 120.0
       },
       "autonomous_process": {
         "process_id": "harmonic_oscillation",
-        "frequency_drift_amplitude": 0.045,
-        "frequency_period_sec": 18.0,
-        "resonance_amplitude": 0.08,
-        "stability_recovery_rate": 0.012,
-        "intensity_pulse_amplitude": 0.11,
-        "coherence_coupling": 0.06,
-        "energy_flux_amplitude": 4.5,
-        "log_threshold": 0.05
+        "frequency_drift_amplitude": 0.068,
+        "frequency_period_sec": 12.0,
+        "resonance_amplitude": 0.11,
+        "stability_recovery_rate": 0.015,
+        "intensity_pulse_amplitude": 0.14,
+        "coherence_coupling": 0.09,
+        "energy_flux_amplitude": 5.0,
+        "log_threshold": 0.045
       }
     },
     {
@@ -49,23 +49,23 @@
         "ring_count": 2
       },
       "base_properties": {
-        "frequency_hz": 0.518,
-        "resonance": 0.72,
-        "stability": 0.84,
-        "intensity": 0.52,
-        "coherence": 0.85,
+        "frequency_hz": 0.618,
+        "resonance": 0.70,
+        "stability": 0.82,
+        "intensity": 0.54,
+        "coherence": 0.80,
         "energy_potential": 74.0
       },
       "autonomous_process": {
         "process_id": "harmonic_oscillation",
-        "frequency_drift_amplitude": 0.032,
-        "frequency_period_sec": 24.0,
-        "resonance_amplitude": 0.06,
-        "stability_recovery_rate": 0.015,
-        "intensity_pulse_amplitude": 0.09,
-        "coherence_coupling": 0.05,
-        "energy_flux_amplitude": 2.8,
-        "log_threshold": 0.05
+        "frequency_drift_amplitude": 0.056,
+        "frequency_period_sec": 16.0,
+        "resonance_amplitude": 0.10,
+        "stability_recovery_rate": 0.018,
+        "intensity_pulse_amplitude": 0.12,
+        "coherence_coupling": 0.08,
+        "energy_flux_amplitude": 3.5,
+        "log_threshold": 0.045
       }
     }
   ]

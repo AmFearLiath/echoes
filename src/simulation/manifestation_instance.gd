@@ -9,10 +9,10 @@ var definition_id: String = ""
 var position: Vector3 = Vector3.ZERO
 
 var frequency_hz: float = 0.732
-var resonance: float = 0.86
+var resonance: float = 0.82
 var stability: float = 0.78
 var intensity: float = 0.64
-var coherence: float = 0.91
+var coherence: float = 0.86
 var energy_potential: float = 120.0
 
 var phase: float = 0.0
@@ -21,7 +21,16 @@ var knowledge_status: String = "KNOWLEDGE_OBSERVED"
 var updated_at_sim_time: float = 0.0
 
 # Letzter protokollierter Referenzwert fuer nachvollziehbaren Aenderungsverlauf.
-var last_logged_resonance: float = 0.86
+var last_logged_resonance: float = 0.82
+# Tatsaechliche Simulationsdeltas seit dem vorigen Tick (rein fuer transparente UI-Trends & Tests).
+var delta_frequency_hz: float = 0.0
+var delta_resonance: float = 0.0
+var delta_stability: float = 0.0
+var delta_intensity: float = 0.0
+var delta_coherence: float = 0.0
+var delta_energy_potential: float = 0.0
+# Aktueller Netto-Resonanzeinfluss durch gekoppelte Nachbar-Manifestationen.
+var last_coupling_influence: float = 0.0
 
 
 static func create_from_definition(

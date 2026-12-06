@@ -56,6 +56,7 @@ func add_relationship(
 		"target_id": target_id,
 		"relation_type": relation_type,
 		"strength": clampf(strength, 0.0, 1.0),
+		"harmony": 0.78,
 	})
 
 

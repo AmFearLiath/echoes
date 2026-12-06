@@ -2,6 +2,7 @@
 .godot/
 *.translation
 /UI-Reference.png.import
+docs/game-design/UI-Reference.png.import
 
 # Compiled GDExtension binaries (installed from 2shady4u/godot-sqlite v4.9 release)
 addons/godot-sqlite/bin/

@@ -86,3 +86,8 @@ MANIF_CAT_ENERGY_STRUCTURE,Energie-Struktur,Energy Structure
 MANIF_CAT_RESONANT_ECHO,Resonanz-Echo,Resonant Echo
 SCALE_LABEL,%s km,%s km
 HINT_CONTROLS,LMB: Auswählen · RMB: Drehen · MMB/WASD: Bewegen · Mausrad: Zoom · Leertaste: Pause,LMB: Select · RMB: Orbit · MMB/WASD: Pan · Wheel: Zoom · Space: Pause
+HIST_RESONANCE_SHIFT_DETAIL,Resonanzverschiebung: %s (%s),Resonance shift: %s (%s)
+HIST_STATE_TRANSITION_DETAIL,Zustandsübergang: %s → %s,State transition: %s → %s
+HIST_COUPLING_SURGE,Resonanzkopplung verstärkt (%s),Resonance coupling surge (%s)
+REL_COUPLING_DETAIL,Stärke %s · Harmonie %s,Strength %s · Harmony %s
+TOAST_SQLITE_MISSING,SQLite-Erweiterung fehlt – bitte tools/install_godot_sqlite.ps1 ausführen.,SQLite extension missing – please run tools/install_godot_sqlite.ps1.

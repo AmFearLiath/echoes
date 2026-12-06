@@ -2,7 +2,7 @@ class_name FocusPanel
 extends PanelContainer
 
 ## Kontextbezogenes rechtes Focus Panel (Screen B & erweiterte Screen C Analyseansicht).
-## Zeigt ausschliesslich reale Simulationsdaten und trennt Beobachtung klar von Einflussnahme.
+## Zeigt ausschliesslich reale Simulationsdaten und aktualisiert Werte flackerfrei in-place.
 
 signal close_requested()
 signal pin_toggled(is_pinned: bool)
@@ -33,7 +33,20 @@ var _btn_tab_props: Button
 var _btn_tab_rels: Button
 var _btn_tab_hist: Button
 
-var _content_box: VBoxContainer
+var _props_container: VBoxContainer
+var _rels_container: VBoxContainer
+var _hist_container: VBoxContainer
+
+# Persistente Labels fuer flackerfreie In-Place-Updates im Eigenschaften-Tab.
+var _prop_key_labels: Dictionary = {}
+var _prop_val_labels: Dictionary = {}
+var _prop_trend_labels: Dictionary = {}
+
+# Persistente Buttons fuer Beziehungen (verhindert Klickverlust durch staendiges queue_free).
+var _rel_buttons: Dictionary = {}
+var _rel_signature: String = ""
+var _hist_signature: String = ""
+
 var _inspection_box: PanelContainer
 var _insp_header: Label
 var _insp_note: Label
@@ -48,7 +61,7 @@ var _locked_action_buttons: Array[Dictionary] = []
 func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	_loc = loc
 	_engine = engine
-	custom_minimum_size = Vector2(348, 0)
+	custom_minimum_size = Vector2(356, 0)
 	add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(12, UiThemeFactory.BORDER_SUBTLE, UiThemeFactory.BG_PANEL_ALT))
 
 	var root := VBoxContainer.new()
@@ -135,16 +148,33 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	_btn_tab_hist.pressed.connect(func() -> void: _set_tab("history"))
 	tabs.add_child(_btn_tab_hist)
 
-	# 4. Scrollbarer Informationsbereich
+	# 4. Scrollbarer Informationsbereich mit drei getrennten, persistenten Containern
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 185)
+	scroll.custom_minimum_size = Vector2(0, 188)
 	root.add_child(scroll)
 
-	_content_box = VBoxContainer.new()
-	_content_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content_box.add_theme_constant_override("separation", 6)
-	scroll.add_child(_content_box)
+	var content_stack := VBoxContainer.new()
+	content_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content_stack)
+
+	_props_container = VBoxContainer.new()
+	_props_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_props_container.add_theme_constant_override("separation", 7)
+	content_stack.add_child(_props_container)
+	_build_persistent_property_rows()
+
+	_rels_container = VBoxContainer.new()
+	_rels_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rels_container.add_theme_constant_override("separation", 6)
+	_rels_container.visible = false
+	content_stack.add_child(_rels_container)
+
+	_hist_container = VBoxContainer.new()
+	_hist_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hist_container.add_theme_constant_override("separation", 5)
+	_hist_container.visible = false
+	content_stack.add_child(_hist_container)
 
 	# 5. Erweiterte Analyseansicht (Screen C – nur bei aktiver Untersuchung sichtbar)
 	_inspection_box = PanelContainer.new()
@@ -204,7 +234,46 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	refresh_texts()
 
 
+func _build_persistent_property_rows() -> void:
+	var specs := [
+		["frequency_hz", "∿", "PROP_FREQUENCY"],
+		["resonance", "▥", "PROP_RESONANCE"],
+		["stability", "⛨", "PROP_STABILITY"],
+		["intensity", "☼", "PROP_INTENSITY"],
+		["coherence", "◈", "PROP_COHERENCE"],
+		["energy_potential", "⚡", "PROP_ENERGY_POTENTIAL"],
+	]
+	for spec in specs:
+		var prop_id := String(spec[0])
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 6)
+
+		var lbl_k := Label.new()
+		lbl_k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lbl_k.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+		line.add_child(lbl_k)
+
+		var lbl_v := Label.new()
+		lbl_v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		lbl_v.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
+		line.add_child(lbl_v)
+
+		var lbl_t := Label.new()
+		lbl_t.custom_minimum_size = Vector2(14, 0)
+		lbl_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl_t.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
+		line.add_child(lbl_t)
+
+		_props_container.add_child(line)
+		_prop_key_labels[prop_id] = {"label": lbl_k, "icon": String(spec[1]), "key": String(spec[2])}
+		_prop_val_labels[prop_id] = lbl_v
+		_prop_trend_labels[prop_id] = lbl_t
+
+
 func show_instance(instance_id: String) -> void:
+	if _current_instance_id != instance_id:
+		_rel_signature = ""
+		_hist_signature = ""
 	_current_instance_id = instance_id
 	visible = _current_instance_id != ""
 	refresh_content()
@@ -224,7 +293,7 @@ func set_inspection_expanded(expanded: bool) -> void:
 		return
 	_inspection_expanded = expanded
 	_inspection_box.visible = expanded
-	custom_minimum_size = Vector2(405 if expanded else 348, 0)
+	custom_minimum_size = Vector2(410 if expanded else 356, 0)
 	inspection_mode_changed.emit(expanded)
 	refresh_content()
 
@@ -244,6 +313,9 @@ func _on_investigate_pressed() -> void:
 
 func _set_tab(tab_name: String) -> void:
 	_active_tab = tab_name
+	_props_container.visible = (_active_tab == "properties")
+	_rels_container.visible = (_active_tab == "relationships")
+	_hist_container.visible = (_active_tab == "history")
 	refresh_content()
 
 
@@ -259,11 +331,18 @@ func refresh_texts() -> void:
 	_insp_note.text = _loc.tr_key("INSPECTION_READONLY_NOTE")
 	_btn_insp_return.text = _loc.tr_key("INSPECTION_RETURN")
 
+	for prop_id in _prop_key_labels.keys():
+		var info: Dictionary = _prop_key_labels[prop_id]
+		var lbl: Label = info["label"]
+		lbl.text = "%s  %s" % [String(info["icon"]), _loc.tr_key(String(info["key"]))]
+
 	for item in _locked_action_buttons:
 		var b: Button = item["button"]
 		b.text = _loc.tr_key(String(item["key"]))
 		b.tooltip_text = _loc.tr_key("ACTIVITY_UNAVAILABLE_HINT")
 
+	_rel_signature = ""
+	_hist_signature = ""
 	refresh_content()
 
 
@@ -303,51 +382,70 @@ func refresh_content() -> void:
 			_loc.tr_key("INSPECTION_SEED_LABEL", [str(_engine.state.seed)]),
 		]
 
-	for child in _content_box.get_children():
-		child.queue_free()
+	_update_properties_in_place(inst)
+	_update_relationships_in_place(inst)
+	_update_history_if_changed(inst)
 
-	if _active_tab == "properties":
-		_populate_properties(inst)
-	elif _active_tab == "relationships":
-		_populate_relationships(inst)
+
+func _update_properties_in_place(inst: ManifestationInstance) -> void:
+	var paused := _engine.state.is_paused
+	_set_prop_display("frequency_hz", _loc.tr_key("UNIT_HZ", [_loc.format_decimal(inst.frequency_hz, 3)]), 0.0 if paused else inst.delta_frequency_hz, 0.0001)
+	_set_prop_display("resonance", _loc.format_decimal(inst.resonance, 3), 0.0 if paused else inst.delta_resonance, 0.0001)
+	_set_prop_display("stability", _loc.format_decimal(inst.stability, 3), 0.0 if paused else inst.delta_stability, 0.0001)
+	_set_prop_display("intensity", _loc.format_decimal(inst.intensity, 3), 0.0 if paused else inst.delta_intensity, 0.0001)
+	_set_prop_display("coherence", _loc.format_decimal(inst.coherence, 3), 0.0 if paused else inst.delta_coherence, 0.0001)
+	_set_prop_display("energy_potential", _loc.format_decimal(inst.energy_potential, 2), 0.0 if paused else inst.delta_energy_potential, 0.0005)
+
+
+func _set_prop_display(prop_id: String, formatted_val: String, delta_val: float, eps: float) -> void:
+	var val_lbl: Label = _prop_val_labels[prop_id]
+	val_lbl.text = formatted_val
+	var tr_lbl: Label = _prop_trend_labels[prop_id]
+	if delta_val > eps:
+		tr_lbl.text = "▲"
+		tr_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+	elif delta_val < -eps:
+		tr_lbl.text = "▼"
+		tr_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_VIOLET)
 	else:
-		_populate_history(inst)
+		tr_lbl.text = "·"
+		tr_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
 
 
-func _populate_properties(inst: ManifestationInstance) -> void:
-	var rows := [
-		["∿", _loc.tr_key("PROP_FREQUENCY"), _loc.tr_key("UNIT_HZ", [_loc.format_decimal(inst.frequency_hz, 3)])],
-		["▥", _loc.tr_key("PROP_RESONANCE"), _loc.format_decimal(inst.resonance, 2)],
-		["⛨", _loc.tr_key("PROP_STABILITY"), _loc.format_decimal(inst.stability, 2)],
-		["☼", _loc.tr_key("PROP_INTENSITY"), _loc.format_decimal(inst.intensity, 2)],
-		["◈", _loc.tr_key("PROP_COHERENCE"), _loc.format_decimal(inst.coherence, 2)],
-		["⚡", _loc.tr_key("PROP_ENERGY_POTENTIAL"), _loc.format_decimal(inst.energy_potential, 1)],
-	]
-	for r in rows:
-		var line := HBoxContainer.new()
-		var lbl_k := Label.new()
-		lbl_k.text = "%s  %s" % [r[0], r[1]]
-		lbl_k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lbl_k.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-		line.add_child(lbl_k)
-
-		var lbl_v := Label.new()
-		lbl_v.text = String(r[2])
-		lbl_v.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
-		line.add_child(lbl_v)
-		_content_box.add_child(line)
-
-
-func _populate_relationships(inst: ManifestationInstance) -> void:
+func _update_relationships_in_place(inst: ManifestationInstance) -> void:
 	var rels := _engine.state.get_relationships_for(inst.instance_id)
-	if rels.is_empty():
-		var empty_lbl := Label.new()
-		empty_lbl.text = _loc.tr_key("FOCUS_NO_RELATIONSHIPS")
-		empty_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
-		_content_box.add_child(empty_lbl)
-		return
+	var sig_parts: Array[String] = [_loc.get_locale(), inst.instance_id]
+	for rel in rels:
+		sig_parts.append(String(rel.get("relationship_id", "")))
+	var sig := "|".join(sig_parts)
+
+	if sig != _rel_signature:
+		_rel_signature = sig
+		_rel_buttons.clear()
+		for child in _rels_container.get_children():
+			child.queue_free()
+
+		if rels.is_empty():
+			var empty_lbl := Label.new()
+			empty_lbl.text = _loc.tr_key("FOCUS_NO_RELATIONSHIPS")
+			empty_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
+			_rels_container.add_child(empty_lbl)
+			return
+
+		for rel in rels:
+			var rel_id := String(rel.get("relationship_id", ""))
+			var other_id := String(rel["target_id"]) if String(rel["source_id"]) == inst.instance_id else String(rel["source_id"])
+			var btn := Button.new()
+			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			btn.pressed.connect(func() -> void: relationship_target_clicked.emit(other_id))
+			UiThemeFactory.style_button(btn, false, 6)
+			_rels_container.add_child(btn)
+			_rel_buttons[rel_id] = btn
 
 	for rel in rels:
+		var rel_id := String(rel.get("relationship_id", ""))
+		if not _rel_buttons.has(rel_id):
+			continue
 		var other_id := String(rel["target_id"]) if String(rel["source_id"]) == inst.instance_id else String(rel["source_id"])
 		var other_inst := _engine.state.get_instance(other_id)
 		var other_name := other_id
@@ -355,31 +453,65 @@ func _populate_relationships(inst: ManifestationInstance) -> void:
 			var def_d := _engine.definitions.get_definition(other_inst.definition_id)
 			other_name = _loc.tr_key(String(def_d.get("name_key", other_id)))
 		var rel_label := _loc.tr_key(String(rel.get("relation_type", "")))
-		var strength_str := _loc.format_decimal(float(rel.get("strength", 0.0)), 2)
-
-		var btn := Button.new()
-		btn.text = "↔ %s · %s (%s)" % [other_name, rel_label, strength_str]
-		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.pressed.connect(func() -> void: relationship_target_clicked.emit(other_id))
-		UiThemeFactory.style_button(btn, false, 6)
-		_content_box.add_child(btn)
+		var strength_str := _loc.format_decimal(float(rel.get("strength", 0.0)), 3)
+		var harmony_str := _loc.format_decimal(float(rel.get("harmony", 0.8)), 2)
+		var detail := _loc.tr_key("REL_COUPLING_DETAIL", [strength_str, harmony_str])
+		var btn: Button = _rel_buttons[rel_id]
+		btn.text = "↔ %s\n   %s · %s" % [other_name, rel_label, detail]
 
 
-func _populate_history(inst: ManifestationInstance) -> void:
-	var events := _engine.state.get_history_for(inst.instance_id, 14)
+func _update_history_if_changed(inst: ManifestationInstance) -> void:
+	var events := _engine.state.get_history_for(inst.instance_id, 18)
+	var latest_id := String(events[0].get("event_id", "")) if not events.is_empty() else "none"
+	var sig := "%s|%s|%d|%s" % [_loc.get_locale(), inst.instance_id, events.size(), latest_id]
+	if sig == _hist_signature:
+		return
+	_hist_signature = sig
+
+	for child in _hist_container.get_children():
+		child.queue_free()
+
 	if events.is_empty():
 		var empty_lbl := Label.new()
 		empty_lbl.text = _loc.tr_key("FOCUS_NO_HISTORY")
 		empty_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
-		_content_box.add_child(empty_lbl)
+		_hist_container.add_child(empty_lbl)
 		return
 
 	for ev in events:
 		var t_str := _loc.format_decimal(float(ev.get("sim_time", 0.0)), 1)
-		var summary := _loc.tr_key(String(ev.get("summary_key", "")))
+		var summary := _format_history_entry(ev)
 		var lbl := Label.new()
 		lbl.text = "[%s s] %s" % [t_str, summary]
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lbl.add_theme_font_size_override("font_size", 11)
 		lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-		_content_box.add_child(lbl)
+		_hist_container.add_child(lbl)
+
+
+func _format_history_entry(ev: Dictionary) -> String:
+	var ev_type := String(ev.get("event_type", ""))
+	var payload: Dictionary = ev.get("payload", {})
+	if ev_type == "resonance_shift" and payload.has("resonance") and payload.has("delta"):
+		var res_str := _loc.format_decimal(float(payload["resonance"]), 3)
+		var d_val := float(payload["delta"])
+		var d_sign := "+" if d_val >= 0.0 else ""
+		var d_str := d_sign + _loc.format_decimal(d_val, 3)
+		return _loc.tr_key("HIST_RESONANCE_SHIFT_DETAIL", [res_str, d_str])
+	if ev_type == "state_transition" and payload.has("from") and payload.has("to"):
+		var from_str := _loc.tr_key(String(payload["from"]))
+		var to_str := _loc.tr_key(String(payload["to"]))
+		return _loc.tr_key("HIST_STATE_TRANSITION_DETAIL", [from_str, to_str])
+	if ev_type == "coupling_surge" and payload.has("strength"):
+		var s_str := _loc.format_decimal(float(payload["strength"]), 3)
+		return _loc.tr_key("HIST_COUPLING_SURGE", [s_str])
+	return _loc.tr_key(String(ev.get("summary_key", "")))
+
+
+## Liefert die aktuell im Eigenschaften-Tab dargestellten Texte (fuer UI-Konsistenztests).
+func get_displayed_property_texts() -> Dictionary:
+	var out: Dictionary = {}
+	for prop_id in _prop_val_labels.keys():
+		var lbl: Label = _prop_val_labels[prop_id]
+		out[prop_id] = lbl.text
+	return out

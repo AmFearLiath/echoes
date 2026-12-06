@@ -10,12 +10,13 @@ ECHOES ist kein gewöhnliches Idle-Spiel, kein Städtebau-, Fabrik- oder Tycoon-
 
 ## Projektstatus
 
-**Aktuelle Phase:** P0 – Erster spielbarer technischer Prototyp (Vertical Slice) abgeschlossen und verifiziert  
-**Implementierung:** Godot 4.7.2 Grundgerüst, 3D-World-View, verbindliche UI (DE/EN), entkoppelter Simulationskern, JSON-Definitionen & SQLite-Persistenz (`godot-sqlite` v4.9) umgesetzt  
+**Aktuelle Phase:** P0 – Erster spielbarer technischer Prototyp (Vertical Slice) technisch, automatisiert (116/116 Tests) und visuell abgenommen  
+**Implementierung:** Godot 4.7.2 Grundgerüst, 3D-World-View, verbindliche UI (DE/EN), entkoppelter Simulationskern mit wechselseitiger Resonanzkopplung, JSON-Definitionen & SQLite-Persistenz (`godot-sqlite` v4.9 via `tools/install_godot_sqlite.ps1`)  
+**Nächster Schritt:** Wartet auf Freigabe für P1  
 **Design-Grundlage:** [Game-Design-Fundament](docs/game-design/FOUNDATION.md)  
 **Implementierungsstart:** [IMPLEMENTATION_START_GUIDE.md](docs/IMPLEMENTATION_START_GUIDE.md)  
 **Konzeptabgleich und Dokumentationsübersicht:** [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md)  
-**Technische Auswertung (P0):** [P0_TECHNICAL_ASSESSMENT.md](docs/technical/P0_TECHNICAL_ASSESSMENT.md)
+**Technische Auswertung & P0-Abnahme:** [P0_TECHNICAL_ASSESSMENT.md](docs/technical/P0_TECHNICAL_ASSESSMENT.md)
 
 Das Fundament dokumentiert die gemeinsam festgelegten Designentscheidungen, Leitprinzipien, das angestrebte Spielerlebnis und die Grenzen des Projekts. Die Zuständigkeiten der Fachkonzepte, verbindliche gemeinsame Regeln und der Umgang mit Überschneidungen sind in [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md) zusammengeführt. Der [Implementierungsstart-Leitfaden](docs/IMPLEMENTATION_START_GUIDE.md) grenzt den freigegebenen ersten Prototyp von späteren, noch auszuarbeitenden Systemen ab.
 

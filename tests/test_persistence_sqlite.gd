@@ -45,7 +45,24 @@ static func run(t: TestRunner) -> void:
 	t.assert_eq(restored.selected_instance_id, "manif_resonance_node_001", "Restored selection ID matches")
 	t.assert_eq(restored.instances.size(), 2, "Restored manifestation count matches")
 	t.assert_eq(restored.relationships.size(), 1, "Restored relationship count matches")
-	t.assert_true(restored.history.size() >= 2, "Restored history events preserved")
+	var orig_rel: Dictionary = eng1.state.relationships[0]
+	var rest_rel: Dictionary = restored.relationships[0]
+	t.assert_eq(rest_rel["relationship_id"], orig_rel["relationship_id"], "Restored relationship_id matches")
+	t.assert_eq(rest_rel["source_id"], orig_rel["source_id"], "Restored relationship source_id matches")
+	t.assert_eq(rest_rel["target_id"], orig_rel["target_id"], "Restored relationship target_id matches")
+	t.assert_near(float(rest_rel["strength"]), float(orig_rel["strength"]), 1e-6, "Restored dynamic relationship strength matches")
+	t.assert_eq(restored.history.size(), eng1.state.history.size(), "Restored exact history event count matches")
+	t.assert_eq(restored.history[0]["event_id"], eng1.state.history[0]["event_id"], "Restored oldest history event_id matches")
+	t.assert_eq(
+		restored.history[restored.history.size() - 1]["event_id"],
+		eng1.state.history[eng1.state.history.size() - 1]["event_id"],
+		"Restored latest history event_id matches"
+	)
+	t.assert_eq(
+		restored.history[restored.history.size() - 1]["event_type"],
+		eng1.state.history[eng1.state.history.size() - 1]["event_type"],
+		"Restored latest history event_type matches"
+	)
 
 	var orig_p := eng1.state.get_instance("manif_resonance_node_001")
 	var rest_p := restored.get_instance("manif_resonance_node_001")

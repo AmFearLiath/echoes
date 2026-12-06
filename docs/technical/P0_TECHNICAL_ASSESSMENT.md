@@ -1,141 +1,102 @@
-# ECHOES – Technische Auswertung & Architekturdokumentation (P0)
+# ECHOES – Technische Auswertung & P0-Abnahmebericht
 
-**Dokument:** Technische Bestandsaufnahme, Architekturentscheidungen, Persistenz-ADR und P0.5-Auswertung  
-**Version:** 1.0  
-**Stand:** 06.12.2026  
-**Status:** Technische Umsetzung (P0 abgeschlossen – Vertical Slice spielbar und verifiziert)  
+**Dokument:** Technische Bestandsaufnahme, Architekturentscheidungen, Persistenz-ADR und P0-Abnahme & Stabilisierung  
+**Version:** 1.1  
+**Stand:** 07.12.2026  
+**Status:** P0 technisch, automatisiert und visuell abgenommen (Bereit für P1-Freigabe durch Auftraggeber)  
 **Engine:** Godot `4.7.2.stable.official.ed1daf0bf` (Forward+ / Vulkan)
 
 ---
 
-## 1. P0.0 – Bestandsaufnahme der Ausgangslage
+## 1. Statusübersicht nach Reifegrad
 
-Vor Beginn der Implementierung wurde das zentrale Repository (`https://github.com/AmFearLiath/echoes`, Branch `main`) vollständig in den lokalen Projektordner `F:\Echoes` übernommen und geprüft:
+| Bereich | Implementiert | Erfolgreich getestet | Visuell überprüft | Noch offen |
+|---|---|---|---|---|
+| 3D-World-View & freie Kamera | Ja | Ja (Szenenstart, Grenzen, Presets) | Ja (Vulkan Forward+) | Controller-Navigation |
+| Verbindliche UI (`UI-Reference.png`, 7 Activity-Bereiche) | Ja | Ja (UI-Contract & Live-Sync) | Ja (Screen A/B/C, Properties, Verlauf) | Heller Modus, UI-Skalierung |
+| Mehrsprachigkeit (DE / EN, Laufzeitwechsel) | Ja | Ja (0 fehlende Schlüssel, Formatierung) | Ja (DE-Liveansicht geprüft) | Weitere Sprachen |
+| Entkoppelter Simulationskern & Fixed-Step-Clock | Ja | Ja (10/60/144 FPS, 1×/2×, Seed, Pause) | Ja (Sim-Zeit & Live-Trends) | 24h-Offline-Nachberechnung |
+| Gekoppelte Resonanz, Nullsummen-Energiefluss & Verlauf | Ja | Ja (Kausalität, Erhaltung, Chronologie) | Ja (Live-Werte & Verlauf-Tab) | Vollständiges `ResonanceSystem`/`EnergyFlowSystem` (P1) |
+| JSON-Definitionen & Validierung | Ja | Ja (Positiv- & Negativtests) | Ja (Test-Fixture-Anzeige) | Erweiterte JSON-Schemata |
+| SQLite-Persistenz (`godot-sqlite` v4.9) & Migration `v0→v1` | Ja | Ja (Roundtrip, Korruption, Migration, v99) | Ja (Restart-Wiederherstellung) | Multi-Slot-Auswahldialog |
+| Reproduzierbare SQLite-Einrichtung (`tools/install_godot_sqlite.ps1`) | Ja | Ja (`-CheckOnly` Exit 0) | n/a | Linux/macOS Shell-Pendant |
 
-- **Vorhandene Dokumentation:** `README.md`, `docs/IMPLEMENTATION_START_GUIDE.md`, `docs/DEVELOPMENT_STANDARDS.md`, `docs/DESIGN_COHERENCE.md`, 34 Fach- und Walkthrough-Konzepte unter `docs/game-design/` sowie die verbindliche visuelle Referenz `docs/game-design/UI-Reference.png`.
-- **Engine-Umgebung:** Godot 4.7.2 liegt lokal unter `_engine/Godot_v4.7.2-stable_win64.exe` und `_engine/Godot_v4.7.2-stable_win64_console.exe` vor (verifiziert via `--version`).
-- **Ausgangs-Codebasis:** Im Repository existierten zuvor noch keine Godot-Projektdateien (`project.godot`, Szenen, Skripte oder Tests). Alle bestehenden Dokumente blieben unverändert erhalten.
+---
+
+## 2. P0.0 – Bestandsaufnahme der Ausgangslage
+
+- **Repository:** `https://github.com/AmFearLiath/echoes` (Branch `main`), vollständig in `F:\Echoes` eingerichtet; bestehende Dokumentation unverändert erhalten.
+- **Engine:** Godot `4.7.2.stable.official.ed1daf0bf` unter `_engine/`.
 - **Start- und Testverfahren:**
+  - SQLite-Prüfung/Installation: `powershell -ExecutionPolicy Bypass -File .\tools\install_godot_sqlite.ps1` (bzw. `-CheckOnly`)
   - Spielstart: `_engine\Godot_v4.7.2-stable_win64.exe --path F:\Echoes`
-  - Automatisierte Headless-Tests: `_engine\Godot_v4.7.2-stable_win64_console.exe --headless --path F:\Echoes -s res://tests/run_all_tests.gd`
-  - Live-Screenshot-Abnahme: `_engine\Godot_v4.7.2-stable_win64_console.exe --path F:\Echoes -s res://tests/capture_vertical_slice_preview.gd`
+  - Vollständige Headless-Testsuite: `_engine\Godot_v4.7.2-stable_win64_console.exe --headless --path F:\Echoes -s res://tests/run_all_tests.gd`
+  - Visuelle Live-Abnahme: `_engine\Godot_v4.7.2-stable_win64_console.exe --path F:\Echoes -s res://tests/capture_vertical_slice_preview.gd`
 
 ---
 
-## 2. Architekturentscheidungen (Technische Umsetzung)
+## 3. In der P0-Abnahme erkannte Fehler und durchgeführte Korrekturen
 
-### 2.1 Modulare Projektstruktur und strikte Trennung
+1. **Focus Panel Rebuild-Flackern & Klickverlust (`src/ui/focus_panel.gd`):**
+   - *Befund:* `FocusPanel.refresh_content()` zerstörte bisher alle Kind-Widgets alle `0,12 s` per `queue_free()`. Das verursachte Layout-Unruhe, Scroll-Resets im Verlauf und mögliche Klickverluste auf Beziehungs-Schaltflächen.
+   - *Korrektur:* Umstellung auf drei persistente Tab-Container (`_props_container`, `_rels_container`, `_hist_container`). Eigenschafts-Labels und Beziehungs-Schaltflächen werden flackerfrei in-place aktualisiert; der Verlauf wird nur bei echter Ereignisänderung neu aufgebaut.
+2. **Kaum wahrnehmbare Eigenschaftsänderungen im Focus Panel (`src/ui/focus_panel.gd`, `data/definitions/manifestation_definitions.json`):**
+   - *Befund:* Zwei Nachkommastellen (`0,86`) und langsame Perioden (`18 s` / `24 s`) ließen reale Änderungen über mehrere Sekunden statisch erscheinen.
+   - *Korrektur:* Anzeige mit 3 Nachkommastellen für `Frequenz`, `Resonanz`, `Stabilität`, `Intensität` und `Kohärenz` sowie 2 Nachkommastellen für `Energiepotenzial`, ergänzt um reale Tick-Delta-Trendindikatoren (`▲` steigend / `▼` fallend / `·` stabil/pausiert) und abgestimmte Schwingungsperioden (`12 s` / `16 s`). UI synchronisiert nun direkt auf `tick_completed` statt über einen unabhängigen Timer.
+3. **Zu schwache Resonanzkopplung & nicht genutzte Verlaufs-Payloads (`src/simulation/autonomous_resonance_process.gd`, `src/simulation/manifestation_instance.gd`):**
+   - *Befund:* Die ursprüngliche Kopplung beeinflusste nur einen kleinen Resonanz-Offset ohne Rückwirkung auf Frequenz, Kohärenz oder Energiepotenzial; der Verlauf zeigte nur generische Texte ohne Zahlenwerte.
+   - *Korrektur:* Wechselseitige Kopplung aus Frequenz-Harmonie und Phasenausrichtung wirkt nachweisbar auf Frequenz, Resonanz, Intensität, Kohärenz, Stabilität und einen streng bilanzierten Nullsummen-Energiefluss (`sum(energy_potential)` bleibt konstant). Die Beziehungsstärke aktualisiert sich dynamisch und beeinflusst die 3D-Verbindungslinie; Verlaufseinträge zeigen nun die realen Werte und Übergänge (`Resonanzverschiebung: 0,776 (-0,047)`, `Zustandsübergang: Stabil · Aktiv → Schwankend · Aktiv`, `Resonanzkopplung verstärkt (0,840)`).
+4. **Reproduzierbarkeit der SQLite-Binaries auf frischen Clones (`tools/install_godot_sqlite.ps1`, `src/persistence/sqlite_persistence_service.gd`):**
+   - *Befund:* `addons/godot-sqlite/bin/` (~299 MB Multi-Plattform-Binaries) ist bewusst per `.gitignore` ausgeschlossen, wodurch auf einem frischen Clone ein reproduzierbarer Wiederherstellungsweg fehlte.
+   - *Korrektur:* Idempotentes Installations- und Prüfskript `tools/install_godot_sqlite.ps1` ergänzt sowie verständliche Fehlermeldung (`TOAST_SQLITE_MISSING` / präziser Fehlertext in `SqlitePersistenceService`) bei fehlender GDExtension hinterlegt.
 
-| Schicht | Pfad | Verantwortung |
+---
+
+## 4. ADR – SQLite-Integration (`2shady4u/godot-sqlite` v4.9)
+
+- **Bibliothek:** `2shady4u/godot-sqlite` **v4.9** (MIT-Lizenz, `compatibility_minimum = "4.7"`, getestet mit Godot `4.7.2-stable` Windows x86_64).
+- **Schema Version 1:** `schema_meta`, `universes`, `manifestations`, `relationships`, `history_events`. Atomare Schreibvorgänge via `BEGIN TRANSACTION ... COMMIT / ROLLBACK`.
+- **Installation auf frischem Clone:**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\tools\install_godot_sqlite.ps1
+  ```
+  Prüfung ohne Download: `powershell -ExecutionPolicy Bypass -File .\tools\install_godot_sqlite.ps1 -CheckOnly`.
+- **Fehlerbehandlung:** Fehlende Bibliothek, korrupte Datensätze oder zukünftige Schemata (`v99`) werden explizit gemeldet; ein laufender Spielstand wird niemals stillschweigend verworfen.
+
+---
+
+## 5. Automatisierte Testergebnisse & Performance-Basiswerte
+
+Ausführung: `_engine\Godot_v4.7.2-stable_win64_console.exe --headless --path F:\Echoes -s res://tests/run_all_tests.gd`  
+**Ergebnis:** **`116 PASSED | 0 FAILED` (Exit Code `0`)**
+
+### Abgedeckte Testsuiten
+1. `TestSimulationCore` – Headless-Simulation ohne Rendering, 10/60/144-FPS-Unabhängigkeit, Pause/Fortsetzen, Read-Only-Analyse.
+2. `TestResonanceAndUiSync` *(neu in der P0-Abnahme)* – Kausale wechselseitige Resonanzinteraktion (gekoppelt vs. ungekoppelt, Partner-Störung), strikte Nullsummen-Energieerhaltung, dynamische Beziehungsstärke, Seed-Reproduzierbarkeit inkl. Verlauf, chronologische Ereigniserfassung (`resonance_shift`, `state_transition`), `2.0x` vs. `1.0x`-Zeitgeschwindigkeit, Live-`FocusPanel`-Datenabgleich inkl. Pause-Einfrieren und Fokuswechsel über Beziehungen.
+3. `TestDefinitionsAndValidation` – Gültige JSON-Definitionen, Syntaxfehler, Schema `v99`, Wertebereichsverletzungen, doppelte IDs.
+4. `TestPersistenceSqlite` *(erweitert)* – SQLite Save/Load-Roundtrip inkl. exakter Persistenz aller Beziehungen (`relationship_id`, `source_id`, `target_id`, dynamische `strength`) und aller Verlaufseinträge (`event_id`, `event_type`, Chronologie), Post-Load-Determinismus, Ablehnung korrupter DB-Werte, Migration `v0 → v1`, Ablehnung Schema `v99`.
+5. `TestLocalizationAndUiContract` – DE/EN-Vollständigkeit (0 fehlende Schlüssel), Zahlenformatierung, Missing-Key-Markierung, exakte 7 Activity-Bereiche.
+6. `TestPerformanceBaseline` – Getrennte Headless-Simulationsmessung.
+7. `Main Scene Boot & Camera Rig` – Einstiegsszene `scenes/main.tscn`, Kamera-Grenzen, Fokus-/Auswahl-Lebenszyklus, Laufzeit-Sprachwechsel.
+
+### Performance-Messung (Simulation getrennt vom Rendering, 200 Ticks = 20 Sim-Sek.)
+
+| Szenario (mit wechselseitiger Kopplung & Energiefluss) | Gesamtzeit | Zeit pro Tick |
 |---|---|---|
-| Daten & Konfiguration | `data/definitions/`, `data/localization/` | Versionierte JSON-Definitionen (`schema_version: 1`) und DE/EN-Übersetzungstabelle (`translations.csv`) |
-| Kern-Dienste | `src/core/` | `LocalizationService` (Laufzeit-Sprachwechsel, Zahlenformate, Missing-Key-Warnung), `DefinitionRepository` (JSON-Lader & Validator) |
-| Simulationskern | `src/simulation/` | Reine `RefCounted`-Klassen ohne Godot-Node- oder Rendering-Abhängigkeit (`SimulationClock`, `ManifestationInstance`, `AutonomousResonanceProcess`, `UniverseState`, `SimulationEngine`) |
-| Persistenz | `src/persistence/` | `SqlitePersistenceService`, `SchemaMigrations` (`v0 → v1`), `SaveValidator` |
-| 3D-World-View | `src/world/` | `CosmicCameraRig`, `ManifestationVisual` (rein lesend), `WorldView` (Licht, Sternenfeld, Picking, Beziehungslinien) |
-| Benutzeroberfläche | `src/ui/` | `UiThemeFactory`, `TopBar`, `LeftToolRail`, `ActivityBar`, `StatusStrip`, `FocusPanel`, `HudController` |
-| Einstieg / Komposition | `src/app/main.gd`, `scenes/main.tscn` | Verdrahtet Simulation, Persistenz, 3D-Ansicht und UI ohne eigene fachliche Simulationsregeln |
-| Tests | `tests/` | Headless-Test-Runner für Simulation, Validierung, SQLite, Migration, Lokalisierung, Performance und Szenenstart |
-
-### 2.2 Simulationszeit und Bildratenunabhängigkeit
-
-- **Technische Umsetzung:** `SimulationClock` verwendet einen festen Simulationsschritt (`FIXED_STEP_SEC = 0.1 s`) mit Akkumulator und `time_scale` (`0.25x–4.0x`).
-- **Verifikation:** Identische Seeds bei simulierten 10 FPS, 60 FPS und 144 FPS über 5,0 s Simulationszeit liefern bitidentische Tick-Zahlen (`50`), Frequenzen, Resonanzen und Zustände.
-- **Technische Annahme (offen für spätere Phasen):** Die endgültige Tick- und Ereignisarchitektur für große Universen sowie 24h-Offline-Nachberechnung bleibt bewusst offen und wird erst bei wachsender Systemzahl verfeinert.
-
-### 2.3 Trennung von Definitionen und Test-Fixtures
-
-- Alle P0-Manifestationen (`fixture_resonance_node`, `fixture_harmonic_echo`) stammen aus `data/definitions/manifestation_definitions.json` und sind ausdrücklich mit `"is_test_fixture": true` gekennzeichnet.
-- Sie stellen technische Prüfinhalte dar und legen keine endgültigen Phänomenfamilien oder Spielregeln fest.
-
-### 2.4 Mehrsprachigkeit (DE / EN)
-
-- Sämtliche sichtbaren UI-Texte werden über eindeutige Schlüssel in `data/localization/translations.csv` geführt und über `LocalizationService` geladen.
-- Laufzeitwechsel zwischen Deutsch und Englisch funktioniert ohne Neustart (Schaltfläche `DE`/`EN` in der oberen Leiste), inklusive sprachgerechter Zahlenformatierung (`0,732 Hz` / `100.000 km` in DE vs. `0.732 Hz` / `100,000 km` in EN).
-- Fehlende Schlüssel werden im Entwicklungsbetrieb sichtbar als `[MISSING:<key>]` markiert und per `push_warning` gemeldet.
-
-### 2.5 Multiplayer-Vorbereitung ohne Netzwerk-Overhead
-
-- Jedes Universum und jede Manifestation besitzt stabile String-IDs (`univ_echoes_p0_001`, `manif_resonance_node_001`, `rel_harmonic_001`, `evt_000001`).
-- Beziehungen referenzieren ausschließlich IDs, niemals Node-Pfade.
-- Simulationszustand, Zeitquelle und Verlaufsereignisse sind vollständig von der lokalen Darstellung entkoppelt, sodass eine spätere autoritative Host-Instanz sauber aufsetzen kann.
+| 2 Instanzen (P0 Standard-Universum) | `3,00 ms` | `15,0 µs` |
+| 50 Instanzen | `70,94 ms` | `354,7 µs` |
+| 200 Instanzen | `290,04 ms` | `1450,2 µs` |
 
 ---
 
-## 3. ADR – SQLite-Integration für Godot 4.7.2 (P0.3)
+## 6. Bekannte Einschränkungen & Empfehlung für P1
 
-- **Gewählte Lösung:** `2shady4u/godot-sqlite` **v4.9** (GDExtension) unter `addons/godot-sqlite/`.
-- **Prüfkriterien:**
-  - **Godot-Kompatibilität:** `gdsqlite.gdextension` deklariert offiziell `compatibility_minimum = "4.7"`, nativ getestet mit Godot `4.7.2-stable` unter Windows x86_64.
-  - **Plattformunterstützung:** Vorkompilierte Binärdateien für Windows, Linux, macOS, Android, iOS und Web.
-  - **Lizenz:** MIT-Lizenz (vollständig kompatibel mit offenen und kommerziellen Projekten).
-  - **Wartbarkeit & Installationsweg:** Aktiv gepflegtes Standard-Addon im Godot-Ökosystem; offizielles GitHub-Release (`v4.9`, veröffentlicht 09.08.2026) direkt als GDExtension ohne Eigenkompilierung nutzbar.
-- **Datenbankschema (Version 1):**
-  - Tabellen: `schema_meta`, `universes`, `manifestations`, `relationships`, `history_events`.
-  - Alle Schreibvorgänge laufen atomar in `BEGIN TRANSACTION ... COMMIT / ROLLBACK`.
-  - **Validierung & Fehlerbehandlung:** `SaveValidator` prüft Pflichtfelder, Wertebereiche, Definitionsreferenzen und Beziehungsintegrität. Fehlerhafte oder inkompatible Daten (z. B. zukünftiges Schema `v99` oder manipulierte Werte) werden explizit abgelehnt; bestehende Zustände werden niemals stillschweigend auf leer zurückgesetzt.
-  - **Migration:** `SchemaMigrations` enthält eine getestete Migrationsroutine `v0 → v1` innerhalb einer SQLite-Transaktion.
+### Bekannte Einschränkungen (P0-Scope)
+- Ein fester Speicher-Slot (`univ_echoes_p0_001`) in `user://echoes_saves.db` (kein Multi-Universums-Auswahldialog).
+- `tools/install_godot_sqlite.ps1` deckt Windows x86_64 direkt ab (Linux/macOS über `-AllPlatforms` oder manuelles Entpacken des v4.9-Releases).
+- Fünf Activity-Bereiche (`Experimentieren`, `Beeinflussen`, `Gestalten`, `Erhalten`, `Erweitern`) sind gemäß P0-Freigabe sichtbar, aber bewusst gesperrt.
 
----
-
-## 4. P0.5 – Performance- und Qualitätsauswertung
-
-### 4.1 Getrennte Bewertung: Simulation vs. Rendering
-
-Während des ersten Performance-Durchlaufs identifizierte der automatisierte Benchmark eine `O(N · R)`-Schleife beim Abgleich von Beziehungen pro Instanz (`200 Instanzen × 200 Ticks: 1569,41 ms`). Durch Einführung einer einmaligen Adjazenz-Vorberechnung pro Tick (`O(N + R)`) wurde die Simulationsleistung um den Faktor **~9×** verbessert:
-
-| Testszenario (Headless Simulation, 200 Ticks = 20 Sim-Sek.) | Gesamtzeit | Zeit pro Tick |
-|---|---|---|
-| 2 Instanzen (P0 Standard-Universum) | `1,92 ms` | `9,6 µs` |
-| 50 Instanzen | `42,46 ms` | `212,3 µs` |
-| 200 Instanzen | `174,46 ms` | `872,3 µs` |
-
-- **Rendering-Bewertung:** Im Vulkan-Forward+-Betrieb (RTX 3060 Laptop GPU, 1600×900) nutzt das Hintergrund-Sternenfeld eine einzelne `MultiMeshInstance3D` (720 Sterne, 1 Draw Call); die Manifestationen nutzen leichte prozedurale Primitiven und eine gemeinsame `ImmediateMesh`-Ebene für Beziehungslinien. Keine Simulationslogik läuft im Rendering-Pfad.
-
-### 4.2 Abgleich mit `UI-Reference.png` und `PLAYER_INTERFACE_CONCEPT.md`
-
-Der Live-Screenshot der laufenden Godot-Anwendung wurde direkt mit `docs/game-design/UI-Reference.png` abgeglichen:
-
-- **Header (Balanced):** Logo `ECHOES`, Perspektivwechsel (`Cosmic Diorama` / `Living Universe`), zentrale Zeitfluss-Steuerung (`<<`, `||`, `>>`, Regler, Faktor, Sim-Zeit) und globale Werkzeuge (`Speichern`, `Laden`, Overlays, Chronik, `DE/EN`) rechts.
-- **Linke Toolbar (Hover):** Dezent im Ruhezustand, blendet bei Hover weich ein (Auswahl + 7 Activity-Symbole).
-- **Focus Panel (Rechts, Standardbreite, Hybrid):** Identität, Status & Wissensstatus (`Beobachtet` / `Analysiert`), Beschreibung, Tabs (`Eigenschaften`, `Beziehungen`, `Verlauf`), ausklappbare Read-Only-Untersuchungsansicht (Screen C) sowie feste Aktionen am Panel-Ende. Schließen des Panels erhält die Auswahl; `Escape` oder Klick ins Leere löst die Auswahl auf.
-- **Activity Bar (Unten):** Alle sieben verbindlichen Bereiche exakt in Reihenfolge und Benennung (`Beobachten`, `Untersuchen`, `Experimentieren`, `Beeinflussen`, `Gestalten`, `Erhalten`, `Erweitern`), nicht implementierte P0-Bereiche klar als inaktiv mit Hinweis markiert.
-- **Statusleiste (Ganz unten):** Zeigt ausschließlich reale Zähler aus `SimulationEngine.get_summary_metrics()`.
-
----
-
-## 5. Ergebnis der Test- und Abnahmematrix
-
-Ausgeführt mit `Godot_v4.7.2-stable_win64_console.exe --headless --path F:\Echoes -s res://tests/run_all_tests.gd`:
-**Ergebnis: `83 PASSED | 0 FAILED` (Exit Code `0`).**
-
-| Testbereich | Status | Nachweis |
-|---|---|---|
-| Projektstart | Bestanden | `scenes/main.tscn` instanziiert sauber inkl. `SimulationEngine`, `WorldView`, `CosmicCameraRig`, `HudController` |
-| Kamera | Bestanden | Orbit, Pan, Zoom, Clamping-Grenzen und Perspektiv-Presets (`Cosmic Diorama` / `Living Universe`) |
-| Auswahl und Fokus | Bestanden | Auswahl öffnet `FocusPanel`, Schließen erhält Auswahl, `Escape`/Leerklick löst Auswahl, Beziehungs-Klick wechselt Fokus |
-| Simulation ohne Rendering | Bestanden | Vollständiger Headless-Lauf ohne `Node`-Baum |
-| Bildratenunabhängigkeit | Bestanden | 10 FPS vs. 60 FPS vs. 144 FPS liefern identische Ergebnisse (`eps <= 1e-9`) |
-| Determinismus | Bestanden | Gleicher Seed liefert reproduzierbare Verläufe inkl. nahtloser Fortsetzung nach Save/Load |
-| Zeitsteuerung | Bestanden | Pause erzeugt exakt `0` Ticks, Fortsetzen und `time_scale` arbeiten konsistent |
-| Datenvalidierung | Bestanden | Gültige JSON akzeptiert; Syntaxfehler, Schema `v99`, Werte außerhalb `[0,1]` und doppelte IDs abgelehnt |
-| Speichern und Laden | Bestanden | Vollständiger SQLite-Roundtrip (Universum, Instanzen, Beziehungen, Historie) + Ablehnung korrupter DB-Daten |
-| Migration | Bestanden | Altschema `v0 → v1` erfolgreich migriert; zukünftige Version `v99` sauber abgelehnt |
-| Lokalisierung | Bestanden | Vollständige DE/EN-Abdeckung ohne fehlende Schlüssel, Laufzeitwechsel und Zahlenformatierung geprüft |
-| UI-Referenz | Bestanden | Exakt 7 Activity-Bereiche in verbindlicher Reihenfolge; Live-Render visuell gegen `UI-Reference.png` abgeglichen |
-| Performance | Bestanden | Basiswerte für 2, 50 und 200 Instanzen gemessen und O(N+R)-Skalierung bestätigt |
-
----
-
-## 6. Offene Punkte und Vorschlag für nächste Entwicklungsstufe (P1)
-
-### Offene technische Punkte
-- **Multi-Slot-Speicherverwaltung:** P0 verwendet eine feste Universums-ID (`univ_echoes_p0_001`) in `user://echoes_saves.db`; für mehrere Universen/Speicherstände folgt ein Universums-Auswahldialog.
-- **Controller-Navigation & skalierbare UI-Barrierefreiheit:** Eingabe-Abstraktion über Godot-`InputMap`-Aktionen und UI-Skalierungsfaktor für P1 vorbereiten.
-- **Heller Darstellungsmodus & Grafikprofile (`Cinematic`, `Balanced`, `Performance`):** Theme- und Environment-Profile zentral schaltbar machen.
-- **Blender-Asset-Pipeline:** Den in Blender erstellten `Resonance Core` als optimiertes `.glb`-Asset einbinden, sobald die 3D-Asset-Standards für P1 festgelegt sind.
-
-### Vorgeschlagene nächste Ausbaustufe (P1 – Erste fachliche Resonanz & Energiebilanz)
-1. Einführung eines dedizierten `ResonanceSystem` und `EnergyFlowSystem` (strikte einmalige Energiebilanz gemäß `DESIGN_COHERENCE.md` und `ENERGY_FLOW_SYSTEM.md`).
-2. Erste echte Spieler-Einflussnahme im Activity-Bereich **Beeinflussen** (z. B. kontrollierte Frequenzanpassung mit Vorschau und kausaler Rückmeldung im Verlauf).
-3. Umsetzung der ersten beiden fachlichen Simulationsdurchläufe (`SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md` und `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`) als automatisierte Regressionstests.
+### Empfehlung für nächste Phase (P1 – noch nicht gestartet)
+1. Ausgliederung dedizierter Fachsysteme `ResonanceSystem` und `EnergyFlowSystem` (strikte Energiebilanz gemäß `ENERGY_FLOW_SYSTEM.md`).
+2. Erste gezielte Spieler-Einflussnahme im Bereich **Beeinflussen** (kontrollierte Frequenz-/Kopplungsanpassung mit kausaler Rückmeldung).
+3. Automatisierung der ersten beiden Fach-Walkthroughs (`SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md`, `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`) als Regressionstests.
