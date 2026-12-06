@@ -413,7 +413,7 @@ Position, Entfernung, Ausrichtung, Frequenzkompatibilität und kosmische Gesetze
 
 ECHOES besitzt eine Entwicklungsgeschichte, aber keinen vorgeschriebenen Spielweg.
 
-Die Epochen beschreiben die zunehmende Komplexität und die Möglichkeiten des Universums.
+Die Epochen beschreiben qualitative Entwicklungsschwerpunkte und neue Möglichkeiten des Universums. Sie bedeuten nicht automatisch, dass jedes Universum linear komplexer werden oder alle Epochen vollständig durchlaufen muss.
 
 THE SILENCE ist der metaphysische Ursprungszustand und kein regulärer Simulationszustand oder spielbarer Epochenabschnitt. Die Darstellung des Ursprungs kann als Prolog beziehungsweise Einstieg inszeniert werden. Die erste eigentliche Entwicklungsphase beginnt mit THE AWAKENING, sobald erste Existenz, Echos und Wechselwirkungen vorhanden sind.
 
