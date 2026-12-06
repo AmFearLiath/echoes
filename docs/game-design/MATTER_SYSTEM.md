@@ -901,4 +901,40 @@ Sie ist eine Form verdichteter Existenz, deren Eigenschaften, Zustände und Bezi
 
 ---
 
+## 3.5 Ergänzung – Materieprofil, Zustand und Organisationsform
+
+Die Beschreibung von Materie wird verbindlich in drei getrennte Ebenen gegliedert:
+
+- **Materieprofil:** Die charakteristischen Eigenschaften einer materiellen Ausprägung.
+- **Materiezustand:** Die aktuelle Verfassung und momentane Ausprägung dieser Materie.
+- **Organisationsform:** Die räumliche und innere Anordnung sowie die Art ihrer Verbindungen.
+
+Die Ebenen wirken zusammen, bleiben aber fachlich unabhängig. Eine Änderung des Zustands muss nicht das Profil ersetzen. Eine Veränderung der Organisationsform muss nicht automatisch eine neue Materieidentität oder Phänomenidentität erzeugen.
+
+### 3.5.1 Fünf flexible Erscheinungs- und Organisationsformen
+
+Als verständliches konzeptionelles Orientierungsmodell werden fünf Formen unterschieden:
+
+1. **Diffuse Materie:** Räumlich verteilt, noch ohne stark ausgeprägte innere Struktur; kann sich sammeln und verdichten.
+2. **Verdichtete Materie:** Kompakter und zusammenhängender; kann stärkeren inneren Zusammenhalt und Energiebindung aufweisen.
+3. **Strukturierte Materie:** Besitzt erkennbare innere Ordnung, Verbindungen oder unterschiedliche Bereiche.
+4. **Dynamische Materie:** Kann ihre Form und Anordnung fortlaufend verändern, sich teilen, verbinden oder umorganisieren.
+5. **Selbstorganisierende Materie:** Kann unter geeigneten Bedingungen eigene Organisations- und Stabilisierungsprozesse entwickeln.
+
+Diese Formen sind keine starren Materialtypen und keine exklusiven Zustandsklassen. Sie sind auch keine linearen Entwicklungsstufen. Eine materielle Formation kann mehrere dieser Eigenschaften gleichzeitig aufweisen und zwischen ihnen wechseln oder sie kombinieren.
+
+Die Begriffe begründen weder automatisch neue Ressourcentypen noch separate technische Simulationssysteme. Sie dienen zunächst der fachlichen Beschreibung und der verständlichen Vermittlung im Spiel.
+
+### 3.5.2 Selbstorganisation und Leben bleiben getrennt
+
+Selbstorganisation bedeutet, dass materielle Strukturen eigene Organisationsprozesse hervorbringen können. Sie bedeutet nicht automatisch, dass eine Formation lebt, Bedürfnisse besitzt oder Bewusstsein entwickelt.
+
+Die Kriterien für Leben und Bewusstsein werden in den entsprechenden Fachkonzepten definiert. Das Materiesystem beschreibt die materiellen Voraussetzungen und Eigenschaften, entscheidet aber nicht allein über den Status einer Lebensform.
+
+### 3.5.3 Zugänglichkeit und Spielerverständnis
+
+Die fünf Formen sind keine wissenschaftliche Klassifikation, die der Spieler auswendig lernen muss. Sie sind ein internes und beschreibendes Hilfsmittel. Im Spiel werden Eigenschaften und Veränderungen kontextbezogen, anschaulich und in verständlicher Sprache vermittelt.
+
+Die Komplexität der Simulation darf nicht dazu führen, dass Spieler Fachwissen oder die Kenntnis abstrakter Materialkategorien benötigen, um sinnvolle Entscheidungen treffen zu können.
+
 *Ende des Arbeitsentwurfs.*
