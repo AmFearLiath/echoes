@@ -551,13 +551,15 @@ Ein erster Prototyp gilt als konzeptionell erfolgreich, wenn:
 
 ## 20.1 Visuelle Referenz
 
-Die Datei [`UI-Reference.png`](UI-Reference.png) ist eine illustrative visuelle Referenz für die zuvor beschriebenen UI-/UX-Prinzipien.
+Die Datei [`UI-Reference.png`](UI-Reference.png) ist die **verbindliche visuelle Referenz** für die Grundstruktur und gestalterische Ausrichtung der ECHOES-Oberfläche.
 
-Sie dient als Ausgangspunkt für die weitere Gestaltung und soll insbesondere die mögliche räumliche Anordnung von World View, Navigation, Focus Panel und kontextbezogenen Werkzeugen veranschaulichen. Sie ist ausdrücklich **kein finales UI-Design und keine verbindliche Vorgabe** für Layout, Farben, Informationsumfang oder Interaktionsabläufe.
+Die räumliche Anordnung, die Activity-Bereiche und die grundlegende visuelle Hierarchie der Referenz bilden die verbindliche Grundlage für die weitere Gestaltung. Die bereits gemeinsam abgestimmten Entscheidungen in diesem Dokument konkretisieren das Verhalten und die Informationsdarstellung. Sie dürfen die Referenz nicht stillschweigend ersetzen oder ihre grundlegende Struktur verändern.
 
-Einige Elemente der Grafik – beispielsweise beispielhafte Messwerte, Fortschrittsanzeigen oder Aktionsleisten – sind rein illustrativ. Sie stellen keine beschlossenen Spielmechaniken, Ressourcenanzeigen oder dauerhaft sichtbaren HUD-Elemente dar. Maßgeblich bleiben die konzeptionellen Grundsätze dieses Dokuments: World first, Context over clutter, Progressive disclosure und Clarity without certainty.
+Die Grafik ist keine abschließende Pixel-, Animations- oder Responsive-Spezifikation. Konkrete Maße, technische Details und spätere notwendige Abweichungen müssen im UI-Prototyping ausdrücklich dokumentiert und begründet werden. Beispielhafte Messwerte, Fortschrittsanzeigen oder Aktionsleisten in der Grafik sind keine automatisch beschlossenen Spielmechaniken oder Ressourcenanzeigen.
 
-![Illustrative UI-Referenz für ECHOES](UI-Reference.png)
+Die sieben Activity-Bereiche werden in ihrer vorhandenen Benennung und Funktion beibehalten. Sie werden weder eigenmächtig umbenannt noch um zusätzliche Bereiche erweitert.
+
+![Verbindliche UI-Referenz für ECHOES](UI-Reference.png)
 
 
 ## 20. Zusammenfassung
