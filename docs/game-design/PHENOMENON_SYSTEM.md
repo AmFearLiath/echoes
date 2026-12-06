@@ -1144,3 +1144,7 @@ Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md 
 
 
 ---
+
+---
+
+*Ende des Phänomensystem-Arbeitsentwurfs.*
