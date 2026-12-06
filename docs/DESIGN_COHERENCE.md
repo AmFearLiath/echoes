@@ -191,8 +191,9 @@ Die sieben Tätigkeitsbereiche bleiben in ihrer abgestimmten Form erhalten: **Ob
 | Datei | Maßgebliche Verantwortung |
 |---|---|
 | `DEVELOPMENT_STANDARDS.md` | Verbindliche Entwicklungs-, Qualitäts-, Dokumentations- und Organisationsstandards |
+| `../IMPLEMENTATION_START_GUIDE.md` | Freigegebener Umfang, Phasen, Leitplanken und Abnahmekriterien für den ersten technischen Prototyp (P0) |
 
-Die Entwicklungsstandards sind keine Quelle für neue Gameplay-Regeln. Technische Entscheidungen müssen die festgelegte Spielerfahrung unterstützen.
+Die Entwicklungsstandards sind keine Quelle für neue Gameplay-Regeln. Technische Entscheidungen müssen die festgelegte Spielerfahrung unterstützen. Der Implementierungsstart-Leitfaden konkretisiert den ersten freigegebenen Prototyp, ohne offene spätere Systeme vorzeitig festzulegen.
 
 ---
 
