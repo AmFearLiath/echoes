@@ -1105,3 +1105,21 @@ Die ursprünglichen Phänomene behalten ihre Identität, solange keine eigenstä
 Netzwerkartige Wechselwirkungen können sich lokal fortsetzen, verzweigen, abschwächen, enden oder in Teilnetzwerke zerfallen. Räumliche Nähe allein erzeugt keine Beziehung. Eine Ausbreitung benötigt bei jedem Übergang eine nachvollziehbare Beziehung und passende Bedingungen. Das Phänomensystem verantwortet Identität und Lebenszyklus; Resonanz, Energie, Materie, Raum und Prozesse verbleiben in den jeweiligen Fachsystemen.
 
 Der fünfte Validierungsfall `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` prüft diese Abgrenzungen anhand mehrerer eigenständiger Phänomene.
+
+---
+
+## 22. Identitätskontinuität bei Fragmentierung und Auflösung
+
+Fragmentierung und Auflösung sind eigenständige Lebenszyklusvorgänge. Eine Teilung erzeugt nicht automatisch mehrere neue Phänomene. Das Phänomensystem muss für jede Teilmanifestation prüfen, ob eine eigenständige Identität mit unterscheidbarer Manifestation, eigener Wirkung und zeitlicher Kontinuität besteht.
+
+**Fortsetzung der ursprünglichen Identität:** Eine Teilmanifestation kann die bestehende Instanz-ID behalten, wenn sie die identitätsstiftende Organisation und die kausale Kontinuität des ursprünglichen Phänomens nachvollziehbar fortsetzt. Die Entscheidung darf nicht allein anhand von Masse, Größe, Energiegehalt oder Ausdehnung getroffen werden.
+
+**Neue Identitäten:** Wenn keine Teilmanifestation die ursprüngliche Identität fortsetzt, endet die ursprüngliche Instanz mit dem Fragmentierungsereignis. Eigenständige Nachfolger erhalten jeweils neue Instanz-IDs und Herkunftsbeziehungen. Eine ursprüngliche ID darf niemals kopiert oder mehreren unabhängigen Instanzen zugewiesen werden.
+
+**Nicht eigenständige Fragmente:** Teilmanifestationen ohne eigene Identität und Wirkung bleiben zunächst Bestandteile oder Zustände eines Fragmentierungsprozesses. Sie werden nicht automatisch als vollwertige Phänomene geführt.
+
+**Netzwerkfragmentierung:** Wenn nur Beziehungen zwischen mehreren Phänomenen enden, bleiben die Identitäten dieser Phänomene grundsätzlich erhalten. Ein Netzwerk und eine emergente Netzwerkeigenschaft können zerfallen, ohne dass die beteiligten Phänomene selbst aufgelöst werden.
+
+**Auflösung:** Eine Phänomenidentität endet nur durch einen nachvollziehbaren Auflösungsprozess. Ruhen, Inaktivität, Unsichtbarkeit oder vereinfachte Simulation sind kein Identitätsende. Herkunft und relevante Historie bleiben erhalten; zurückbleibende Materie, Energie und Ressourcen werden durch die zuständigen Fachsysteme bilanziert.
+
+Der sechste Validierungsfall `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` prüft die Identitätsentscheidungen anhand getrennter Szenarien für Phänomen- und Netzwerkfragmentierung.
