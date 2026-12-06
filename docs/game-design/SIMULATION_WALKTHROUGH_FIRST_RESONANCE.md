@@ -61,9 +61,9 @@ Das Universum besitzt eine kleine, lokal begrenzte Menge an Manifestationen. Fü
 - Seine Veränderung zeigt über einen beobachtbaren Zeitraum ein wiederkehrendes Merkmal.
 - Eine zweite Echo-Manifestation kann unter geeigneten Bedingungen entstehen.
 - Die lokale Umgebung erlaubt eine Wechselwirkung zwischen beiden Manifestationen.
-- Ein separater Energieprozess mit einem bereits vorhandenen, nachvollziehbar gebundenen Energiebestand ist als Testbedingung vorhanden.
+- Ein separater Energieprozess mit einem bereits vorhandenen, nachvollziehbar gebundenen Energiebestand ist als Testbedingung vorhanden. Dieser Bestand geht im Modell auf das energetische Potenzial des kosmischen Anfangszustands zurück und wurde durch einen späteren Prozess verfügbar beziehungsweise gebunden.
 
-Die letzte Annahme ist bewusst eine **Testvoraussetzung und keine Festlegung des kosmischen Energieursprungs**. Sie erlaubt, Energieübertragung und Bilanzierung zu prüfen, ohne eine bislang ungeklärte Entstehung von Energie vorzutäuschen. Der Ursprung des ersten verfügbaren Energiebestands bleibt eine offene Grundsatzfrage.
+Die Testvoraussetzung isoliert den Energiefluss, ohne den Ursprung künstlich in den Testschritt zu verlagern. Der kosmische Ursprung des ersten energetischen Potenzials ist in ENERGY_FLOW_SYSTEM.md und THE_SILENCE.md festgelegt; die konkrete frühe Freisetzung und Bindung bleibt Detailarbeit.
 
 ### 2.2 Beteiligte Elemente
 
@@ -515,7 +515,7 @@ Der Durchlauf gilt konzeptionell als konsistent, wenn alle folgenden Aussagen zu
 - Resonanz setzt ausreichend beschreibbare frequenztragende Elemente und relevante Wechselwirkungsbedingungen voraus.
 - Resonanzereignis, Resonanzmuster und eigenständiges Phänomen bleiben unterscheidbar.
 - Ein Resonanzmuster wird nicht allein wegen seiner Dauer zum Phänomen.
-- Ein Energiefluss besitzt immer eine nachvollziehbare Quelle und Senke.
+- Der erste energetische Bestand geht auf den kosmischen Anfangszustand zurück; spätere Energieflüsse besitzen nachvollziehbare Quellen und Senken.
 - Resonanz erzeugt nicht automatisch neue Energie.
 - Gebundene, freigesetzte, übertragene und aufgenommene Energie bleiben bilanzierbar.
 - Eine neue Manifestation entsteht nur aus nachvollziehbaren Bedingungen und Prozessen.
