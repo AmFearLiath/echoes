@@ -585,7 +585,7 @@ Beispiele:
 - Frequenz bleibt grundsätzlich Eigenschaft.
 - Resonanz bleibt grundsätzlich Wechselwirkung.
 - Bewusstsein bleibt eine Organisations- und Existenzform.
-- Eine Resonanzmessgröße oder Bewusstseinsessenz kann unter klar definierten Bedingungen eine eigenständige Ressource sein.
+- Eine Resonanzmessgröße oder eine eigenständige Bewusstseinsessenz kann nur dann als Ressource gelten, wenn sie als separater nutzbarer Bestand ausdrücklich definiert wurde. Eine Bewusstseinsessenz ist bislang nicht beschlossen und bleibt eine offene Designfrage.
 
 ### 8.2 Energie als besonders streng bilanzierte Größe
 
