@@ -148,7 +148,7 @@ Die sechs Grundlagen bleiben:
 
 Ihre Rollen sind unterschiedlich:
 
-- Echo ist ein ursprünglicher Impuls und kann als Ressource auftreten.
+- Echo ist eine erkennbare Manifestation beziehungsweise Veränderung einer bereits vorhandenen Existenz. Es ist nicht der Ursprung von THE FIRST EXISTENCE und nicht automatisch eine Ressource; nur ein ausdrücklich abgrenzbarer nutzbarer Bestand kann als Ressource gelten.
 - Frequenz ist eine Eigenschaft beziehungsweise ein Profil.
 - Resonanz ist eine Wechselwirkung und ein dynamischer Zustand; bestimmte Ergebnisse können messbar oder nutzbar werden.
 - Energie ist das Potenzial für Veränderungen und kann als Ressource geführt werden.
@@ -299,18 +299,28 @@ Ein Prozess kann Resonanz, Energie, Materie und Phänomene gemeinsam betreffen. 
 
 Ein Phänomen ist die eigenständige Manifestation. Es ist nicht mit den Prozessen gleichzusetzen, die in ihm stattfinden oder durch es ausgelöst werden.
 
-### 4.6 Lebens- und Evolutionssystem
+### 4.6 Evolutions- und Lebenssysteme
 
-**Verantwortung:**
+Die fachliche Verantwortung ist in zwei miteinander verbundene, aber klar abgegrenzte Konzepte unterteilt.
+
+**Übergreifendes Evolutionsmodell – `EVOLUTION_SYSTEM.md`:**
+
+- Langfristige Entwicklung geeigneter Phänomene und Organisationsformen.
+- Veränderung und Weitergabe von Eigenschaften.
+- Variation, Anpassung und Selektionsbedingungen.
+- Entwicklungslinien, Verzweigung und unterschiedliche Evolutionsverläufe.
+- Stabilisierung, Spezialisierung, Vereinfachung, Stagnation und Auflösung.
+- Evolution als möglicher Prozess, nicht als Pflichtentwicklung oder allgemeiner Fortschrittswert.
+
+**Lebensspezifisches Modell – `EVOLUTION_AND_LIFE_SYSTEM.md`:**
 
 - Definition und Organisation von Lebensformen.
+- Bedingungen und Entstehung von Leben.
 - Lebensprozesse und Selbsterhaltung.
 - Wachstum und individuelle Entwicklung.
-- Reproduktion und Vererbung.
-- Variation, Anpassung und Mutation.
-- Evolutionäre Linien und Verzweigungen.
-- Lebensgemeinschaften und Ökosysteme.
-- Lebenszyklen und Dormanz.
+- Lebensspezifische Reproduktion, Vererbung, Variation und Anpassung.
+- Lebensgemeinschaften, Lebensräume und Ökosysteme.
+- Lebenszyklen, Dormanz und Aussterben.
 
 **Nicht verantwortlich für:**
 
@@ -318,7 +328,7 @@ Ein Phänomen ist die eigenständige Manifestation. Es ist nicht mit den Prozess
 - Allgemeine Energie- oder Resonanzregeln.
 - Die Definition von Bewusstsein und Intelligenz.
 
-Leben ist eine besondere Form organisierter Existenz. Nicht jedes autonome Phänomen ist lebendig, und nicht jede Lebensform muss bewusst oder intelligent sein.
+Das allgemeine Evolutionsmodell definiert die übergreifenden Prinzipien. Das Lebenssystem wendet sie auf Lebensformen an und ergänzt lebensspezifische Mechanismen. Leben ist eine besondere Form organisierter Existenz. Nicht jedes autonome Phänomen ist lebendig, und nicht jede Lebensform muss bewusst oder intelligent sein.
 
 ### 4.7 Bewusstseins- und Intelligenzsystem
 
