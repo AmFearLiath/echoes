@@ -299,6 +299,27 @@ Dabei muss das Energiesystem unterscheiden zwischen:
 
 Eine Resonanz darf nicht ohne definierte Regel unbegrenzt Energie erzeugen. Das Spiel kann abstrakte Umwandlungen erlauben, muss deren Quellen und Folgen aber nachvollziehbar machen.
 
+### 5.6.1 Verbindliche Grenze zwischen Resonanzwirkung und Energiequelle
+
+Resonanz kann die Bedingungen eines Energieflusses verändern, ist aber nicht allein deshalb dessen Energiequelle. Für jeden durch Resonanz ausgelösten oder beeinflussten Energieprozess muss das Energiesystem einen vorhandenen Bestand oder eine ausdrücklich definierte Umwandlung zuordnen können.
+
+Resonanz darf insbesondere:
+
+- Eine vorhandene Übertragungsbeziehung ermöglichen oder unterbrechen.
+- Die Übertragungskapazität innerhalb der Eigenschaften der beteiligten Elemente verändern.
+- Einen gespeicherten oder gebundenen Energiebestand freisetzen, sofern ein entsprechender Freisetzungsprozess besteht.
+- Energie auf mehrere Ziele verteilen oder die Aufnahmebedingungen verändern.
+- Eine Umwandlung auslösen, wenn Ausgangsbestand, Zielzustand und Bilanzregel definiert sind.
+
+Resonanz darf nicht:
+
+- Energie aus dem Nichts erzeugen.
+- Eine Verstärkung als zusätzlichen Energiebestand verbuchen.
+- Eine Quelle umgehen oder Energie ohne nachvollziehbare Herkunft übertragen.
+- Verluste, Umwandlungen oder Bindungen aus der Energiebilanz entfernen.
+
+**Einfaches Denkmodell:** Resonanz kann einen Weg öffnen, verändern oder stabilisieren. Sie ist nicht automatisch das, was durch diesen Weg fließt.
+
 ### 5.7 Emergenz neuer Muster und Phänomene
 
 Unter geeigneten Bedingungen können Resonanzbeziehungen neue Strukturen hervorbringen.
