@@ -521,7 +521,7 @@ Diese Fragen sollen nicht durch willkürliche Tutorial-Skripte beantwortet werde
 - `SYSTEM_MODEL.md` beschreibt die konzeptionellen Grundlagen der Simulation.
 - `FIRST_ECHO.md` definiert Echo und THE FIRST ECHO.
 - `RESONANCE_SYSTEM.md` beschreibt Frequenzen und Resonanz.
-- `PHENOMENA_SYSTEM.md` beschreibt Phänomene und ihre Entstehung.
+- `PHENOMENON_SYSTEM.md` beschreibt Phänomene und ihre Entstehung.
 - `RESOURCE_SYSTEM.md` beschreibt Ressourcen und ihre Abgrenzung von Eigenschaften und Manifestationen.
 - `EVOLUTION_SYSTEM.md` beschreibt langfristige Entwicklungsprozesse.
 - `GAMEPLAY.md` beschreibt Core Loop, Interaktionen und Spielweisen.
