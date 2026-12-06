@@ -5,7 +5,7 @@
 **Version:** 0.1  
 **Status:** Konzeptentwurf – grundlegende Interaktionsstruktur und Bedienprinzipien vorgeschlagen; konkrete Eingabebelegung, UI-Layout und technische Umsetzung offen  
 **Zuordnung:** Game Design / Interaction Design / UX  
-**Grundlagen:** \`FOUNDATION.md\`, \`GAMEPLAY.md\`, \`PLAYER_CAPABILITIES.md\`, \`THE_SILENCE.md\`, \`THE_AWAKENING.md\`, \`SYSTEM_MODEL.md\`, \`RESONANCE_SYSTEM.md\`, \`PHENOMENA_SYSTEM.md\`, \`RESOURCE_SYSTEM.md\`, \`EVOLUTION_SYSTEM.md\`  
+**Grundlagen:** \`FOUNDATION.md\`, \`GAMEPLAY.md\`, \`PLAYER_CAPABILITIES.md\`, \`THE_SILENCE.md\`, \`THE_AWAKENING.md\`, \`SYSTEM_MODEL.md\`, \`RESONANCE_SYSTEM.md\`, \`PHENOMENON_SYSTEM.md\`, \`RESOURCE_SYSTEM.md\`, \`EVOLUTION_SYSTEM.md\`  
 **Zweck:** Dieses Dokument beschreibt, wie der Spieler mit dem Universum interagiert. Es definiert ein einheitliches Grundmodell für Navigation, Zielauswahl, Fokus, Untersuchung, Werkzeuge, Eingriffe und Rückmeldung.
 
 ---
@@ -678,7 +678,7 @@ Diese Fragen sollen nicht isoliert durch UI-Vorlieben beantwortet werden. Entsch
 | \`THE_AWAKENING.md\` | Erste eigentliche Entwicklungsphase und erste spielerische Möglichkeiten |
 | \`SYSTEM_MODEL.md\` | Fachliche Grundlagen und Beziehungen der Simulation |
 | \`RESONANCE_SYSTEM.md\` | Frequenzen und Resonanzmechanismen |
-| \`PHENOMENA_SYSTEM.md\` | Phänomene, Zustände und Wechselwirkungen |
+| \`PHENOMENON_SYSTEM.md\` | Phänomene, Zustände und Wechselwirkungen |
 | \`RESOURCE_SYSTEM.md\` | Ressourcen, Bestände, Flüsse und Nutzung |
 | \`EVOLUTION_SYSTEM.md\` | Langfristige und autonome Entwicklung |
 
