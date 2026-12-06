@@ -161,7 +161,7 @@ Eine Ressource ist ein spielmechanisch nutzbarer Bestand oder eine nutzbare Grö
 | `RESOURCE_SYSTEM.md` | Ressourcenidentität, Bestände, Flüsse, Verfügbarkeit, Gewinnung, Nutzung und Besitz |
 | `MULTIVERSE.md` | Eigenständigkeit von Universen, Realms, Verbindungen, Berechtigungen, Schutz und Spielmodi |
 
-Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Die dokumentierten Durchläufe sind [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md) und [SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md](game-design/SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md).
+Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Die dokumentierten Durchläufe sind [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md), [SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md](game-design/SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md) und [SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md](game-design/SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md).
 
 ### 3.3 Epochenkonzepte
 
