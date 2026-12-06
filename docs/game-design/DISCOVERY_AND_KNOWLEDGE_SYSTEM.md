@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Status:** Konzeptgrundlage ausgearbeitet; konkrete Simulationsparameter, Datenstrukturen und Balancingwerte bleiben offen  
 **Zuordnung:** Game Design / Gameplay / Simulation  
-**Grundlagen:** `FOUNDATION.md`, `GAMEPLAY.md`, `PLAYER_CAPABILITIES.md`, `PLAYER_INTERACTION_MODEL.md`, `PHENOMENA_SYSTEM.md`, `RESONANCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
+**Grundlagen:** `FOUNDATION.md`, `GAMEPLAY.md`, `PLAYER_CAPABILITIES.md`, `PLAYER_INTERACTION_MODEL.md`, `PHENOMENON_SYSTEM.md`, `RESONANCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
 **Zweck:** Dieses Dokument beschreibt, wie neue Erscheinungen im Universum entstehen können, wie Spieler sie entdecken und verstehen und wie daraus ein dauerhaftes, verständliches Wissenssystem entsteht.
 
 ---
@@ -321,7 +321,7 @@ Dieses Dokument beschreibt die spielerische und wissensbezogene Ebene. Die fachl
 | `PLAYER_CAPABILITIES.md` | Tätigkeitsbereiche und Werkzeuge des Spielers |
 | `PLAYER_INTERACTION_MODEL.md` | Auswahl, Fokus, Untersuchung und Einflussnahme |
 | `PLAYER_INTERFACE_CONCEPT.md` | Darstellung von Untersuchungen, Informationen und Benachrichtigungen |
-| `PHENOMENA_SYSTEM.md` | Entstehung, Verhalten und Zustände von Phänomenen |
+| `PHENOMENON_SYSTEM.md` | Entstehung, Verhalten und Zustände von Phänomenen |
 | `RESONANCE_SYSTEM.md` | Frequenzen, Resonanzen und Resonanzwirkungen |
 | `EVOLUTION_SYSTEM.md` | Langfristige Veränderung und autonome Entwicklung |
 | `MULTIVERSE.md` | Universen und universumsübergreifende Beziehungen (geplant) |
