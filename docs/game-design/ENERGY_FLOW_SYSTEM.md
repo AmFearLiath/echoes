@@ -340,6 +340,10 @@ Die Rolle wird nicht allein durch die Phänomenklasse bestimmt, sondern durch di
 
 ### 6.4 Keine künstlichen Produktionsstationen
 
+Energiequellen und Senken sind keine Gebäude oder Maschinen.
+
+Sie können natürliche Eigenschaften von Phänomenen sein oder aus emergenten Prozessen hervorgehen. Der Spieler muss keine Infrastruktur errichten, damit Energie grundsätzlich fließen kann.
+
 ### 6.5 Der Ursprung der ersten verfügbaren Energie
 
 **Festgelegtes Grundmodell: Die erste Energie gehört zum kosmischen Anfangszustand.**
