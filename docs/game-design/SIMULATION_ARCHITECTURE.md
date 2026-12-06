@@ -39,6 +39,7 @@ Dieses Dokument definiert eine fachliche Architektur. Es ist noch keine technisc
 - `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` beschreibt Bewusstsein, Intelligenz, Wahrnehmung, Gedächtnis, Identität und autonome Entscheidungsfähigkeit.
 - `MULTIVERSE.md` beschreibt die Beziehungen zwischen Universen, Spielmodi und Regelwerken.
 - `DEVELOPMENT_STANDARDS.md` definiert verbindliche Entwicklungs- und Architekturgrundsätze.
+- `SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md` prüft exemplarisch die Kausalität und Zuständigkeitsgrenzen zwischen Echo, Resonanz, Energiefluss, Phänomenentstehung und Spielerwissen. Es ist ein Validierungsfall, keine zusätzliche Quelle für allgemeine Systemregeln.
 
 Dieses Dokument ersetzt keines dieser Fachkonzepte. Es beschreibt, wie sie gemeinsam funktionieren sollen.
 
