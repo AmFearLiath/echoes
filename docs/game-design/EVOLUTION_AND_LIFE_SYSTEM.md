@@ -28,6 +28,8 @@ Das System soll den Spieler nicht mit klassischer Tierhaltung, Produktionsketten
 - `ENERGY_FLOW_SYSTEM.md` beschreibt Energiequellen, Energieflüsse, Speicherung, Bindung und Umwandlung.
 - `THE_AWAKENING.md` beschreibt die frühe autonome Entwicklung des Universums.
 - Dieses Dokument präzisiert die Entstehung und Entwicklung von Leben sowie die Bedingungen für komplexere Lebensformen.
+- `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` beschreibt Bewusstsein und Intelligenz als mögliche, nicht verpflichtende Organisationsformen.
+- `THE_CONSCIOUSNESS.md` beschreibt die Bedeutung dieser Entwicklungen für die gleichnamige Epoche und das Spielerlebnis.
 
 ### 1.2 Entscheidungskennzeichnung
 
