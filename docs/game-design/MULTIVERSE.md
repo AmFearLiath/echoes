@@ -19,6 +19,8 @@ Das Multiversum darf die grundlegende Spielerfantasie nicht einschränken: Jedes
 
 Dieses Dokument definiert zunächst das konzeptionelle Modell. Es legt noch keine konkrete Netzwerk-, Server- oder Synchronisationsimplementierung fest.
 
+The Beyond beschreibt den Epochenhorizont, in dem Beziehungen zwischen eigenständigen Universen als Teil des Spielerlebnisses erfahrbar werden. Das Epochenkonzept steht in `THE_BEYOND.md`. Dieses Dokument bleibt die maßgebliche Quelle für Eigenständigkeit, Spielmodi, Berechtigungen, Schutzregeln und konkrete Multiversumsbeziehungen.
+
 ### 1.1 Leitgedanke
 
 > Jeder Spieler kann sein eigenes Universum erschaffen. Mehrere Universen können Teil eines größeren Multiversums sein – ohne dass jede Schöpfung automatisch den Risiken anderer ausgesetzt wird.
