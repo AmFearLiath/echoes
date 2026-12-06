@@ -927,6 +927,19 @@ Der Spieler beobachtet diese Geschichte, untersucht ihre Zusammenhänge und beei
 
 ---
 
+## 22. Verschmelzung, Transformation und Entwicklungslinien
+
+Eine Verschmelzung oder Transformation kann langfristige Entwicklung beeinflussen, ist aber nicht automatisch Evolution.
+
+Wenn eine bestehende Phänomen-Identität eine Transformation durchläuft, kann ihre Entwicklungslinie fortbestehen, sofern die Identitätskontinuität vom Phänomensystem bestätigt wird. Endet eine Identität und entsteht ein eigenständiger Nachfolger, erhält dieser eine neue Instanz-ID und eine nachvollziehbare Herkunftsbeziehung. Gemeinsame Herkunft allein begründet noch keine gemeinsame Entwicklungslinie und garantiert keine Weitergabe bestimmter Eigenschaften.
+
+Bei einer Verschmelzung können eine oder mehrere bisherige Entwicklungslinien enden, während eine bestehende Linie transformiert fortgesetzt oder eine neue Linie begründet wird. Welche Identitäten fortbestehen, entscheidet ausschließlich das Phänomensystem. Das Evolutionssystem bewertet anschließend, ob Variation, Fortbestand oder Weitergabe relevanter Merkmale und unterschiedliche Konsequenzen über einen wirksamen Verlauf tatsächlich Evolution begründen.
+
+Eine Verschmelzung ist weder automatisch eine evolutionäre Verbesserung noch ein Fortschritt zu höherer Komplexität. Ergebnisse können Spezialisierung, Vereinfachung, Instabilität, Verlust oder eine neue, nicht überlegene Organisationsform sein. Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Abgrenzung.
+
+
+---
+
 ## 21. Fragmentierung und neue Entwicklungslinien
 
 Die Fragmentierung eines Phänomens kann eine oder mehrere neue Entwicklungslinien ermöglichen, ist aber nicht automatisch Evolution. Zunächst muss das Phänomensystem entscheiden, ob die ursprüngliche Identität fortbesteht oder eigenständige neue Instanzen entstehen.
