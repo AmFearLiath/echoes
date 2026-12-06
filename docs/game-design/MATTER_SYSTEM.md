@@ -29,6 +29,7 @@ Das Ziel ist ein konsistentes fachliches Modell, das emergente Vielfalt ermögli
 - `ENERGY_FLOW_SYSTEM.md` definiert Energiequellen, Senken, Bestände, Flüsse, Speicherung und Umwandlung.
 - `PHENOMENON_SYSTEM.md` definiert Identität, Manifestation, Lebenszyklus und Verhalten eigenständiger Phänomene.
 - `SIMULATION_ARCHITECTURE.md` ordnet die fachlichen Zuständigkeiten der Simulationssysteme.
+- `SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md` prüft exemplarisch, wie materielle Verdichtung und Organisation ohne starke Resonanzkopplung zu einer eigenständigen Manifestation führen können. Der Durchlauf validiert das Zusammenspiel, ersetzt aber keine Materieregel.
 - `UNIVERSE_LIFECYCLE.md` beschreibt die Entwicklung des Universums über die Epochen hinweg.
 
 Dieses Dokument ersetzt diese Fachkonzepte nicht. Es legt fest, welche Informationen und Wirkungen zum Materiesystem gehören und welche von anderen Systemen verantwortet werden.
