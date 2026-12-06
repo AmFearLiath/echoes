@@ -28,6 +28,7 @@ Der Spieler soll die Entstehung solcher Formen nicht einfach über einen Freisch
 - `ENERGY_FLOW_SYSTEM.md` beschreibt Energieformen, Energieprofile, Flüsse und qualitative Schwellen.
 - `EVOLUTION_AND_LIFE_SYSTEM.md` beschreibt Lebensentstehung, Entwicklung, Vererbung und Evolution.
 - Dieses Dokument präzisiert Bewusstsein und Intelligenz als mögliche Organisationsformen innerhalb des Universums.
+- `THE_CONSCIOUSNESS.md` beschreibt die übergeordnete Epoche, ihre Spielerfahrung und ihre Bedeutung für die Universumsentwicklung.
 
 ### 1.2 Entscheidungskennzeichnung
 
