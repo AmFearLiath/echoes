@@ -4,7 +4,7 @@
 **Version:** 0.3  
 **Status:** Arbeitsentwurf – grundlegende Spielerrolle und Spielschleife festgelegt; Tätigkeitsbereiche in `PLAYER_CAPABILITIES.md` und das Bediengrundmodell in `PLAYER_INTERACTION_MODEL.md` präzisiert; konkrete Eingabebelegung, Zahlenwerte und Balancing offen  
 **Zuordnung:** Game Design / Gameplay  
-**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENA_SYSTEM.md`, `RESOURCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
+**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENON_SYSTEM.md`, `RESOURCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
 **Vertiefung:** `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` – Emergenz, Entdeckungen und persönliches Wissenssystem  
 **Zweck:** Dieses Dokument beschreibt, was der Spieler in ECHOES tut, warum er es tut und wie Beobachtung, Entdeckung, Einfluss und autonome Universumsentwicklung zu einem zusammenhängenden Spielerlebnis werden.
 
@@ -654,7 +654,7 @@ Dieses Dokument beschreibt die Gameplay-Ebene und ersetzt keine Fachkonzepte der
 | `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` | Kontrollierte Emergenz, Entdeckungsarten, Erkenntnisvermittlung, Archiv und Wissensnetzwerk |
 | `SYSTEM_MODEL.md` | Fachliche Kategorien und Beziehungen der Simulation |
 | `RESONANCE_SYSTEM.md` | Frequenzen, Resonanzbeziehungen und Resonanzwirkungen |
-| `PHENOMENA_SYSTEM.md` | Entstehung, Verhalten, Zustände und Entdeckung von Phänomenen |
+| `PHENOMENON_SYSTEM.md` | Entstehung, Verhalten, Zustände und Entdeckung von Phänomenen |
 | `RESOURCE_SYSTEM.md` | Ressourcen, Bestände, Flüsse und Nutzung |
 | `EVOLUTION_SYSTEM.md` | Langfristige Veränderung und autonome Entwicklung |
 | `MULTIVERSE.md` | Universen, Realms, Spielvarianten und universumsübergreifende Beziehungen (geplant) |
