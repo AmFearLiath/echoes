@@ -1130,9 +1130,6 @@ Keines dieser Systeme erklärt allein das Universum. Erst ihr Zusammenspiel läs
 Das Ziel ist eine Simulation, deren Komplexität aus nachvollziehbaren Wechselwirkungen entsteht – und in der der Spieler nicht einfach eine Produktionskette optimiert, sondern die Entstehung und Entwicklung eines eigenen Universums erlebt.
 
 ---
-
-*Ende des Arbeitsentwurfs für die übergeordnete Simulationsarchitektur.*
-
 ---
 
 ## 20. Netzwerke aus mehreren eigenständigen Phänomenen
@@ -1142,6 +1139,8 @@ Ein Netzwerk aus Phänomenen ist zunächst ein Beziehungsgefüge und keine eigen
 ---
 
 ## 21. Fragmentierung, Identitätskontinuität und Auflösung
+
+Netzwerkfragmentierung und Phänomenfragmentierung sind getrennte Vorgänge. Beim Zerfall eines Beziehungsnetzwerks bleiben die Identitäten der beteiligten Phänomene grundsätzlich erhalten; nur Beziehungen und daraus hervorgehende gemeinsame Eigenschaften können enden. Bei der Teilung eines einzelnen Phänomens muss das Phänomensystem entscheiden, ob eine Teilmanifestation die ursprüngliche Identität kausal nachvollziehbar fortsetzt oder ob die ursprüngliche Instanz endet und eigenständige Fragmente neue IDs erhalten. Eine Instanz-ID darf niemals vervielfältigt werden. Materie, Energie und Ressourcen werden ausschließlich in ihren jeweiligen Fachsystemen bilanziert. Ruhe, Inaktivität, Fragmentierung und Auflösung bleiben unterscheidbare Zustände. Der sechste Validierungsfall ist in `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` dokumentiert.
 
 ---
 
@@ -1157,5 +1156,6 @@ Energie-, Materie- und Ressourcenbestände werden bei Integration oder Verschmel
 
 Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Architekturregeln anhand von Kopplung, Kooperation, Verschmelzung und Transformation.
 
+---
 
-Netzwerkfragmentierung und Phänomenfragmentierung sind getrennte Vorgänge. Beim Zerfall eines Beziehungsnetzwerks bleiben die Identitäten der beteiligten Phänomene grundsätzlich erhalten; nur Beziehungen und daraus hervorgehende gemeinsame Eigenschaften können enden. Bei der Teilung eines einzelnen Phänomens muss das Phänomensystem entscheiden, ob eine Teilmanifestation die ursprüngliche Identität kausal nachvollziehbar fortsetzt oder ob die ursprüngliche Instanz endet und eigenständige Fragmente neue IDs erhalten. Eine Instanz-ID darf niemals vervielfältigt werden. Materie, Energie und Ressourcen werden ausschließlich in ihren jeweiligen Fachsystemen bilanziert. Ruhe, Inaktivität, Fragmentierung und Auflösung bleiben unterscheidbare Zustände. Der sechste Validierungsfall ist in `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` dokumentiert.
+*Ende des Arbeitsentwurfs für die übergeordnete Simulationsarchitektur.*
