@@ -87,6 +87,28 @@ Mögliche Eigenschaften und Merkmale:
 
 Nicht jedes Echo muss alle Eigenschaften besitzen. Die Daten- und Spielsysteme müssen unterschiedliche Ausprägungen ermöglichen, ohne unnötige Pflichtwerte zu erzwingen.
 
+## 6.1 Weitere Echo-Manifestationen
+
+THE FIRST ECHO ist die erste erkennbare Manifestation, aber nicht die einzige mögliche Echo-Manifestation des Universums.
+
+Weitere Echos können entstehen, wenn eine bereits vorhandene Existenz oder Manifestation durch einen Prozess eine neue, unterscheidbare Veränderung hervorbringt. Mögliche Auslöser sind unter anderem:
+
+- Eine Veränderung des Zustands oder der Eigenschaften einer bestehenden Manifestation.
+- Eine Wechselwirkung zwischen mehreren Elementen.
+- Ein Energie- oder Materieprozess, sofern dessen Bedingungen eine neue Manifestation ermöglichen.
+- Eine Resonanzwirkung, die eine neue unterscheidbare Ausprägung hervorbringt.
+- Ein autonomer kosmischer Prozess, der ohne direkten Spielereingriff abläuft.
+
+Diese Beispiele sind keine feste Rezeptliste. Eine weitere Echo-Manifestation benötigt einen nachvollziehbaren Entstehungsprozess, aber nicht zwingend eine Resonanz oder eine direkte Energiezufuhr.
+
+**Identität und Herkunft:** Jede unterscheidbare Echo-Manifestation erhält eine eigene Identität und eine nachvollziehbare Herkunft. Sie ist weder eine Kopie von THE FIRST ECHO noch automatisch dessen abgespaltenes Stück. Ob eine Manifestation aus einer bestehenden hervorgeht, mit ihr verbunden bleibt oder unabhängig entsteht, ergibt sich aus dem jeweiligen Prozess.
+
+**Wichtige Abgrenzung:** Nicht jede Veränderung erzeugt ein neues Echo. Eine bloße Zustandsänderung bleibt eine Veränderung derselben Manifestation, solange keine neue, eigenständig unterscheidbare Manifestation entsteht. Umgekehrt muss ein neues Echo nicht bereits ein vollständiges Frequenzprofil besitzen.
+
+Der Spieler kann weitere Echos entdecken, vergleichen und unter geeigneten Bedingungen begünstigen. Er wählt jedoch kein garantiertes Ergebnis aus.
+
+---
+
 ## 7. Echo-Manifestation und Echo-Ressource
 
 Eine konkrete Echo-Manifestation darf nicht mit einem verbrauchbaren Ressourcenbestand gleichgesetzt werden.
@@ -125,6 +147,8 @@ Die erste Existenz und THE FIRST ECHO werden nicht rückwirkend als Ergebnis ein
 8. Der Spieler erschafft nicht rückwirkend den Ursprung oder THE FIRST ECHO.
 9. Spätere Entwicklungen müssen aus definierten Eigenschaften und nachvollziehbaren Wechselwirkungen hervorgehen.
 10. Die visuelle Darstellung darf keine nicht beschlossenen physikalischen Eigenschaften als Tatsache festschreiben.
+11. Weitere Echo-Manifestationen entstehen aus nachvollziehbaren Prozessen und besitzen eine eigene Identität.
+12. Eine bloße Zustandsänderung ist nicht automatisch ein neues Echo.
 
 ## 10. Abgrenzung
 
