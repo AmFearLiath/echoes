@@ -159,7 +159,7 @@ Eine Ressource ist ein spielmechanisch nutzbarer Bestand oder eine nutzbare Grö
 | `EVOLUTION_AND_LIFE_SYSTEM.md` | Lebensentstehung, Lebensformen, Reproduktion, Vererbung, Ökosysteme und Anwendung evolutionärer Regeln auf Leben |
 | `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` | Bewusstsein, Wahrnehmung, Gedächtnis, Informationsverarbeitung, Intelligenz und Identität |
 
-Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Der erste dokumentierte Durchlauf ist [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md).
+Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Die dokumentierten Durchläufe sind [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md) und [SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md](game-design/SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md).
 | `RESOURCE_SYSTEM.md` | Ressourcenidentität, Bestände, Flüsse, Verfügbarkeit, Gewinnung, Nutzung und Besitz |
 | `MULTIVERSE.md` | Eigenständigkeit von Universen, Realms, Verbindungen, Berechtigungen, Schutz und Spielmodi |
 
