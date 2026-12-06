@@ -923,7 +923,7 @@ Der Spieler beobachtet diese Geschichte, untersucht ihre Zusammenhänge und beei
 
 ---
 
-*Ende des Arbeitsentwurfs – EVOLUTION_SYSTEM.md*
+
 
 ---
 
@@ -948,6 +948,8 @@ Bei einer Verschmelzung können eine oder mehrere bisherige Entwicklungslinien e
 
 Eine Verschmelzung ist weder automatisch eine evolutionäre Verbesserung noch ein Fortschritt zu höherer Komplexität. Ergebnisse können Spezialisierung, Vereinfachung, Instabilität, Verlust oder eine neue, nicht überlegene Organisationsform sein. Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Abgrenzung.
 
+
+---
 
 ---
 
