@@ -1,46 +1,46 @@
 # ECHOES – The Symphony of Creation
 
-> **Every universe is a story of its own creation.**
+> **Jedes Universum ist eine Geschichte seiner eigenen Entstehung.**
 
-ECHOES is a visually ambitious **Incremental Sandbox Simulation** about creating, discovering and observing a living universe.
+ECHOES ist eine grafisch anspruchsvolle **Incremental-Sandbox-Simulation**, in der der Spieler ein lebendiges Universum erschafft, entdeckt und beobachtet.
 
-The player begins in absolute nothingness. Through echoes, frequencies, resonance, energy, matter and consciousness, new forms of existence emerge. The universe does not merely wait for input: it evolves autonomously according to the conditions and relationships the player creates.
+Der Spieler beginnt in absoluter Leere. Aus Echos, Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entstehen neue Formen der Existenz. Das Universum wartet nicht einfach auf Eingaben: Es entwickelt sich eigenständig anhand der Bedingungen und Beziehungen, die der Spieler geschaffen hat.
 
-ECHOES is not a conventional idle game, city builder, factory simulator or tycoon. It is an open-ended cosmic creation sandbox whose systems generate new possibilities through experimentation and emergence.
+ECHOES ist kein gewöhnliches Idle-Spiel, kein Städtebau-, Fabrik- oder Tycoon-Spiel. Es ist eine offene kosmische Schöpfungs-Sandbox, deren Systeme durch Experimente und emergente Wechselwirkungen immer neue Möglichkeiten hervorbringen.
 
-## Project status
+## Projektstatus
 
-**Current stage:** Concept and foundational game design  
-**Implementation:** Not started  
-**Design foundation:** [Foundational Game Design Charter](docs/game-design/FOUNDATION.md)
+**Aktuelle Phase:** Konzept und grundlegendes Game Design  
+**Implementierung:** Noch nicht begonnen  
+**Design-Grundlage:** [Game-Design-Fundament](docs/game-design/FOUNDATION.md)
 
-The foundation document records the current shared design decisions, guiding principles, intended experience and boundaries of the project. Detailed mechanics, balancing, technical architecture and implementation plans will be developed separately.
+Das Fundament dokumentiert die gemeinsam festgelegten Designentscheidungen, Leitprinzipien, das angestrebte Spielerlebnis und die Grenzen des Projekts. Detaillierte Spielmechaniken, Balancing, technische Architektur und Umsetzungspläne werden separat ausgearbeitet.
 
-## Core pillars
+## Die fünf Säulen
 
-1. **Creation** — freely create, position and influence cosmic phenomena.
-2. **Discovery** — experiment with properties and interactions to discover new resources and phenomena.
-3. **Evolution** — let the universe develop autonomously under player influence.
-4. **Emergence** — allow complex outcomes to arise from understandable rules and interactions.
-5. **Incremental progression** — grow the universe and its possibilities without prescribing a single route.
+1. **Schöpfung** – Kosmische Phänomene frei erschaffen, positionieren und beeinflussen.
+2. **Entdeckung** – Durch Experimente mit Eigenschaften und Wechselwirkungen neue Ressourcen und Phänomene entdecken.
+3. **Evolution** – Das Universum unter dem Einfluss des Spielers eigenständig entwickeln lassen.
+4. **Emergenz** – Komplexe Ergebnisse aus nachvollziehbaren Regeln und Wechselwirkungen entstehen lassen.
+5. **Incremental Progression** – Das Universum und seine Möglichkeiten erweitern, ohne einen einzigen Weg vorzuschreiben.
 
-## Design philosophy
+## Designphilosophie
 
-> We do not simply create resources. We create the conditions under which new forms of existence become possible.
+> Wir erschaffen nicht einfach Ressourcen. Wir erschaffen die Bedingungen, unter denen neue Formen der Existenz möglich werden.
 
-## Development principles
+## Entwicklungsprinzipien
 
-- The 3D universe is the actual game space, not merely a background.
-- No conventional building plots, factories or fixed production chains.
-- The player is a creative presence, not a conventional avatar.
-- Systems should be modular, extensible and understandable.
-- Visual ambition must be balanced with scalability and performance.
-- Design decisions should preserve the open-ended identity of ECHOES.
+- Das 3D-Universum ist der eigentliche Spielraum und nicht bloß ein Hintergrund.
+- Keine konventionellen Bauplätze, Fabriken oder starren Produktionsketten.
+- Der Spieler ist eine schöpferische Präsenz und kein klassischer Avatar.
+- Systeme sollen modular, erweiterbar und nachvollziehbar sein.
+- Der visuelle Anspruch muss mit Skalierbarkeit und Performance vereinbar bleiben.
+- Designentscheidungen müssen die offene Identität von ECHOES bewahren.
 
-## Technology direction
+## Geplante Werkzeuge und Technologien
 
-The current planned toolset is **Godot 4.7.2** for the game, **Blender 4.2.3 LTS** for 3D assets, and **Google Antigravity with Gemini Neon** as the development environment. These are project setup choices, not a finalized technical architecture.
+Als aktuelle Grundlage sind **Godot 4.7.2** für das Spiel, **Blender 4.2.3 LTS** für 3D-Assets und **Google Antigravity mit Gemini Neon** als Entwicklungsumgebung vorgesehen. Dies beschreibt den derzeitigen Projektstand und noch keine abgeschlossene technische Architektur.
 
 ---
 
-*This repository is the central source of truth for ECHOES design and development documentation.*
+*Dieses Repository ist die zentrale Dokumentationsquelle für Design und Entwicklung von ECHOES.*
