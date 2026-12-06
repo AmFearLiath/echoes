@@ -313,6 +313,26 @@ Mögliche Eingriffe:
 
 Welche Eingriffe bei welchen Prozessen sinnvoll sind, wird in den jeweiligen Systemdetails festgelegt.
 
+
+### 5.5 Evolution und langfristige Entwicklung
+
+Evolution beschreibt langfristige Veränderungen von Phänomenen und organisierten Systemen, sofern relevante Eigenschaften verändert und über Entwicklungszyklen oder stabile Kontinuität weitergegeben werden können.
+
+Nicht jede Veränderung, jedes Wachstum und jede Anpassung ist Evolution. Evolution ist außerdem kein allgemeiner Fortschritt: Entwicklung kann zu Spezialisierung, Vereinfachung, Stabilisierung, Stagnation, Aufspaltung oder Auflösung führen.
+
+Mögliche Träger evolutionärer Entwicklung sind:
+
+- Phänomene mit geeigneter Kontinuität und veränderbaren Eigenschaften.
+- Selbstorganisierte Strukturen und wiederkehrende Muster.
+- Lebensformen mit eigenen Erhaltungs- und Weitergabemechanismen.
+- Bewusstseinsformen, sofern sie eigenständige Entwicklungslinien ausbilden.
+
+Als fachliches Grundmodell sind Variation, Weitergabe oder Erhaltung von Merkmalen sowie unterschiedliche Konsequenzen unter gegebenen Umweltbedingungen relevant. Die Mechanismen müssen nicht biologisch sein und können je nach Organisationsform variieren.
+
+Resonanz, Ressourcen, Energieflüsse und Umweltbedingungen können Entwicklung beeinflussen. Sie erzeugen aber nicht automatisch Evolution. Der Spieler verändert Bedingungen und mögliche Selektionsfaktoren, ohne ein bestimmtes Ergebnis garantieren zu können.
+
+Die verbindlichen Regeln zu Variation, Vererbung, Anpassung, Entwicklungspfaden, Leben und Bewusstsein sind in `EVOLUTION_SYSTEM.md` beschrieben.
+
 ---
 
 ## 6. Ressourcenmodell
@@ -698,6 +718,7 @@ Die Simulation entwickelt sich eigenständig, bleibt aber durch den Spieler beei
 - Wechselwirkungen können weitere Prozesse auslösen.
 - Zustände verändern sich über die Simulationszeit.
 - Neue Phänomene können entstehen.
+- Entwicklungslinien können sich autonom verändern, aufspalten, stagnieren oder verschwinden.
 - Das Universum kann komplexer werden, ohne dass jede Entwicklung manuell gestartet werden muss.
 
 ### 13.2 Rolle des Spielers
@@ -771,7 +792,10 @@ flowchart TD
     R --> X
     S --> X
     H --> S
-    H --> E[Entdeckungen]
+    H --> V[Evolution und langfristige Entwicklung]
+    V --> P
+    V --> H
+    V --> E[Entdeckungen]
     E --> C[Spielerentscheidungen]
     C --> X
     C --> H
