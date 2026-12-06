@@ -79,6 +79,14 @@ Ein Stern ist beispielsweise nicht mit der Energie gleichzusetzen, die er abgibt
 
 ### 2.4 Keine vollständige physikalische Simulation
 
+### 2.5 Kosmologischer Anfangszustand und laufende Energiebilanz
+
+Der Ursprung der ersten Energie ist von gewöhnlicher Energieerzeugung innerhalb eines bereits bestehenden Universums zu unterscheiden. Der kosmische Anfangszustand setzt den ersten energetischen Bestand beziehungsweise das erste energetische Potenzial. Sobald die reguläre Simulation einsetzt, müssen alle weiteren Bestandsänderungen durch Quellen, Senken, Übertragungen oder definierte Umwandlungen erklärbar sein.
+
+Damit bleiben zwei Ebenen sauber getrennt: Der Ursprung des Universums ist eine gesetzte kosmologische Anfangsbedingung; die Entwicklung des Universums folgt anschließend nachvollziehbaren Simulationsregeln.
+
+
+
 ECHOES muss keine reale Thermodynamik, Quantenphysik oder Astrophysik vollständig nachbilden.
 
 Das Energiemodell benötigt jedoch:
@@ -333,6 +341,28 @@ Beispielsweise kann es zunächst Energie aufnehmen, sie speichern und später un
 Die Rolle wird nicht allein durch die Phänomenklasse bestimmt, sondern durch die konkreten Prozesse und Zustände.
 
 ### 6.4 Keine künstlichen Produktionsstationen
+
+### 6.5 Der Ursprung der ersten verfügbaren Energie
+
+**Festgelegtes Grundmodell: Die erste Energie gehört zum kosmischen Anfangszustand.**
+
+THE FIRST DISTURBANCE markiert den Übergang von THE SILENCE zur ersten Existenz. Mit diesem Ursprungsgeschehen wird auch der erste energetische Zustand des entstehenden Universums begründet. Die erste Energie entsteht daher nicht durch einen späteren Prozess innerhalb eines bereits bestehenden Universums und benötigt keine zuvor vorhandene Energiequelle innerhalb dieses Universums.
+
+Diese Festlegung ist eine kosmologische Anfangsbedingung – keine gewöhnliche Energieproduktion und kein zusätzlicher Gegenstand, den der Spieler finden oder aktivieren muss. Sie behauptet nicht, dass THE FIRST EXISTENCE selbst eine Energiequelle ist oder dass THE FIRST ECHO Energie erzeugt. Existenz, Echo und Energie bleiben unterschiedliche Grundlagen.
+
+Daraus folgen verbindliche Regeln:
+
+- Der Anfangszustand enthält ein begrenztes, aber nicht zwingend gleichmäßig verteiltes energetisches Potenzial.
+- Dieses Potenzial kann zunächst gebunden, konzentriert, verteilt oder nur teilweise verfügbar sein.
+- Die erste nutzbare Energie wird verfügbar, sobald innerhalb des entstehenden Universums geeignete Bedingungen und Prozesse bestehen.
+- Die erste Energiequelle muss deshalb kein sichtbares Objekt und kein stellare Phänomen sein. Sie kann zunächst als energetischer Zustand oder Prozess des jungen Universums auftreten.
+- Spätere Quellen müssen auf vorhandenen Beständen, definierten Umwandlungen oder ausdrücklich festgelegten kosmischen Vorgängen beruhen.
+- Innerhalb der laufenden Simulation darf Energie nicht ohne Quelle, Umwandlungsregel oder klar gekennzeichnetes kosmisches Ereignis hinzugefügt werden.
+
+**Abgrenzung zur Energiebilanz:** Die kosmologische Anfangsbedingung definiert den Startbestand. Ab dem Beginn der regulären Universumssimulation gelten die Bilanzregeln dieses Dokuments. Die Simulation muss den metaphysischen Übergang aus THE SILENCE nicht als gewöhnlichen In-Game-Prozess nachrechnen.
+
+**Spielerfreundliche Vermittlung:** Der Spieler muss den Ursprung nicht mathematisch erklären können. Er entdeckt zunächst, dass Energie vorhanden und wirksam ist. Die Herkunft kann als Teil der kosmischen Ursprungsgeschichte verständlich beschrieben werden, ohne eine wissenschaftliche Theorie oder Pflichtaufgabe daraus zu machen.
+
 
 Energiequellen und Senken sind keine Gebäude oder Maschinen.
 
@@ -1138,9 +1168,9 @@ Die folgenden Punkte benötigen weitere Ausarbeitung. Dieses Dokument legt sie b
 
 ### 19.2 Quellen und Umwandlung
 
-- Welche frühen Prozesse erzeugen Energie?
+- Welche konkreten frühen Phänomene und Prozesse machen das im Anfangszustand vorhandene Energiepotenzial nutzbar?
 - Welche Energiequellen sind dauerhaft, periodisch oder ereignisgebunden?
-- Wie werden energetische Überschüsse regelbasiert ermöglicht?
+- Wie werden energetische Überschüsse durch definierte Quellen und Umwandlungen regelbasiert ermöglicht?
 - Welche Umwandlungen sind möglich und welche Grenzen besitzen sie?
 
 ### 19.3 Flüsse und Übertragung
