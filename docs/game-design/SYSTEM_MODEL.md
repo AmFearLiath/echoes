@@ -187,7 +187,7 @@ Bewusstsein kann:
 - Andere Phänomene beeinflussen.
 - Neue Formen autonomer Entwicklung ermöglichen.
 
-**Arbeitsmodell:** Bewusstsein wird sowohl als Entwicklungszustand als auch als mögliche Ressource behandelt. Diese beiden Rollen müssen klar getrennt bleiben: Ein bewusstes Phänomen ist nicht automatisch ein Verbrauchsgegenstand. Eine gewinnbare Bewusstseinsressource wäre ein eigenständiges, spielmechanisch definiertes Ergebnis.
+**Festgelegt:** Bewusstsein ist eine mögliche Organisationsform beziehungsweise ein Entwicklungszustand, keine gewöhnliche Ressource. Ein bewusstes Phänomen ist niemals allein aufgrund seines Bewusstseins ein Ressourcenvorkommen. Ob eine davon getrennte Bewusstseinsessenz oder ein anderer Katalysator überhaupt benötigt wird, bleibt eine offene Designfrage. Eine solche Essenz wäre eigenständig zu definieren und dürfte nicht mit dem bewussten Wesen gleichgesetzt werden.
 
 ---
 
@@ -332,7 +332,7 @@ Als fachliches Grundmodell sind Variation, Weitergabe oder Erhaltung von Merkmal
 
 Resonanz, Ressourcen, Energieflüsse und Umweltbedingungen können Entwicklung beeinflussen. Sie erzeugen aber nicht automatisch Evolution. Der Spieler verändert Bedingungen und mögliche Selektionsfaktoren, ohne ein bestimmtes Ergebnis garantieren zu können.
 
-Die verbindlichen Regeln zu Variation, Vererbung, Anpassung, Entwicklungspfaden, Leben und Bewusstsein sind in `EVOLUTION_SYSTEM.md` beschrieben.
+Die allgemeinen Regeln langfristiger Evolution und Entwicklungslinien sind in `EVOLUTION_SYSTEM.md` beschrieben. Lebensentstehung, lebensspezifische Entwicklung, Reproduktion, Vererbung und Ökosysteme werden in `EVOLUTION_AND_LIFE_SYSTEM.md` konkretisiert. Die Definition von Bewusstsein und Intelligenz liegt bei `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md`.
 
 ---
 
@@ -342,7 +342,7 @@ Ressourcen sind nutzbare Bestände oder Größen, die innerhalb eines definierte
 
 Nicht jede Grundlage, Eigenschaft, jeder Messwert oder Prozess ist eine Ressource. Eine Größe wird nur dann als eigenständige Ressource geführt, wenn sie einen nachvollziehbaren Bestand oder eine nutzbare Ausprägung besitzt und sich daraus ein relevanter spielmechanischer Zweck ergibt.
 
-Die verbindlichen Detailregeln sind in `RESOURCE_SYSTEM.md` festgelegt.
+Die verbindlichen Detailregeln zu Ressourcenidentität, Beständen, Flüssen, Verfügbarkeit, Gewinnung und Besitz sind in `RESOURCE_SYSTEM.md` festgelegt. Erkenntnisse bleiben Spielerwissen und werden im `DISCOVERY_AND_KNOWLEDGE_SYSTEM.md` verwaltet.
 
 ### 6.1 Abgrenzung der Kategorien
 
