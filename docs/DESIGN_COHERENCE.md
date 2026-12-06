@@ -161,7 +161,7 @@ Eine Ressource ist ein spielmechanisch nutzbarer Bestand oder eine nutzbare Grö
 | `RESOURCE_SYSTEM.md` | Ressourcenidentität, Bestände, Flüsse, Verfügbarkeit, Gewinnung, Nutzung und Besitz |
 | `MULTIVERSE.md` | Eigenständigkeit von Universen, Realms, Verbindungen, Berechtigungen, Schutz und Spielmodi |
 
-Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Die dokumentierten Durchläufe sind [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md), [SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md](game-design/SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md), [SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md](game-design/SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md), [SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md](game-design/SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md), [SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md](game-design/SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md) und [SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md](game-design/SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md).
+Systemübergreifende Prüfszenarien validieren das Zusammenspiel dieser Fachkonzepte, ersetzen sie aber nicht. Die dokumentierten Durchläufe sind [SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md](game-design/SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md), [SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md](game-design/SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md), [SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md](game-design/SIMULATION_WALKTHROUGH_ALTERNATIVE_PATH.md), [SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md](game-design/SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md), [SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md](game-design/SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md) und [SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md](game-design/SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md) und [SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md](game-design/SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md).
 
 ### 3.3 Epochenkonzepte
 
@@ -274,7 +274,7 @@ Die folgenden Punkte bleiben offen und dürfen nicht durch scheinbar präzise An
 - Mathematische Detailmodelle und Schwellenwerte für Frequenz, Resonanz, Energie und Materie.
 - Konkrete numerische Parameter, Balancing-Werte und technische Verfahren zur Umsetzung des festgelegten kosmischen Energieanfangs und der qualitativen Phänomenkriterien.
 - Vollständige Definition der Mindestmerkmale von Leben und die Vielfalt möglicher Lebensmechanismen.
-- Genaue Identitätsübergänge bei Teilung, Verschmelzung und Transformation von Phänomenen.
+- Konkrete phänomenspezifische Identitätsmerkmale, technische Ereignisabläufe und Grenzfälle bei komplexen Mehrfachverschmelzungen; die übergeordneten Regeln für Fragmentierung, Verschmelzung und Transformation sind in den entsprechenden Validierungsfällen festgehalten.
 - Konkrete Regeln für Essenzentstehung, Essenzgewinnung und ihre Konsequenzen.
 - Ob und in welcher Form eine Bewusstseinsessenz spielmechanisch überhaupt benötigt wird.
 - Simulationszeit, Prozessauflösung, Ereignisverarbeitung und konkrete Tick-/Update-Strategie.
