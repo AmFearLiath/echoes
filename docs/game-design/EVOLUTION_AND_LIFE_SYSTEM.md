@@ -38,6 +38,15 @@ Das System soll den Spieler nicht mit klassischer Tierhaltung, Produktionsketten
 - **Vorschlag:** Eine empfohlene, aber noch nicht abschließend bestätigte Mechanik.
 - **Offen:** Benötigt eine spätere Designentscheidung.
 
+
+### 1.3 Zuständigkeit und Verhältnis zum Evolutionssystem
+
+Dieses Dokument ist das maßgebliche Fachkonzept für **Leben und lebensspezifische Entwicklungsprozesse**. Es definiert Lebensentstehung, Lebensmerkmale, Wachstum, individuelle Entwicklung, Reproduktion, Vererbung, Variation, Anpassung, Ökosysteme, Lebensräume und Lebenszyklen.
+
+Die allgemeinen Regeln langfristiger Evolution – darunter Entwicklungslinien, Variation als allgemeines Prinzip, Weitergabe, Selektionsbedingungen und nichtlineare Entwicklungsverläufe – sind in `EVOLUTION_SYSTEM.md` verankert. Dieses Dokument wendet diese Regeln auf Lebensformen an und konkretisiert sie dort, wo Leben eigene Mechanismen benötigt.
+
+Die Abgrenzung und Definition von Bewusstsein, Gedächtnis, Informationsverarbeitung und Intelligenz liegt bei `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md`. Leben führt nicht automatisch zu Bewusstsein.
+
 ---
 
 ## 2. Grundverständnis von Leben
