@@ -287,7 +287,7 @@ Entfernung und Ausrichtung können beeinflussen, wie stark Phänomene miteinande
 
 Die wichtigste spielmechanische Erweiterung von The Awakening ist die zunehmende Eigenständigkeit der Simulation.
 
-In The Silence hat der Spieler die ersten Reaktionen ausgelöst. In The Awakening können bestimmte Prozesse fortbestehen, ohne dass der Spieler jeden Schritt erneut anstoßen muss.
+Im Prolog The Silence hat der Spieler nach dem unabhängig entstandenen Ursprung erste beeinflussbare Bedingungen verändert und dadurch weitere Reaktionen ermöglicht. In The Awakening können geeignete Prozesse fortbestehen, ohne dass der Spieler jeden Schritt erneut anstoßen muss.
 
 ### 7.1 Von reaktiv zu aktiv
 
