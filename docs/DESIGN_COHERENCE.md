@@ -71,6 +71,14 @@ Diese Grundlagen bilden keine lineare Produktionskette und sind keine sechs gew�
 
 **Phänomene** sind eigenständige Manifestationen der Existenz. Sie können mehrere Grundlagen, Eigenschaften und Prozesse verbinden, besitzen aber eine eigene Identität. Eigenschaften, Zustände, Prozesse, Beziehungen und Ressourcen bleiben davon unterscheidbare fachliche Kategorien.
 
+### 2.3.1 Kosmischer Energieursprung und laufende Bilanz
+
+Die erste Energie gehört zum kosmischen Anfangszustand, der mit THE FIRST DISTURBANCE begründet wird. Dies ist eine Anfangsbedingung und keine gewöhnliche Energieproduktion innerhalb eines bereits bestehenden Universums.
+
+Ab Beginn der regulären Simulation benötigt jede Energieänderung eine nachvollziehbare Quelle, einen vorhandenen Bestand oder eine definierte Umwandlung. Resonanz kann Energieflüsse beeinflussen, ist aber keine eigenständige Energiequelle. Die fachliche Ausarbeitung liegt ausschließlich bei ENERGY_FLOW_SYSTEM.md.
+
+Weitere Echo-Manifestationen entstehen aus nachvollziehbaren Prozessen und besitzen eine eigene Identität. Eine bloße Zustandsänderung ist nicht automatisch ein neues Echo. Die Abgrenzung zwischen Resonanzmuster und eigenständigem Phänomen richtet sich nach PHENOMENON_SYSTEM.md.
+
 ### 2.3 Emergenz und Erklärbarkeit
 
 ECHOES verwendet **kontrollierte Emergenz**:
@@ -264,6 +272,7 @@ Die Referenz ist verbindlich für die gestalterische Ausrichtung, nicht automati
 Die folgenden Punkte bleiben offen und dürfen nicht durch scheinbar präzise Annahmen als beschlossen dargestellt werden:
 
 - Mathematische Detailmodelle und Schwellenwerte für Frequenz, Resonanz, Energie und Materie.
+- Konkrete numerische Parameter, Balancing-Werte und technische Verfahren zur Umsetzung des festgelegten kosmischen Energieanfangs und der qualitativen Phänomenkriterien.
 - Vollständige Definition der Mindestmerkmale von Leben und die Vielfalt möglicher Lebensmechanismen.
 - Genaue Identitätsübergänge bei Teilung, Verschmelzung und Transformation von Phänomenen.
 - Konkrete Regeln für Essenzentstehung, Essenzgewinnung und ihre Konsequenzen.
