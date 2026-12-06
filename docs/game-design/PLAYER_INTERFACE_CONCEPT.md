@@ -570,6 +570,143 @@ Die World View bleibt im Mittelpunkt. Fokus und Kontext liefern Orientierung. We
 
 So kann die Oberfläche mit der Komplexität des Universums wachsen, ohne selbst zum komplexen Hindernis zu werden.
 
+
+## 21. Konkrete UI-Zustände
+
+Die folgenden drei Situationen konkretisieren das gemeinsame Grundlayout. Sie sind keine drei unabhängigen Interfaces und keine getrennten Spielmodi. Header, Navigation, World View und Activity Bar behalten ihre festgelegte Bedienlogik. Je nach Spielerhandlung verändert sich lediglich die Informations- und Interaktionsebene.
+
+### 21.1 Screen A – Freie Beobachtung
+
+**Zweck:** Das Universum ohne ausgewähltes Ziel betrachten und seine autonome Entwicklung wahrnehmen.
+
+**Layout und Darstellung:**
+- Die World View nimmt den größtmöglichen verfügbaren Raum ein.
+- Es ist kein Focus Panel geöffnet.
+- Die linke Toolbar verwendet das Verhalten **Hover**: Im Ruhezustand bleibt sie weitgehend verborgen; eine schmale Aktivierungszone am linken Rand ermöglicht das Einblenden. Bei aktiver Werkzeugauswahl und geöffneten Untermenüs bleibt sie sichtbar. Eine kurze Verzögerung beim Ausblenden verhindert Flackern. Auf Touch-Geräten wird ein expliziter Umschalter verwendet.
+- Die Activity Bar zeigt die sieben bereits in der UI-Referenz festgelegten Aktivitätsbereiche dauerhaft mit **Icons und Labels**. Es werden hierdurch keine zusätzlichen Aktivitätsbereiche oder neuen Bezeichnungen eingeführt.
+- Der Header folgt der Variante **Balanced**: Universumsbezeichnung und Logo links, Darstellungsmodus gut erreichbar und Zeitsteuerung sowie globale Funktionen rechts. Er bleibt zurückhaltend und wird nicht zu einem Status-Dashboard.
+- Situative Hinweise dürfen auf interessante Ereignisse aufmerksam machen, ohne die Welt dauerhaft mit Markierungen zu überziehen.
+
+**Verhalten:**
+- Kamera und Maßstab können frei angepasst werden.
+- Hover hebt ein geeignetes Ziel dezent hervor und kann eine knappe Kontextinformation anzeigen.
+- Auswahl, Fokus und bloßes Ansprechen bleiben visuell unterscheidbar.
+- Die Simulation entwickelt sich autonom weiter.
+- Das Schließen situativer UI-Elemente verändert nicht den Simulationszustand.
+
+**Vorgeschlagene Mausinteraktionen:**
+- Linksklick: Ziel auswählen.
+- Doppelklick: Ziel fokussieren.
+- Mausrad: Maßstab ändern.
+- Gedrückte Maustaste: Kamera entsprechend der später festgelegten Eingabebelegung bewegen.
+- Hover: Ziel dezent hervorheben.
+- Rechtsklick: passende Kontextaktionen aufrufen, sofern vorhanden.
+- Escape: aktuelle Auswahl oder Interaktion verlassen.
+
+Die konkrete Eingabebelegung bleibt bis zum Prototyping offen. Controller und alternative Eingabegeräte benötigen gleichwertige, gerätegerechte Bedienwege.
+
+### 21.2 Screen B – Phänomen im Fokus
+
+**Zweck:** Ein ausgewähltes Phänomen verständlich machen und passende nächste Interaktionen anbieten, während die World View sichtbar und aktiv bleibt.
+
+**Focus Panel – verbindliche Festlegung:**
+- Position: rechts.
+- Breite: **Standard**. Das Panel bietet ein ausgewogenes Verhältnis zwischen Weltansicht und Informationen. Seine Breite bleibt beim Wechsel zwischen Phänomenen stabil, damit das Layout nicht springt.
+- Informationsdarstellung: **Hybrid**. Identität, Grundzustand und wichtigste bekannte Eigenschaften sind unmittelbar sichtbar. Vertiefende Informationen werden in aufklappbaren Bereichen organisiert.
+- Aktionen: **Both**. Eine kontextabhängige Hauptaktion sitzt an einer festen Position am Panel-Ende. Weitere Aktionen erscheinen direkt bei den zugehörigen Informationsbereichen.
+
+**Informationsstruktur:**
+1. Identität: Bezeichnung oder vorläufige Kennung, Symbol, Phänomenklasse und Entdeckungsstatus.
+2. Grundzustand: die wichtigsten tatsächlich bekannten Zustände und Eigenschaften.
+3. Vertiefung: aufklappbare Bereiche für detaillierte Eigenschaften, Beziehungen, Wechselwirkungen und Historie.
+4. Aktionen: verfügbare Untersuchungen und Einflussmöglichkeiten, abhängig von Ziel, Erkenntnisstand und Voraussetzungen.
+
+Die Inhalte sind phänomenabhängig. Es werden keine leeren Standardfelder oder erfundenen Werte angezeigt. Beobachtete, analysierte, abgeleitete, vermutete und unbekannte Informationen bleiben unterscheidbar.
+
+**Verhalten:**
+- Die Auswahl eines Phänomens öffnet das Panel.
+- Die Auswahl eines anderen Phänomens tauscht die Inhalte aus, ohne die Panelbreite oder das Grundlayout unnötig zu verändern.
+- Eine anklickbare Beziehung kann das verbundene Phänomen fokussieren.
+- Das Schließen des Panels und das Aufheben der Auswahl sind getrennte Aktionen. Das Panel kann geschlossen werden, während das Ziel ausgewählt bleibt.
+- Eine gestartete vertiefende Untersuchung führt zu Screen C.
+- Neue Erkenntnisse können den betroffenen Informationsbereich dezent hervorheben.
+
+Das Focus Panel ist ein dynamisches Informations- und Interaktionszentrum, kein statischer Eigenschaften-Inspektor.
+
+### 21.3 Screen C – Aktive Untersuchung
+
+**Zweck:** Eine gezielte Untersuchung durchführen und Ergebnisse, Zusammenhänge sowie neue Erkenntnisse nachvollziehbar darstellen.
+
+Screen C übernimmt das gemeinsame Grundlayout und die Bedienlogik von Screen A und B. Die Untersuchungsoberfläche ersetzt nicht die World View und bildet keinen separaten Spielmodus.
+
+**Verbindliche Festlegung – dynamische Kombination:**
+
+Die räumliche Darstellung richtet sich nach dem tatsächlichen Informationsbedarf der Untersuchung:
+
+- **Einfache Untersuchungen:** Das Focus Panel wird erweitert und nimmt die zusätzlichen Untersuchungsinformationen auf. Die World View bleibt möglichst groß.
+- **Umfangreiche Untersuchungen:** Eine zusätzliche zentrale Analysefläche wird eingeblendet. Das rechte Panel behält die Informationen zum Untersuchungsziel sowie die verfügbaren Steuerungsmöglichkeiten.
+- **Rückkehr:** Wenn die zusätzliche Analysefläche nicht mehr benötigt wird, wird sie geschlossen und die Oberfläche kehrt zur normalen Fokusansicht zurück.
+
+Die Erweiterung erfolgt fließend. Untersuchungsziel, Auswahl, Kontext und bisherige Ergebnisse bleiben beim Wechsel zwischen den Darstellungen erhalten. Die zusätzliche Fläche darf die Welt nur so weit verdrängen, wie es für die konkrete Untersuchung erforderlich ist.
+
+**Inhaltliche Bereiche:**
+
+1. **Untersuchungsziel:** Das untersuchte Phänomen, eine Beziehung, ein Prozess oder eine Region. Bei mehreren Zielen ist ein primäres Ziel eindeutig gekennzeichnet.
+2. **Untersuchungsmethode:** Eine passende Methode, abhängig von Ziel, Spielerfähigkeiten, Voraussetzungen und bisherigem Erkenntnisstand.
+3. **Ergebnisse:** Je nach Methode Messwerte, Eigenschaften, Resonanzmuster, Beziehungsdarstellungen, zeitliche Verläufe oder erkannte Veränderungen.
+4. **Erkenntnisse und nächste Möglichkeiten:** Neue bestätigte Erkenntnisse, offene Hypothesen und gegebenenfalls freigeschaltete weiterführende Untersuchungen.
+
+**Beispielhafte Untersuchungsmethoden:**
+- Beobachtung von Verhalten und Veränderungen.
+- Messung bestimmter Eigenschaften.
+- Resonanzanalyse von Frequenzen und Mustern.
+- Beziehungsanalyse von Wechselwirkungen und Abhängigkeiten.
+- Verlaufsanalyse über einen Zeitraum.
+
+Diese Beispiele beschreiben mögliche Untersuchungsarten und sind keine abschließend festgelegte Werkzeugliste.
+
+**Typischer Ablauf:**
+1. Der Spieler startet eine Untersuchung aus dem Focus Panel oder einem passenden Kontext.
+2. Die Untersuchungsoberfläche wird in der für den Umfang geeigneten Darstellung geöffnet.
+3. Das Ziel bleibt in der World View erkennbar hervorgehoben.
+4. Der Spieler wählt eine verfügbare Methode und legt bei Bedarf Parameter oder Umfang fest.
+5. Die Untersuchung wird ausdrücklich gestartet.
+6. Ergebnisse werden entsprechend der Methode dargestellt – schrittweise oder nach Abschluss.
+7. Erkenntnisse werden mit ihrem jeweiligen Wissensstatus festgehalten.
+8. Der Spieler kann weiter untersuchen oder zur normalen Fokusansicht zurückkehren.
+
+**Klare Trennung von Untersuchung und Einflussnahme:**
+
+Beobachten, Messen und Analysieren verändern den Simulationszustand nicht automatisch. Eine Einflussnahme muss als eigener Vorgang erkennbar sein und ausdrücklich ausgelöst werden. Die Oberfläche muss tatsächliche Veränderungen von bloßen Messergebnissen, Interpretationen und zeitgleich autonom entstandenen Entwicklungen unterscheiden.
+
+### 21.4 Übergänge zwischen den drei Situationen
+
+Die drei Screens bilden einen zusammenhängenden Interaktionsfluss:
+
+- **A → B:** Ein Ziel wird in der World View ausgewählt oder fokussiert; das Focus Panel erscheint.
+- **B → A:** Das Panel wird geschlossen oder die Auswahl aufgehoben. Diese beiden Vorgänge bleiben unterscheidbar.
+- **B → C:** Eine Untersuchung wird aus dem Kontext des fokussierten Ziels gestartet.
+- **C → B:** Die Untersuchung wird verlassen; Fokus und bisheriger Kontext bleiben erhalten.
+- **C → A:** Der Spieler beendet die Fokusinteraktion und kehrt zur freien Beobachtung zurück.
+
+Keiner dieser Übergänge darf einen unnötigen Szenenwechsel, einen Verlust des Simulationskontexts oder einen unbeabsichtigten Eingriff in das Universum verursachen.
+
+### 21.5 Zusammenfassung der festgelegten UI-Entscheidungen
+
+| Bereich | Festlegung |
+|---|---|
+| Header | Balanced |
+| Linke Toolbar | Hover |
+| Activity Bar | Icons + Labels |
+| Screen A | Freie Beobachtung, kein offenes Focus Panel |
+| Screen B – Panelbreite | Standard |
+| Screen B – Informationsdarstellung | Hybrid |
+| Screen B – Aktionen | Both: feste Hauptaktion und kontextbezogene Aktionen |
+| Screen C – Untersuchungsfläche | Dynamische Kombination aus erweitertem Panel und zusätzlicher zentraler Analysefläche |
+
+Die konkreten Pixelmaße, Animationstiming, responsiven Grenzwerte und finalen visuellen Assets bleiben Gegenstand des UI-Prototypings. Die hier festgehaltenen Verhaltens- und Layoutentscheidungen bilden die konzeptionelle Grundlage dafür.
+
+
 ---
 
 **Verwandte Dokumente:**
