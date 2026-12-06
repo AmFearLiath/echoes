@@ -12,7 +12,7 @@
 
 Dieses Dokument beschreibt den übergeordneten Lebenszyklus eines ECHOES-Universums.
 
-Es verbindet die bisher ausgearbeiteten Epochen und Fachsysteme zu einem nachvollziehbaren Entwicklungsbogen. Es soll zeigen, wie aus absoluter Stille die ersten schöpferischen Impulse entstehen, wie daraus Wechselwirkungen und eigenständige Manifestationen hervorgehen und wie sich daraus zunehmend komplexe Formen der Existenz entwickeln können.
+Es verbindet Ursprung, Epochen und Fachsysteme zu einem nachvollziehbaren Entwicklungsbogen. Es beschreibt, wie aus absoluter Nichtexistenz spontan THE FIRST EXISTENCE entsteht, wie deren erste erkennbare Veränderung zu THE FIRST ECHO wird und wie daraus – durch autonome und später auch spielerisch beeinflusste Wechselwirkungen – weitere Formen der Existenz hervorgehen können.
 
 Der Lebenszyklus ist keine starre Produktionskette und kein klassischer Technologiebaum. Er beschreibt mögliche Entwicklungsräume und qualitative Veränderungen des Universums.
 
@@ -22,7 +22,7 @@ Ein Universum kann sich unterschiedlich entwickeln. Es muss nicht jede Möglichk
 
 - `FOUNDATION.md` definiert die Vision und die grundlegenden Designprinzipien.
 - `SYSTEM_MODEL.md` beschreibt die fachlichen Grundlagen, Eigenschaften, Prozesse, Ressourcen und Phänomene.
-- `THE_SILENCE.md` beschreibt den Einstieg und die erste Epoche.
+- `THE_SILENCE.md` beschreibt den metaphysischen Ursprung und den Spieleinstieg als Prolog; The Silence ist keine reguläre Simulationsepoche.
 - `THE_AWAKENING.md` beschreibt den Übergang von einzelnen Wechselwirkungen zu anhaltender Dynamik und ersten Phänomenen.
 - `THE_FORMATION.md` beschreibt materielle Verdichtung und komplexe Strukturen.
 - `THE_GENESIS.md` beschreibt stellare Phänomene, kosmische Kreisläufe und neue Bedingungen für Leben.
@@ -66,13 +66,13 @@ Diese Fragen werden erst dann festgelegt, wenn die zugrunde liegenden Spielmecha
 
 Ein ECHOES-Universum beginnt nicht als leere Karte, die mit Objekten gefüllt werden muss.
 
-Es beginnt als absolute Abwesenheit konkreter Existenz. Durch die schöpferische Handlung des Spielers entsteht ein erster Impuls. Dieser Impuls besitzt Eigenschaften, kann untersucht werden und bildet die Grundlage weiterer Wechselwirkungen.
+Es beginnt mit THE SILENCE als metaphysischem Zustand absoluter Nichtexistenz. Ohne bekannten Auslöser und unabhängig vom Spieler entsteht spontan THE FIRST EXISTENCE. Ihre erste erkennbare Veränderung wird als THE FIRST ECHO wahrnehmbar. Der Spieler verursacht keines dieser beiden Ereignisse: Er wird Zeuge des Ursprungs und beginnt anschließend, vorhandene Manifestationen zu beobachten.
 
-Aus Wechselwirkungen können Muster entstehen. Aus Mustern können Prozesse hervorgehen. Prozesse können Bedingungen verändern, Energieflüsse ermöglichen und eigenständige Phänomene hervorbringen.
+Aus Echos und ihren Eigenschaften können Wechselwirkungen und Resonanzbeziehungen hervorgehen. Daraus können Muster und Prozesse entstehen. Prozesse verändern Bedingungen, ermöglichen Energieflüsse und können eigenständige Phänomene hervorbringen.
 
 Phänomene können sich entwickeln, miteinander interagieren und zunehmend komplexe Organisationsformen ausbilden. Unter geeigneten Bedingungen kann Leben entstehen. Aus bestimmten Formen organisierter Existenz kann Bewusstsein hervorgehen.
 
-Mit zunehmender Komplexität verändert sich auch die Rolle des Spielers: Anfangs erzeugt er fast jede relevante Veränderung selbst. Später gestaltet er Bedingungen, begleitet Entwicklungen und beobachtet, wie das Universum eigenständig weiterwirkt.
+Mit zunehmender Eigenständigkeit verändert sich auch die Rolle des Spielers: Er beginnt als Observer und Resonator, gestaltet später Bedingungen, begleitet Entwicklungen und beobachtet, wie das Universum zunehmend autonom weiterwirkt.
 
 ### 2.1 Die Entwicklung ist keine lineare Produktionskette
 
@@ -80,17 +80,17 @@ Die folgende Darstellung beschreibt keine feste Reihenfolge, in der ein Element 
 
 ```mermaid
 flowchart TD
-    A["Absolute Stille"]
-    B["Erster schöpferischer Impuls"]
-    C["Echos und individuelle Eigenschaften"]
-    D["Wechselwirkungen und Resonanz"]
-    E["Dauerhafte Muster und Prozesse"]
-    F["Energieflüsse und Verdichtung"]
+    A["THE SILENCE – Nichtexistenz"]
+    B["THE FIRST EXISTENCE – spontan, ohne Spieler"]
+    C["THE FIRST ECHO – erste erkennbare Veränderung"]
+    D["Weitere Echos und Eigenschaften"]
+    E["Wechselwirkungen und Resonanz"]
+    F["Muster, Prozesse und Energieflüsse"]
     G["Eigenständige Phänomene"]
     H["Komplexe Organisation"]
     I["Leben und Ökosysteme"]
     J["Bewusstsein und Intelligenz"]
-    K["Autonome kosmische Entwicklung"]
+    K["Autonome kosmische Entwicklung und The Beyond"]
 
     A --> B --> C --> D --> E
     E --> F
@@ -127,20 +127,20 @@ Die Entwicklung soll aus den tatsächlichen Bedingungen entstehen und nicht aus 
 
 ---
 
-## 3. Die sechs Epochen als Entwicklungsrahmen
+## 3. Der Entwicklungsrahmen: Ursprung und fünf Epochen
 
-Die sechs benannten Epochen bilden den übergeordneten dramaturgischen Rahmen:
+Der Gesamtbogen besitzt sechs benannte Kapitel. Davon ist **The Silence der Ursprung und Prolog**; die eigentliche Universumsentwicklung umfasst fünf Epochen:
 
-1. The Silence
-2. The Awakening
-3. The Formation
-4. The Genesis
-5. The Consciousness
-6. The Beyond
+1. **The Silence** – metaphysischer Ursprung und Prolog, keine reguläre Simulationsepoche.
+2. **The Awakening** – erste eigentliche Entwicklungsphase.
+3. **The Formation** – materielle Verdichtung und komplexe Strukturen.
+4. **The Genesis** – eigenständige kosmische Systeme und Kreisläufe.
+5. **The Consciousness** – mögliche bewusste Existenzformen.
+6. **The Beyond** – neue kosmische Möglichkeiten und das Multiversum.
 
-**Festgelegt:** Die Namen und ihre grundsätzliche Reihenfolge sind Bestandteil des bisherigen Konzepts.
+**Festgelegt:** Die Namen und ihre grundsätzliche Reihenfolge sind Bestandteil des Konzepts. The Silence ist ausdrücklich keine reguläre Entwicklungs- oder Gameplay-Epoche. The Awakening ist die erste eigentliche Epoche.
 
-**Arbeitsmodell:** Die Epochen beschreiben qualitative Schwerpunkte der Universumsentwicklung. Sie sind keine voneinander isolierten Spielmodi und keine vollständigen Zurücksetzungen.
+**Arbeitsmodell:** Die fünf Epochen beschreiben qualitative Schwerpunkte der Universumsentwicklung. Sie sind keine voneinander isolierten Spielmodi und keine vollständigen Zurücksetzungen.
 
 ### 3.1 Epochen sind keine getrennten Spielwelten
 
@@ -177,121 +177,56 @@ Der Übergang soll sich aus einer bedeutenden Veränderung des Universums ergebe
 
 ---
 
-## 4. Phase I – The Silence
+## 4. Prolog – The Silence
 
-<badge color="success">Fachkonzept vorhanden</badge>
+<badge color="success">Ursprungskonzept vorhanden</badge>
 
-**Leitmotiv:** Aus dem Nichts entsteht etwas.
+**Leitmotiv:** Etwas ist, bevor der Spieler eingreifen kann.
 
-The Silence beschreibt den absoluten Ausgangszustand und die erste schöpferische Handlung.
-
-Der Spieler beginnt in einem grenzenlosen, dunklen Raum. Es existieren keine Sterne, keine Materie, keine Phänomene, keine Energiequellen, keine Domains und keine vorhandenen Ressourcenbestände.
-
-Die erste Schöpfung ist ein Echo. Es ist kein gewöhnlicher Gegenstand und kein Startgebäude, sondern der erste Impuls, aus dem sich weitere Existenz entwickeln kann.
+The Silence beschreibt den metaphysischen Ausgangszustand und die Dramaturgie des Spieleinstiegs. Es ist keine reguläre Simulations- oder Gameplay-Epoche. Die verbindliche Detailbeschreibung steht in `THE_SILENCE.md`.
 
 ### 4.1 Ausgangszustand
 
-- Absolute Stille und Leere.
-- Keine vorhandenen Phänomene.
-- Keine etablierten Resonanzbeziehungen.
-- Keine Energiequellen.
-- Keine Materieformationen.
-- Keine Domains oder Realms.
-- Keine vorhandenen Ressourcenbestände.
+- Absolute Nichtexistenz: kein Raum, keine Zeit, keine Energie, keine Materie und keine bereits vorhandenen Phänomene.
+- Die schwarze beziehungsweise leere Darstellung ist eine Wahrnehmungsübersetzung für den Spieler und kein tatsächlich vorhandener schwarzer Raum.
+- Es gibt noch keine spielerische Interaktion.
 
-Die räumliche Tiefe darf subtil wahrnehmbar sein. Sie darf jedoch keine konkreten spielmechanischen Objekte vortäuschen.
+### 4.2 THE FIRST EXISTENCE
 
-### 4.2 Der erste schöpferische Impuls
+Ohne bekannten Auslöser, vorausgehenden Prozess oder bewussten Schöpfungsakt ist erstmals etwas vorhanden: **THE FIRST EXISTENCE**.
 
-Der Spieler erzeugt durch eine einfache direkte Interaktion das erste Echo.
+Dieses Ereignis geschieht unabhängig von jeder Spieleraktion. Seine konkrete Natur bleibt zunächst unbestimmt.
 
-Das erste Echo:
+### 4.3 THE FIRST ECHO
 
-- Besitzt eine eigene Identität.
-- Verfügt über ein individuelles Frequenzprofil.
-- Kann eine sichtbare und akustische Charakteristik entwickeln.
-- Ist untersuchbar.
-- Kann auf weitere Impulse und seine Umgebung reagieren.
+Innerhalb der bereits vorhandenen ersten Existenz wird eine erste erkennbare Veränderung beziehungsweise Manifestation wahrnehmbar: **THE FIRST ECHO**.
 
-Die erste Schöpfung soll emotional bedeutsam sein. Sie ist der erste Moment, in dem etwas existiert, das zuvor nicht existierte.
+Das Echo ist weder die Ursache der ersten Existenz noch automatisch eine Schallwelle, Frequenz, Energieform, Materie oder Ressource. Visuelle und akustische Mittel übersetzen das Ereignis für den Spieler.
 
-### 4.3 Die Entdeckung der Eigenschaften
+### 4.4 Erste Wahrnehmung und spätere Einflussnahme
 
-Der Spieler erkennt, dass das Echo mehr ist als ein sichtbarer Impuls.
+Erst nachdem Existenz und erste Manifestation vorhanden und wahrnehmbar sind, beginnt die Spielerinteraktion:
 
-Er kann seine Eigenschaften untersuchen und erste Experimente durchführen. Die Frequenz wird als charakteristisches Profil erfahrbar.
+- Der Spieler richtet seine Aufmerksamkeit auf das Vorhandene.
+- Er beobachtet und untersucht erkennbare Eigenschaften.
+- Er kann erste Zusammenhänge und Wechselwirkungen entdecken.
+- Erst wenn ein tatsächlich vorhandener und beeinflussbarer Zustand besteht, kann er Bedingungen verändern.
 
-Die genauen Werte müssen zunächst nicht offengelegt werden. Unterschiedliche Schwingungen, Lichtreaktionen und Klangfarben können die Unterschiede vermitteln.
+Der Spieler erschafft THE FIRST EXISTENCE und THE FIRST ECHO nicht und kann sie nicht rückwirkend auslösen oder beschleunigen.
 
-### 4.4 Vom einzelnen Echo zur Wechselwirkung
+### 4.5 Übergang zu The Awakening
 
-Durch weitere schöpferische Impulse entstehen zusätzliche Echos.
+The Awakening beginnt als erste eigentliche Entwicklungsphase, sobald aus den vorhandenen Manifestationen erkennbare und eigenständige Dynamik hervorgeht. Der Übergang ist kein Reset und löscht keine vorherigen Erkenntnisse oder Schöpfungen.
 
-Ihre individuellen Eigenschaften und räumlichen Beziehungen ermöglichen erste Wechselwirkungen.
+Die konkreten dramaturgischen Abläufe und Spielereingriffe des Prologs bleiben in `THE_SILENCE.md` maßgeblich.
 
-Der Spieler entdeckt:
+### 4.6 Emotionaler Kern
 
-- Nicht jede Frequenz verhält sich gleich.
-- Räumliche Nähe und zeitliche Abstimmung können relevant sein.
-- Wechselwirkungen können verstärken, abschwächen oder verändern.
-- Resonanz ist nicht grundsätzlich positiv.
-- Ein zweites Element kann das Verhalten eines bereits vorhandenen Elements verändern.
-
-### 4.5 Erste Resonanz
-
-Eine geeignete Wechselwirkung kann als Resonanz erkennbar werden.
-
-Zunächst steht das Ereignis selbst im Vordergrund. Der Spieler erlebt, dass aus einzelnen Impulsen etwas entsteht, das nicht einfach der Summe seiner Bestandteile entspricht.
-
-Resonanz ist dabei keine gewöhnliche Ressource und nicht automatisch eine Energiequelle.
-
-### 4.6 Erste emergente Entwicklung
-
-Unter geeigneten Bedingungen können Resonanzmuster entstehen und eine gewisse Dauerhaftigkeit erreichen.
-
-Erste Energie kann durch entsprechende Prozesse verfügbar werden. Das Universum zeigt erste autonome Reaktionen.
-
-Diese Entwicklungen müssen nicht sofort in komplexe Phänomene übergehen. Die erste Epoche soll Raum für Experimente und das Verständnis der grundlegenden Wechselwirkungen lassen.
-
-### 4.7 Rolle des Spielers
-
-Der Spieler ist in dieser Phase der unmittelbare Ursprung fast aller relevanten Veränderungen.
-
-Er:
-
-- Erzeugt Echos.
-- Untersucht Eigenschaften.
-- Experimentiert mit Frequenzen.
-- Verändert räumliche Beziehungen.
-- Löst Resonanzereignisse aus.
-- Beobachtet erste Muster.
-- Lernt, dass seine Schöpfungen eigene Reaktionen hervorbringen können.
-
-Die Oberfläche bleibt minimal. Neue Informationen erscheinen kontextbezogen, wenn sie erstmals sinnvoll werden.
-
-### 4.8 Übergang zu The Awakening
-
-Der Übergang ist inhaltlich durch den Wandel von einzelnen Ereignissen zu anhaltender Dynamik geprägt.
-
-Mögliche Voraussetzungen:
-
-- Es existieren mehrere Echos mit unterscheidbaren Eigenschaften.
-- Resonanzbeziehungen wurden beobachtet.
-- Mindestens ein Resonanzmuster kann über einen einzelnen Moment hinaus bestehen.
-- Erste Energie wird durch einen nachvollziehbaren Prozess verfügbar.
-- Es gibt erste wiederkehrende oder autonome Reaktionen.
-
-**Offen:** Die konkreten Bedingungen und die Frage, ob der Übergang automatisch, durch eine Spielerhandlung oder durch eine Kombination erfolgt, bleiben zu entscheiden.
-
-Der Übergang darf keine bisherige Schöpfung zurücksetzen.
-
-### 4.9 Emotionaler Kern
-
-> Aus dem Nichts entsteht etwas. Und dieses Etwas beginnt, auf seine Existenz zu reagieren.
+> Der Spieler beginnt nicht das Universum. Er entdeckt, dass er Zeuge seiner Entstehung ist.
 
 ---
 
-## 5. Phase II – The Awakening
+## 5. Phase I – The Awakening
 
 <badge color="success">Fachkonzept vorhanden</badge>
 
@@ -407,7 +342,7 @@ Mögliche Voraussetzungen:
 
 ---
 
-## 6. Phase III – The Formation
+## 6. Phase II – The Formation
 
 <badge color="warning">Arbeitsmodell – noch nicht ausgearbeitet</badge>
 
@@ -480,7 +415,7 @@ Die Herausforderung besteht darin, komplexe Entwicklungen zu verstehen und zu ge
 
 ---
 
-## 7. Phase IV – The Genesis
+## 7. Phase III – The Genesis
 
 <badge color="success">Fachkonzept vorhanden</badge>
 
@@ -569,7 +504,7 @@ Bewusstsein ist dabei kein automatisches Ergebnis von Leben und kein vorgeschrie
 
 ---
 
-## 8. Phase V – The Consciousness
+## 8. Phase IV – The Consciousness
 
 <badge color="success">Fachkonzept vorhanden</badge>
 
@@ -687,7 +622,7 @@ Ein Übergang kann sinnvoll werden, wenn bewusste Existenzformen dauerhaft eigen
 
 ---
 
-## 9. Phase VI – The Beyond
+## 9. Phase V – The Beyond
 
 <badge color="success">Fachkonzept vorhanden</badge>
 
@@ -1133,80 +1068,39 @@ Der Lebenszyklus erfüllt seine Aufgabe, wenn:
 
 ---
 
-## 17. Offene Designentscheidungen
+## 17. Offene Detailentscheidungen
 
-Der Lebenszyklus schafft einen gemeinsamen Entwicklungsrahmen. Mehrere wichtige Fragen bleiben bewusst offen.
+Die übergeordneten Epochen und ihre fachlichen Schwerpunkte sind inzwischen in eigenen Konzepten ausgearbeitet. Offen bleiben vor allem konkrete Übergangs-, Progressions- und Balancingfragen:
 
-### 17.1 Epochenmodell
+### 17.1 Epochenübergänge und Fortschrittsanzeige
 
-- Sind Epochen globale Zustände, dramaturgische Kapitel oder eine Kombination?
-- Können einzelne Universen Epochen überspringen oder ungewöhnliche Übergänge hervorbringen?
-- Wie wird der Epochenfortschritt sichtbar gemacht?
-- Gibt es eine Möglichkeit, frühere Epochen bewusst erneut zu erleben, ohne das Universum zurückzusetzen?
-- Wie stark sollen Epochen neue Inhalte freigeben, statt nur neue Schwerpunkte zu setzen?
+- Welche Kombination aus qualitativen Ereignissen und nachvollziehbaren Bedingungen macht einen Epochenübergang erkennbar?
+- Wie wird Fortschritt vermittelt, ohne eine starre Checkliste oder einen einzelnen globalen Zahlenwert einzuführen?
+- Wie werden sehr unterschiedliche Entwicklungswege und gleichzeitige Entwicklungsstände innerhalb eines Universums dargestellt?
 
-### 17.2 The Formation
+### 17.2 Zeit und Langzeitmotivation
 
-- Welche Materieentwicklungen prägen diese Epoche?
-- Welche neuen Phänomenfamilien werden relevant?
-- Wie entstehen komplexe Strukturen?
-- Welche Rolle spielen Verdichtung und Stabilität?
-- Was unterscheidet die Epoche klar von The Awakening?
+- Wie werden Epochen- und Universumsfortschritt mit Simulationszeit und begrenztem Offline-Fortschritt verbunden?
+- Welche langfristigen Herausforderungen sind sinnvoll, ohne ein verpflichtendes Endgame oder permanente Pflegepflicht zu erzeugen?
+- Wie werden Prestige und Meta-Fortschritt gestaltet, ohne den Erhalt der eigenen Schöpfung zu erzwingen?
 
-### 17.3 The Genesis
+### 17.3 Übergänge und Sonderfälle
 
-- Welche stellaren Phänomene gibt es?
-- Wie entstehen und entwickeln sich Sterne?
-- Welche stellaren Energieprofile sind relevant?
-- Welche kosmischen Kreisläufe werden möglich?
-- Wie entstehen Bedingungen für Leben?
+- Welche Übergänge werden automatisch erkannt und welche benötigen eine bewusste Spielerentscheidung?
+- Wie werden ungewöhnliche oder besonders frühe Entwicklungen behandelt, ohne sie künstlich zu blockieren?
+- Wie bleibt die Dramaturgie verständlich, wenn ein Universum einzelne Entwicklungsschwerpunkte nicht ausbildet?
 
-### 17.4 The Consciousness
-
-- Welche besonderen spielerischen Schwerpunkte erhält diese Epoche gegenüber dem Bewusstseinssystem?
-- Wie werden bewusste Entitäten entdeckt und begleitet?
-- Welche Rolle spielen Kommunikation und Beziehungen?
-- Wie können bewusste Formen das Universum eigenständig gestalten?
-- Wie wird die Begegnung mit dem Schöpfer inszeniert, ohne sie zu erzwingen?
-
-### 17.5 The Beyond
-
-- Was bedeutet das Überschreiten bisheriger kosmischer Grenzen konkret?
-- Welche Rolle spielt das Multiversum?
-- Welche neuen Formen der Existenz werden möglich?
-- Wie hängen Ur-Essenz, Prestige und langfristige Entwicklung zusammen?
-- Ist The Beyond ein offener Entwicklungsraum oder eine besondere Abschlussphase?
-
-### 17.6 Übergänge
-
-- Welche Übergänge sind automatisch, welche durch Spielerhandlungen ausgelöst?
-- Wie werden unterschiedliche Entwicklungswege berücksichtigt?
-- Wie wird verhindert, dass eine einzige Kennzahl den Epochenwechsel bestimmt?
-- Wie werden ungewöhnliche oder besonders frühe Entwicklungen behandelt?
-
-### 17.7 Langfristige Motivation
-
-- Wie sieht der tatsächliche Endpunkt eines Universums aus?
-- Welche besondere Herausforderung ist mit dem Ende verbunden?
-- Wie bleibt das Hauptuniversum geschützt?
-- Wie werden Prestige und Multiversum sinnvoll verbunden?
+Die fachlichen Detailfragen zu Materie, kosmischen Phänomenen, Leben, Bewusstsein und Multiversum liegen in den jeweils verlinkten Fachkonzepten und werden hier nicht parallel neu definiert.
 
 ---
 
 ## 18. Empfohlene nächste Ausarbeitung
 
-Die ersten beiden Epochen besitzen bereits eigene Fachkonzepte. Die nächsten Epochen sollten nicht alle gleichzeitig und nur oberflächlich ausgearbeitet werden.
+Die sechs Kapitel des Entwicklungsbogens und die zugehörigen Fachkonzepte liegen vor. Der nächste sinnvolle Schritt ist kein weiteres Epochenkonzept, sondern die Validierung eines kleinen, vollständigen Simulationsausschnitts.
 
-**Empfohlene Reihenfolge:**
+Dafür sollte ein Szenario vom vorhandenen Echo über Frequenz- und Resonanzbeziehungen bis zu einem Energiefluss und einer eigenständigen Phänomenmanifestation vollständig durchgespielt werden. Dabei werden Kausalität, Zuständigkeiten, Spielerwissen, Rückmeldungen und mögliche Eingriffe geprüft.
 
-1. **The Formation:** Materie, Verdichtung, komplexe Strukturen und neue Phänomenfamilien.
-2. **The Genesis:** Stellare Phänomene, kosmische Kreisläufe und Bedingungen für Leben.
-3. **The Consciousness:** Dramaturgie und spielerische Bedeutung der Bewusstseinsentstehung, aufbauend auf dem vorhandenen Fachsystem.
-4. **The Beyond:** Multiversum, autonome kosmische Entwicklung, Ur-Essenz und langfristige Motivation.
-
-Parallel dazu sollten die Übergangsbedingungen zwischen den Epochen abgestimmt werden.
-
-Diese Reihenfolge ist eine Arbeitsplanung, keine verbindliche Spielreihenfolge für jedes Universum.
+Erst wenn dieser Ausschnitt fachlich konsistent und für den Spieler verständlich ist, sollten konkrete Schwellenwerte, Simulationsparameter und technische Umsetzungsdetails festgelegt werden.
 
 ---
 
@@ -1214,13 +1108,13 @@ Diese Reihenfolge ist eine Arbeitsplanung, keine verbindliche Spielreihenfolge f
 
 Ein Universum in ECHOES wird nicht aufgebaut wie eine Maschine. Es entsteht, verändert sich und entwickelt eigene Zusammenhänge.
 
-Der Spieler beginnt mit einem einzigen Impuls. Aus diesem Impuls können Wechselwirkungen entstehen. Wechselwirkungen können Prozesse ermöglichen. Prozesse können Phänomene hervorbringen. Phänomene können Leben ermöglichen. Leben kann Bewusstsein hervorbringen. Bewusstsein kann wiederum neue Formen der Schöpfung eröffnen.
+THE FIRST EXISTENCE entsteht spontan und unabhängig vom Spieler. THE FIRST ECHO macht eine erste Veränderung dieser Existenz erkennbar. Aus weiteren Echos, Eigenschaften und Wechselwirkungen können Prozesse und Phänomene hervorgehen. Unter geeigneten Bedingungen können daraus komplexe Organisationsformen, Leben und Bewusstsein entstehen. Bewusste Existenzformen können wiederum neue Formen der Schöpfung eröffnen.
 
 Doch nichts davon ist ein vorgeschriebenes Ergebnis.
 
 Die Aufgabe des Spiels besteht nicht darin, den Spieler durch eine festgelegte kosmische Produktionsleiter zu führen. Es soll ihm die Werkzeuge und Regeln geben, mit denen er Bedingungen schaffen, Entwicklungen entdecken und ein einzigartiges Universum erleben kann.
 
-> **Am Anfang erschafft der Spieler etwas, das nicht existiert. Am Ende kann er einem Universum gegenüberstehen, das eigenständig weiterlebt – und dessen Möglichkeiten weit über die erste Schöpfung hinausgehen.**
+> **Am Anfang wird der Spieler Zeuge davon, dass erstmals etwas existiert. Danach kann er ein Universum begleiten und beeinflussen, das zunehmend eigene Wege hervorbringt.**
 
 ---
 
