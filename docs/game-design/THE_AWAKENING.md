@@ -1,9 +1,9 @@
 # ECHOES – The Symphony of Creation
 ## The Awakening – Das Erwachen
 
-**Dokument:** Gestaltung der zweiten Spielepoche  
-**Version:** 0.1  
-**Status:** Arbeitsentwurf – Dramaturgie und Systemziele ausgearbeitet, konkrete Formeln, Schwellenwerte und Freischaltbedingungen offen  
+**Dokument:** Gestaltung der ersten eigentlichen Entwicklungsphase  
+**Version:** 0.2  
+**Status:** Überarbeiteter Arbeitsentwurf – Abgrenzung zum Ursprung und autonome Entwicklung präzisiert; konkrete Formeln, Schwellenwerte und Freischaltbedingungen offen  
 **Zuordnung:** Game Design  
 **Voraussetzungen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `THE_SILENCE.md`  
 **Zweck:** Dieses Dokument beschreibt, wie aus den ersten Echos und Resonanzen ein Universum entsteht, das wiederkehrende Prozesse entwickelt, Energieflüsse ausbildet und zunehmend eigenständig reagiert.
@@ -12,7 +12,7 @@
 
 ## 1. Bedeutung der Epoche
 
-**The Awakening** ist die zweite Epoche von ECHOES. Sie beginnt nicht mit einem vollständigen Neustart und auch nicht mit einer neuen Sammlung klassischer Ressourcen. Sie ist die unmittelbare Fortsetzung von **The Silence**.
+**The Awakening** ist die erste eigentliche Entwicklungsphase der spielbaren Universumsentwicklung. **The Silence** beschreibt den metaphysischen Ursprung und die erste Spielerfahrung, ist aber keine reguläre Simulationsepoche. The Awakening setzt die Entwicklung fort, sobald aus der ersten Existenz erkennbare und eigenständige Dynamik hervorgeht. Es gibt keinen vollständigen Neustart und keine neue Sammlung klassischer Ressourcen.
 
 In The Silence sind THE FIRST EXISTENCE und THE FIRST ECHO unabhängig vom Spieler entstanden. Der Spieler hat erste Manifestationen beobachtet, Eigenschaften entdeckt und – sobald geeignete Voraussetzungen bestanden – Bedingungen beeinflusst und Wechselwirkungen ermöglicht. Das Universum hat erstmals eine eigene Reaktion gezeigt.
 
@@ -37,7 +37,7 @@ Der Spieler soll erleben:
 - Der Spieler kann beobachten, wie seine Eingriffe langfristige Folgen haben.
 - Das Universum beginnt, sich teilweise selbst zu organisieren.
 
-Der emotionale Höhepunkt ist nicht eine möglichst große Zahl neuer Ressourcen. Es ist der Moment, in dem der Spieler erkennt, dass seine Schöpfung inzwischen eigene Zusammenhänge besitzt.
+Der emotionale Höhepunkt ist nicht eine möglichst große Zahl neuer Ressourcen. Es ist der Moment, in dem der Spieler erkennt, dass das Universum inzwischen eigene Zusammenhänge besitzt und sich teilweise unabhängig von seinen direkten Eingriffen weiterentwickelt.
 
 ### 1.2 Abgrenzung zu The Silence
 
