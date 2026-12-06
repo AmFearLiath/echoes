@@ -5,7 +5,7 @@
 **Version:** 0.2  
 **Status:** Konzeptentwurf – grundlegende Tätigkeitsbereiche und Vermittlungsprinzipien definiert; das Bediengrundmodell ist in `PLAYER_INTERACTION_MODEL.md` beschrieben; konkrete Eingabebelegung und Detailwerkzeuge bleiben offen  
 **Zuordnung:** Game Design / Gameplay / UX  
-**Grundlagen:** \`FOUNDATION.md\`, \`GAMEPLAY.md\`, \`THE_SILENCE.md\`, \`SYSTEM_MODEL.md\`, \`RESONANCE_SYSTEM.md\`, \`PHENOMENA_SYSTEM.md\`, \`RESOURCE_SYSTEM.md\`, \`EVOLUTION_SYSTEM.md\`  
+**Grundlagen:** \`FOUNDATION.md\`, \`GAMEPLAY.md\`, \`THE_SILENCE.md\`, \`SYSTEM_MODEL.md\`, \`RESONANCE_SYSTEM.md\`, \`PHENOMENON_SYSTEM.md\`, \`RESOURCE_SYSTEM.md\`, \`EVOLUTION_SYSTEM.md\`  
 **Zweck:** Dieses Dokument definiert, was der Spieler in ECHOES grundsätzlich tun kann, wie diese Möglichkeiten voneinander abgegrenzt sind, wie sie durch Werkzeuge umgesetzt werden und wie das Spiel sie verständlich und organisch vermittelt.
 
 ---
@@ -599,7 +599,7 @@ Diese Fragen sollen auf Grundlage der hier festgelegten Prinzipien beantwortet w
 | \`THE_AWAKENING.md\` | Erste eigentliche Entwicklungsphase des Universums |
 | \`SYSTEM_MODEL.md\` | Fachliche Grundlagen und Beziehungen der Simulation |
 | \`RESONANCE_SYSTEM.md\` | Frequenzen und Resonanzmechanismen |
-| \`PHENOMENA_SYSTEM.md\` | Phänomene, Zustände und Wechselwirkungen |
+| \`PHENOMENON_SYSTEM.md\` | Phänomene, Zustände und Wechselwirkungen |
 | \`RESOURCE_SYSTEM.md\` | Ressourcen, Bestände, Flüsse und Nutzung |
 | \`EVOLUTION_SYSTEM.md\` | Langfristige und autonome Entwicklung |
 
