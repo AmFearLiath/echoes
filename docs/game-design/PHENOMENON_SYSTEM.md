@@ -1083,6 +1083,26 @@ Das Universum soll dadurch nicht wie eine Sammlung platzierter Objekte wirken, s
 
 ---
 
+## 23. Verschmelzung, Transformation und Identitätskontinuität
+
+Das Phänomensystem unterscheidet Nähe, Wechselwirkung, temporäre Kopplung, Kooperation, gemeinsame Manifestation, Verschmelzung und Transformation. Räumliche Überlagerung, starke gegenseitige Abhängigkeit oder eine gemeinsame Wirkung bedeuten für sich genommen keinen Identitätsverlust.
+
+Eine echte Verschmelzung liegt erst vor, wenn ein nachvollziehbarer Prozess die bisherige Eigenständigkeit mindestens einer beteiligten Manifestation verändert oder beendet und eine gemeinsame Organisation hervorbringt. Dabei sind vier Ergebnisse möglich:
+
+- Beide ursprünglichen Identitäten bleiben eigenständig: Es handelt sich um Kopplung, Kooperation oder eine gemeinsame Manifestation, nicht um vollständige Identitätsverschmelzung.
+- Eine Identität wird kausal und organisatorisch fortgeführt: Sie behält ihre Instanz-ID und kann veränderte Eigenschaften erhalten; andere beteiligte Identitäten können enden oder integriert werden.
+- Beide ursprünglichen Identitäten enden: Eine neue eigenständige gemeinsame Manifestation erhält eine neue Instanz-ID und Herkunftsbeziehungen zu allen Ursprüngen.
+- Es entsteht noch keine eigenständige Manifestation: Der Vorgang bleibt ein Prozess oder eine unklassifizierte Manifestation ohne neue Phänomen-Instanz.
+
+Eine Transformation eines einzelnen Phänomens kann die bestehende Identität erhalten, wenn ihre kausale und organisatorische Kontinuität nachvollziehbar bleibt. Eine neue ID ist nur erforderlich, wenn die ursprüngliche Identität endet und ein eigenständiger Nachfolger die vier Phänomenkriterien erfüllt. Eine starke Eigenschaftsänderung allein reicht nicht aus.
+
+Temporäre oder reversible Kopplung darf nicht mit irreversibler Verschmelzung verwechselt werden. Beendete Identitäten werden nicht stillschweigend wiederverwendet; spätere Fragmentierung folgt den Regeln des sechsten Validierungsfalls. Verschmelzung garantiert weder Stärke noch Komplexität oder Bewusstsein. Energie, Materie und Ressourcen werden weiterhin ausschließlich in den jeweiligen Fachsystemen bilanziert.
+
+Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Unterscheidungen anhand von Wechselwirkung, Kooperation, echter Verschmelzung und Einzeltransformation.
+
+
+---
+
 ## 21. Netzwerkphänomene und verteilte Emergenz
 
 Mehrere eigenständige Phänomene können durch lokale Beziehungen ein größeres Wirkungsgefüge bilden. Das Phänomensystem muss dabei drei Ebenen unterscheiden:
