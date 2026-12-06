@@ -525,6 +525,7 @@ Diese Fragen sollen nicht durch willkürliche Tutorial-Skripte beantwortet werde
 - `RESOURCE_SYSTEM.md` beschreibt Ressourcen und ihre Abgrenzung von Eigenschaften und Manifestationen.
 - `EVOLUTION_SYSTEM.md` beschreibt langfristige Entwicklungsprozesse.
 - `GAMEPLAY.md` beschreibt Core Loop, Interaktionen und Spielweisen.
+- `PLAYER_CAPABILITIES.md` definiert die grundlegenden Tätigkeitsbereiche, Werkzeuge und die Vermittlung der Spielerinteraktionen.
 - `THE_AWAKENING.md` beschreibt die Entwicklung des Universums nach dem Übergang zu eigenständiger Dynamik.
 
 Dieses Dokument definiert die Dramaturgie des Ursprungs und der ersten Spielerfahrung. Es ersetzt keine mathematischen oder technischen Systemdefinitionen.
