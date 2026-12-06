@@ -2,7 +2,7 @@
 ## Grundlegendes Game-Design-Fundament
 
 **Dokument:** Grundlegendes Game Design  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Konzeptfundament festgelegt; Detaildesign noch offen  
 **Zweck:** Dokumentation der Identität, der zentralen Vision und der verbindlichen Designprinzipien von ECHOES.
 
@@ -12,7 +12,7 @@
 
 ECHOES ist eine grafisch anspruchsvolle, kosmische **Incremental-Sandbox-Simulation**.
 
-Der Spieler beginnt in absoluter Leere und erschafft aus einem ursprünglichen Impuls ein eigenes Universum. Durch Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entstehen neue Formen der Existenz.
+Der Ursprung jedes Universums ist THE SILENCE: absolute Nichtexistenz ohne Raum, Zeit, Energie oder bekannte Eigenschaften. Ohne bewussten Schöpfungsakt und ohne bekannte Ursache entsteht spontan THE FIRST EXISTENCE. Ihre erste erkennbare Veränderung wird als THE FIRST ECHO bezeichnet. Aus Echos, Frequenzen, Resonanzen, Energie, Materie und Bewusstsein entwickeln sich weitere Formen der Existenz.
 
 Das Universum entwickelt sich nicht ausschließlich als Reaktion auf direkte Eingaben des Spielers. Es reagiert auf die geschaffenen Bedingungen, entwickelt eigene Prozesse und bringt neue Phänomene hervor.
 
@@ -125,7 +125,7 @@ ECHOES basiert nicht auf einer starren Liste klassischer Ressourcen. Seine Grund
 
 | Element | Bedeutung | Konzeptionelle Rolle |
 |---|---|---|
-| Echo | Ursprünglicher Impuls und Ausgangspunkt | Fundamentales Element und anfängliche Ressource |
+| Echo | Erste erkennbare Manifestation beziehungsweise Veränderung einer Existenz | Fundamentales Element; kann in späteren Spielmechaniken als Ressource auftreten |
 | Frequenz | Individuelle Schwingung und charakteristische Eigenschaft | Eigenschaft und experimenteller Parameter |
 | Resonanz | Wechselwirkung zwischen Frequenzen | Prozess/Zustand und möglicherweise messbare Ressource |
 | Energie | Potenzial für Veränderung und Entwicklung | Entwicklungsressource |
@@ -134,9 +134,9 @@ ECHOES basiert nicht auf einer starren Liste klassischer Ressourcen. Seine Grund
 
 #### Echo
 
-Der ursprüngliche Impuls, aus dem die ersten Entwicklungen hervorgehen.
+Ein Echo ist eine erkennbare Manifestation beziehungsweise Veränderung einer bereits vorhandenen Existenz. THE FIRST ECHO ist die erste solche Manifestation nach dem spontanen Entstehen von THE FIRST EXISTENCE.
 
-Jedes Echo besitzt individuelle Eigenschaften und kann als Ausgangspunkt weiterer Entwicklungen dienen.
+Echos können individuelle Eigenschaften besitzen, insbesondere ein Frequenzprofil, und als Ausgangspunkt weiterer Wechselwirkungen dienen. Das Echo ist nicht mit der ursprünglichen Existenz gleichzusetzen. Ob und in welcher Form Echos zusätzlich als spielmechanisch nutzbare Ressource auftreten, wird im Ressourcenmodell präzisiert.
 
 #### Frequenz
 
@@ -414,18 +414,19 @@ ECHOES besitzt eine Entwicklungsgeschichte, aber keinen vorgeschriebenen Spielwe
 
 Die Epochen beschreiben die zunehmende Komplexität und die Möglichkeiten des Universums.
 
-Die sechs vorgesehenen Epochen:
+THE SILENCE ist der metaphysische Ursprungszustand und kein regulärer Simulationszustand oder spielbarer Epochenabschnitt. Die Darstellung des Ursprungs kann als Prolog beziehungsweise Einstieg inszeniert werden. Die erste eigentliche Entwicklungsphase beginnt mit THE AWAKENING, sobald erste Existenz, Echos und Wechselwirkungen vorhanden sind.
 
-1. The Silence – Das Schweigen
-2. The Awakening – Das Erwachen
-3. The Formation – Die Formung
-4. The Genesis – Die Genesis
-5. The Consciousness – Das Bewusstsein
-6. The Beyond – Das Jenseits
+Die fünf vorgesehenen Entwicklungsepochen:
 
-Epochen sollen neue Möglichkeiten eröffnen und das Universum sichtbar verändern.
+1. The Awakening – Das Erwachen
+2. The Formation – Die Formung
+3. The Genesis – Die Genesis
+4. The Consciousness – Das Bewusstsein
+5. The Beyond – Das Jenseits
 
-Sie ersetzen keine vorherigen Systeme. Frühere Ressourcen und Phänomene sollen auch in späteren Entwicklungsphasen relevant bleiben.
+Epochen beschreiben qualitative Entwicklungszustände und sind keine zwingend lineare Produktionskette. Ein Universum kann unterschiedliche Bereiche und Systeme mit verschiedenen Entwicklungsgraden besitzen.
+
+Epochen sollen neue Möglichkeiten eröffnen und das Universum sichtbar verändern. Sie ersetzen keine vorherigen Systeme. Frühere Ressourcen und Phänomene sollen auch in späteren Entwicklungsphasen relevant bleiben.
 
 ### 10.1 Langfristige Entwicklung
 
