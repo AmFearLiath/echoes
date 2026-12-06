@@ -1,0 +1,88 @@
+keys,de,en
+APP_TITLE,ECHOES,ECHOES
+MODE_COSMIC_DIORAMA,Cosmic Diorama,Cosmic Diorama
+MODE_LIVING_UNIVERSE,Living Universe,Living Universe
+TIME_FLOW,Zeitfluss,Time Flow
+TIME_PAUSED,Pausiert,Paused
+TIME_RUNNING,Aktiv,Running
+TIME_SIM_LABEL,Sim-Zeit: %s s,Sim Time: %s s
+TIME_SPEED_FORMAT,×%s,×%s
+TOOL_SELECT,Auswählen,Select
+ACTIVITY_OBSERVE,Beobachten,Observe
+ACTIVITY_INVESTIGATE,Untersuchen,Investigate
+ACTIVITY_EXPERIMENT,Experimentieren,Experiment
+ACTIVITY_INFLUENCE,Beeinflussen,Influence
+ACTIVITY_SHAPE,Gestalten,Shape
+ACTIVITY_SUSTAIN,Erhalten,Sustain
+ACTIVITY_EXPAND,Erweitern,Expand
+ACTIVITY_UNAVAILABLE_HINT,In Prototyp P0 noch nicht implementiert.,Not yet implemented in prototype P0.
+STATUS_DISCOVERIES,Entdeckungen,Discoveries
+STATUS_PHENOMENA,Phänomene,Phenomena
+STATUS_RESONANCES,Resonanzen,Resonances
+STATUS_KNOWLEDGE,Erkenntnis,Knowledge
+FOCUS_TITLE,Fokus,Focus
+FOCUS_PIN_TOOLTIP,Panel anheften,Pin panel
+FOCUS_CLOSE_TOOLTIP,Panel schließen (Auswahl bleibt erhalten),Close panel (keeps selection)
+FOCUS_TAB_PROPERTIES,Eigenschaften,Properties
+FOCUS_TAB_RELATIONSHIPS,Beziehungen,Relationships
+FOCUS_TAB_HISTORY,Verlauf,History
+FOCUS_SECTION_ACTIONS,Mögliche Aktionen,Possible Actions
+FOCUS_NO_RELATIONSHIPS,Keine bekannten Beziehungen.,No known relationships.
+FOCUS_NO_HISTORY,Noch keine aufgezeichneten Änderungen.,No recorded changes yet.
+FOCUS_INSTANCE_ID,ID: %s,ID: %s
+FOCUS_FIXTURE_BADGE,P0 Test-Fixture,P0 Test Fixture
+PROP_FREQUENCY,Frequenz,Frequency
+PROP_RESONANCE,Resonanz,Resonance
+PROP_STABILITY,Stabilität,Stability
+PROP_INTENSITY,Intensität,Intensity
+PROP_COHERENCE,Kohärenz,Coherence
+PROP_ENERGY_POTENTIAL,Energiepotenzial,Energy Potential
+UNIT_HZ,%s Hz,%s Hz
+STATE_STABLE_ACTIVE,Stabil · Aktiv,Stable · Active
+STATE_FLUCTUATING_ACTIVE,Schwankend · Aktiv,Fluctuating · Active
+STATE_RESONANT_PEAK,Resonanzhoch · Aktiv,Resonant Peak · Active
+STATE_PAUSED,Stabil · Pausiert,Stable · Paused
+KNOWLEDGE_OBSERVED,Beobachtet,Observed
+KNOWLEDGE_ANALYZED,Analysiert,Analyzed
+KNOWLEDGE_DERIVED,Abgeleitet,Derived
+KNOWLEDGE_HYPOTHESIS,Hypothese,Hypothesis
+KNOWLEDGE_UNKNOWN,Unbekannt,Unknown
+ACTION_INVESTIGATE_NOW,Manifestation untersuchen,Investigate Manifestation
+ACTION_INVESTIGATE_DONE,Untersuchung abgeschlossen,Investigation Complete
+ACTION_INFLUENCE_RESONANCE,Resonanz beeinflussen (P0 gesperrt),Influence Resonance (Locked in P0)
+ACTION_STABILIZE,Stabilisieren (P0 gesperrt),Stabilize (Locked in P0)
+ACTION_EXPERIMENT,Experimentieren (P0 gesperrt),Experiment (Locked in P0)
+ACTION_ADJUST_CONDITIONS,Bedingungen anpassen (P0 gesperrt),Adjust Conditions (Locked in P0)
+INSPECTION_HEADER,Aktive Untersuchung (Ansicht C),Active Investigation (View C)
+INSPECTION_READONLY_NOTE,Reine Beobachtung und Analyse – verändert den Simulationszustand nicht.,Pure observation and analysis – does not alter simulation state.
+INSPECTION_RETURN,Zur Fokusansicht zurück,Return to Focus View
+INSPECTION_PROCESS_LABEL,Autonomer Prozess: %s,Autonomous Process: %s
+INSPECTION_DEF_LABEL,Definition: %s,Definition: %s
+INSPECTION_SEED_LABEL,Universums-Seed: %s,Universe Seed: %s
+UTIL_SAVE,Speichern,Save
+UTIL_LOAD,Laden,Load
+UTIL_OVERLAYS,Beziehungslinien umschalten,Toggle relationship overlays
+UTIL_ARCHIVE,Simulationsprotokoll,Simulation chronicle
+UTIL_LANGUAGE,Sprache: DE / EN,Language: DE / EN
+TOAST_SAVE_OK,Universumszustand in SQLite gespeichert.,Universe state saved to SQLite.
+TOAST_SAVE_FAIL,Speichern fehlgeschlagen: %s,Save failed: %s
+TOAST_LOAD_OK,Gespeicherter Zustand wiederhergestellt.,Saved state restored.
+TOAST_LOAD_EMPTY,Kein gespeicherter Spielstand vorhanden.,No saved state found.
+TOAST_LOAD_FAIL,Laden fehlgeschlagen (Daten bleiben unverändert): %s,Load failed (state preserved): %s
+TOAST_INVESTIGATED,Analyse abgeschlossen – neue Erkenntnisse dokumentiert.,Analysis complete – new findings recorded.
+TOAST_MODE_DIORAMA,Ansicht: Cosmic Diorama,View: Cosmic Diorama
+TOAST_MODE_LIVING,Ansicht: Living Universe,View: Living Universe
+TOAST_LANG_SWITCHED,Sprache auf Deutsch umgestellt.,Language switched to English.
+REL_TYPE_HARMONIC_COUPLING,Harmonische Kopplung,Harmonic Coupling
+HIST_INITIALIZED,Testmanifestation im Universum initialisiert.,Test manifestation initialized in universe.
+HIST_RESONANCE_SHIFT,Autonome Resonanzverschiebung registriert.,Autonomous resonance shift recorded.
+HIST_STATE_TRANSITION,Zustandsübergang durch autonomen Prozess.,State transition via autonomous process.
+HIST_ANALYZED,Beobachtung als analysiert dokumentiert.,Observation recorded as analyzed.
+MANIF_RESONANCE_NODE_NAME,Resonanzknoten,Resonance Node
+MANIF_RESONANCE_NODE_DESC,Eine stabile Resonanzstruktur mit anhaltender Eigendynamik. Zeigt komplexe Schwingungsmuster und wachsende Wechselwirkungen.,A stable resonance structure with persistent internal dynamics. Exhibits complex oscillation patterns and growing interactions.
+MANIF_HARMONIC_ECHO_NAME,Harmonisches Echo,Harmonic Echo
+MANIF_HARMONIC_ECHO_DESC,Eine begleitende Resonanzmanifestation im selben Raumkontext. Reagiert phasenverschoben auf die lokale Schwingungsdynamik.,An accompanying resonance manifestation in the same spatial context. Responds with phase-shifted local oscillation dynamics.
+MANIF_CAT_ENERGY_STRUCTURE,Energie-Struktur,Energy Structure
+MANIF_CAT_RESONANT_ECHO,Resonanz-Echo,Resonant Echo
+SCALE_LABEL,%s km,%s km
+HINT_CONTROLS,LMB: Auswählen · RMB: Drehen · MMB/WASD: Bewegen · Mausrad: Zoom · Leertaste: Pause,LMB: Select · RMB: Orbit · MMB/WASD: Pan · Wheel: Zoom · Space: Pause

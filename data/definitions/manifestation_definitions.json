@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "description_de": "Datengetriebene Test-Definitionen fuer den technischen Prototyp P0 (keine endgueltigen Spielregeln).",
+  "definitions": [
+    {
+      "id": "fixture_resonance_node",
+      "is_test_fixture": true,
+      "name_key": "MANIF_RESONANCE_NODE_NAME",
+      "category_key": "MANIF_CAT_ENERGY_STRUCTURE",
+      "description_key": "MANIF_RESONANCE_NODE_DESC",
+      "visual_profile": {
+        "core_color": "#64e8ff",
+        "accent_color": "#b46bff",
+        "secondary_color": "#ff4da6",
+        "base_radius": 0.95,
+        "ring_count": 3
+      },
+      "base_properties": {
+        "frequency_hz": 0.732,
+        "resonance": 0.86,
+        "stability": 0.78,
+        "intensity": 0.64,
+        "coherence": 0.91,
+        "energy_potential": 120.0
+      },
+      "autonomous_process": {
+        "process_id": "harmonic_oscillation",
+        "frequency_drift_amplitude": 0.045,
+        "frequency_period_sec": 18.0,
+        "resonance_amplitude": 0.08,
+        "stability_recovery_rate": 0.012,
+        "intensity_pulse_amplitude": 0.11,
+        "coherence_coupling": 0.06,
+        "energy_flux_amplitude": 4.5,
+        "log_threshold": 0.05
+      }
+    },
+    {
+      "id": "fixture_harmonic_echo",
+      "is_test_fixture": true,
+      "name_key": "MANIF_HARMONIC_ECHO_NAME",
+      "category_key": "MANIF_CAT_RESONANT_ECHO",
+      "description_key": "MANIF_HARMONIC_ECHO_DESC",
+      "visual_profile": {
+        "core_color": "#8c7aff",
+        "accent_color": "#45d9ff",
+        "secondary_color": "#e066ff",
+        "base_radius": 0.62,
+        "ring_count": 2
+      },
+      "base_properties": {
+        "frequency_hz": 0.518,
+        "resonance": 0.72,
+        "stability": 0.84,
+        "intensity": 0.52,
+        "coherence": 0.85,
+        "energy_potential": 74.0
+      },
+      "autonomous_process": {
+        "process_id": "harmonic_oscillation",
+        "frequency_drift_amplitude": 0.032,
+        "frequency_period_sec": 24.0,
+        "resonance_amplitude": 0.06,
+        "stability_recovery_rate": 0.015,
+        "intensity_pulse_amplitude": 0.09,
+        "coherence_coupling": 0.05,
+        "energy_flux_amplitude": 2.8,
+        "log_threshold": 0.05
+      }
+    }
+  ]
+}
