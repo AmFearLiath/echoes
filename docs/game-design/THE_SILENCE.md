@@ -1,615 +1,546 @@
 # ECHOES – The Symphony of Creation
 ## The Silence – Das Schweigen
 
-**Dokument:** Gestaltung der ersten Spielphase  
-**Version:** 0.2  
-**Status:** Überarbeiteter Konzeptentwurf – Ursprung und erster Spielbeginn konsolidiert; konkrete Werte und Formeln offen  
-**Zuordnung:** Game Design  
-**Zweck:** Dieses Dokument beschreibt den erzählerischen Ursprung und den spielerischen Einstieg von ECHOES: THE SILENCE als Zustand absoluter Nichtexistenz, das spontane Entstehen der ersten Existenz, THE FIRST ECHO und den Übergang zu den ersten Resonanzen.
+**Dokument:** Ursprung und Inszenierung des Spieleinstiegs  
+**Version:** 0.3  
+**Status:** Konzeptentwurf – Dramaturgie und erste Spielerfahrung ausgearbeitet; konkrete Zeitwerte, audiovisuelle Assets und Simulationsparameter offen  
+**Zuordnung:** Game Design / Narrative Experience / Onboarding  
+**Voraussetzungen:** \`FOUNDATION.md\`, \`SYSTEM_MODEL.md\`, \`FIRST_ECHO.md\`, \`GAMEPLAY.md\`, \`RESONANCE_SYSTEM.md\`  
+**Zweck:** Dieses Dokument beschreibt THE SILENCE als metaphysischen Ursprung und legt die Dramaturgie der ersten Spielerfahrung fest: von absoluter Nichtexistenz über THE FIRST EXISTENCE und THE FIRST ECHO bis zur allmählichen Entdeckung von Beobachtung, Interaktion und Einflussnahme.
 
 ---
 
-## 1. Bedeutung von THE SILENCE
+## 1. Leitidee
 
-**THE SILENCE ist der ursprüngliche Zustand absoluter Nichtexistenz.** Es ist kein dunkler Raum, kein Vakuum und kein leerer Ort innerhalb eines bereits vorhandenen Universums. Es gibt weder Raum noch Zeit, Materie, Energie, Bewegung oder Wahrnehmung.
+Der Einstieg von ECHOES soll sich nicht wie das Starten eines gewöhnlichen Spiels anfühlen. Der Spieler soll zunächst nicht wissen, wo er sich befindet, was geschieht oder ob er überhaupt schon etwas tun kann.
 
-THE SILENCE ist keine handelnde Instanz. Es besitzt keinen Willen, keine Absicht und erschafft nichts bewusst.
+Die ersten Fragen sollen aus dem Erlebnis selbst entstehen:
 
-Ohne bekannten Auslöser und ohne vorausgehenden Prozess entsteht spontan THE FIRST EXISTENCE. Dieser Übergang wird als THE FIRST DISTURBANCE bezeichnet. Die erste Existenz ist zunächst unbekannt und lässt sich nicht mit späteren Begriffen wie Energie oder Materie gleichsetzen.
+- Wo bin ich?
+- Was passiert hier?
+- Warum sehe ich nichts?
+- Gibt es hier überhaupt etwas?
+- Bin ich Beobachter, Teil des Geschehens oder etwas ganz anderes?
 
-Ihre erste erkennbare Veränderung beziehungsweise Manifestation wird THE FIRST ECHO genannt.
+Das Spiel beantwortet diese Fragen nicht sofort. Es gibt dem Spieler Zeit, die Situation wahrzunehmen und eigene Erwartungen zu entwickeln.
 
-THE SILENCE ist deshalb keine reguläre Simulationsepoche. Es bildet den metaphysischen Ursprung und kann als kurzer, atmosphärischer Prolog dargestellt werden. Die eigentliche Simulation beginnt erst, sobald die erste Existenz vorhanden ist.
+Der zentrale Gedanke lautet:
 
-### 1.1 Emotionale Zielsetzung
+> **Der Spieler beginnt nicht das Universum. Er entdeckt, dass er Zeuge seiner Entstehung ist.**
 
-Der Spieler soll erleben:
+Der Einstieg ist deshalb eine inszenierte Erfahrung und kein klassisches Tutorial. Er vermittelt die Identität von ECHOES, bevor er seine Mechaniken erklärt.
 
-- Die Unfassbarkeit absoluter Nichtexistenz.
-- Den Übergang von THE SILENCE zur ersten Existenz.
-- Das spontane Auftreten von etwas, das zuvor nicht vorhanden war.
-- Die erste erkennbare Manifestation: THE FIRST ECHO.
-- Die Entdeckung, dass Existenz unterscheidbare Eigenschaften und Veränderungen hervorbringen kann.
-- Den Beginn eines Universums, das nicht ausschließlich auf direkte Eingaben angewiesen ist.
+### 1.1 Emotionale Ziele
 
-Der entscheidende emotionale Übergang lautet:
+Der Einstieg soll nacheinander Neugier, Unsicherheit, Staunen, Entdeckungslust und schließlich das Gefühl eigener Wirksamkeit erzeugen.
 
-> Nicht etwas wird erschaffen. Etwas ist plötzlich da – und beginnt, auf seine Existenz zu antworten.
+Der Spieler soll:
 
-### 1.2 Designprinzipien für den Einstieg
+- die Unfassbarkeit von THE SILENCE erleben;
+- das spontane Auftreten von THE FIRST EXISTENCE beobachten;
+- THE FIRST ECHO als erste erkennbare Veränderung wahrnehmen;
+- erste Eigenschaften entdecken, ohne sofort ein vollständiges Datenmodell zu erhalten;
+- verstehen, dass Beobachtung selbst eine sinnvolle Aktivität ist;
+- später erkennen, dass er Bedingungen beeinflussen kann;
+- erleben, dass das Universum unabhängig von seinen direkten Eingaben eigene Dynamik entwickeln kann.
 
-- THE SILENCE wird nicht als begehbarer oder simulierter Raum behandelt.
-- Die erste Existenz entsteht nicht durch eine schöpferische Handlung des Spielers.
-- Es gibt keinen Schöpfer, keine Gottheit und keinen erklärten Auslöser.
-- Die erste Existenz wird nicht voreilig als Energie, Materie oder Schwingung klassifiziert.
-- Der Spieler erhält erst Handlungsmöglichkeiten, nachdem etwas existiert.
-- Neue Mechaniken werden eingeführt, sobald sie aus dem Zustand des Universums sinnvoll hervorgehen.
-- Das Mysterium des Ursprungs bleibt erhalten.
+### 1.2 Was der Einstieg ausdrücklich vermeiden muss
+
+- Kein gewöhnliches Logo- oder Introvideo, das die Erfahrung vorwegnimmt.
+- Kein Ladebildschirm, der wie ein schwarzer Bildschirm wirkt.
+- Kein klassisches Tutorial-Popup und keine Aufgabenliste.
+- Keine Aufforderung wie „Drücke eine Taste, um das Universum zu erschaffen“.
+- Kein Klick, Tastendruck oder sonstiger Spielerinput als Ursache der ersten Existenz oder von THE FIRST ECHO.
+- Keine sofort sichtbaren Ressourcenbalken, Zahlenwerte, Inventare oder umfangreichen Menüs.
+- Keine Sterne, Planeten, Nebel, Partikel oder räumlichen Orientierungspunkte in THE SILENCE.
+- Keine voreilige Erklärung der Natur der ersten Existenz.
+- Keine erzwungene Abfolge, in der Frequenz, Resonanz, Energie und Phänomene zwangsläufig innerhalb weniger Minuten entstehen müssen.
 
 ---
 
-## 2. Vom Ursprung zur ersten Existenz
+## 2. Ontologische Grundlage
 
 ### 2.1 THE SILENCE
 
-THE SILENCE kann nicht als tatsächliche Umgebung simuliert werden. Eine schwarze Darstellung ist lediglich eine gestalterische Annäherung für den Spieler und kein Abbild eines existierenden Raumes.
+**THE SILENCE ist der ursprüngliche Zustand absoluter Nichtexistenz.**
 
-Es gibt in diesem Zustand keine Kamera innerhalb eines Universums, keine Position und keine räumlichen Grenzen. Die Inszenierung darf diese Begriffe nur als filmische Darstellung verwenden, nicht als Eigenschaften des Ursprungs.
+Es ist weder ein dunkler Raum noch ein Vakuum oder ein leerer Ort innerhalb eines Universums. Es existieren weder Raum noch Zeit, Materie, Energie, Bewegung, Wahrnehmung oder eine handelnde Instanz.
 
-### 2.2 THE FIRST DISTURBANCE
+THE SILENCE besitzt keinen Willen und keine Absicht. Es wartet nicht, beobachtet nicht und erschafft nichts.
 
-Ohne Absicht und ohne bekannte Ursache tritt die erste Abweichung ein: THE FIRST EXISTENCE ist vorhanden.
+Eine schwarze Darstellung ist ausschließlich eine gestalterische Übersetzung für den Spieler. Sie ist kein Abbild eines tatsächlich vorhandenen schwarzen Raumes.
 
-Dieser Übergang ist ein ursprüngliches Ereignis und kein vom Spieler ausgelöster Prozess. Das Spiel erklärt nicht, warum er geschieht.
+### 2.2 THE FIRST DISTURBANCE und THE FIRST EXISTENCE
 
-### 2.3 THE FIRST EXISTENCE
+Ohne bekannten Auslöser und ohne vorausgehenden Prozess ist erstmals etwas vorhanden: **THE FIRST EXISTENCE**.
 
-Die erste Existenz besitzt zunächst keine bekannte Klassifizierung. Ihre Natur bleibt offen. Erst durch spätere Veränderungen und Wechselwirkungen können Eigenschaften erkennbar werden.
+THE FIRST DISTURBANCE bezeichnet den Übergang von absoluter Nichtexistenz zu diesem ersten Vorhandensein. Der Begriff benennt den Übergang, nicht dessen Ursache.
 
-Sie ist weder automatisch Energie noch Materie, Raum, Zeit oder eine Frequenz.
+Die Natur der ersten Existenz bleibt unbekannt. Sie darf nicht rückwirkend als Energie, Materie, Raum, Zeit, Schwingung oder Frequenz definiert werden.
 
-### 2.4 Der Beginn der spielbaren Simulation
+### 2.3 THE FIRST ECHO
 
-Die Simulation setzt ein, sobald eine erste unterscheidbare Existenz beziehungsweise Manifestation vorhanden ist. Erst ab diesem Punkt können Zustände, Veränderungen, Eigenschaften und spätere Wechselwirkungen spielmechanisch erfasst werden.
+**THE FIRST ECHO** ist die erste erkennbare Veränderung beziehungsweise Manifestation innerhalb der bereits vorhandenen ersten Existenz.
 
-Die erste Darstellung darf abstrakt und minimal sein. Sie soll keine bereits entstandene Materie oder ein vollständiges Universum vortäuschen.
+Es erschafft die Existenz nicht. Es macht erstmals eine Veränderung unterscheidbar.
 
----
+Das Echo ist keine zwingend akustische Welle. Visuelle und akustische Mittel dürfen verwendet werden, um das Ereignis für den Spieler erfahrbar zu machen. Diese Mittel sind zunächst eine Darstellungs- und Wahrnehmungssprache, keine vollständige physikalische Erklärung.
 
-## 3. THE FIRST ECHO – Die erste Manifestation
+### 2.4 Die verbindliche Reihenfolge
 
-### 3.1 Spontanes Auftreten
+1. **THE SILENCE:** absolute Nichtexistenz.
+2. **THE FIRST DISTURBANCE:** der spontane, ursächlich ungeklärte Übergang.
+3. **THE FIRST EXISTENCE:** etwas ist erstmals vorhanden.
+4. **THE FIRST ECHO:** die erste erkennbare Veränderung oder Manifestation dieser Existenz.
+5. **Weitere unterscheidbare Zustände und Eigenschaften:** nur soweit sie tatsächlich entstehen und beobachtbar werden.
+6. **Frequenz:** erst wenn geeignete wiederkehrende oder periodisch beschreibbare Muster vorliegen.
+7. **Resonanz:** erst wenn geeignete frequenztragende Elemente miteinander wechselwirken.
+8. **Phänomene und komplexere Prozesse:** nur wenn die jeweiligen Bedingungen erfüllt sind.
 
-THE FIRST ECHO entsteht nicht durch einen Klick oder eine bewusste Handlung des Spielers. Es ist die erste erkennbare Veränderung beziehungsweise Manifestation von THE FIRST EXISTENCE.
-
-Das Echo ist nicht mit der ersten Existenz selbst gleichzusetzen. Es macht erstmals eine unterscheidbare Ausprägung sichtbar.
-
-### 3.2 Kein gewöhnlicher Startgegenstand
-
-THE FIRST ECHO ist kein sammelbarer Kristall, kein Gebäude und kein gewöhnlicher Ressourcenpunkt.
-
-Es ist eine grundlegende Manifestation mit einer zunächst unbekannten Natur. Seine Darstellung bleibt abstrakt und soll keine spätere Phänomenklasse vorwegnehmen.
-
-Mögliche visuelle Hinweise auf seine Manifestation:
-
-- Eine subtile Veränderung des zuvor leeren Bildes.
-- Eine abstrakte, nichtmaterielle Ausprägung.
-- Eine erkennbare Differenz gegenüber dem vorherigen Zustand.
-- Eine zurückhaltende visuelle oder akustische Signatur, sofern diese nicht fälschlich Schall oder Materie voraussetzt.
-
-### 3.3 Erste Rückmeldung
-
-Die erste Manifestation muss unmittelbar wahrnehmbar sein, ohne wie eine gewöhnliche Belohnungsanimation zu wirken.
-
-Die Inszenierung darf Licht, Klang oder Bewegung als Übersetzung für den Spieler verwenden. Diese Darstellung ist nicht automatisch eine wörtliche physikalische Beschreibung der ersten Existenz.
-
-### 3.4 Existenz und Ressource bleiben getrennt
-
-Das existierende erste Echo ist nicht automatisch ein verbrauchbarer Ressourcenpunkt.
-
-Falls Echos später als spielmechanisch nutzbare Ressource auftreten, muss der Ressourcenbestand klar von konkreten Echo-Manifestationen und deren Identität getrennt werden.
+Diese Reihenfolge ist eine ontologische Orientierung, keine starre Ereignis- oder Questliste. Zwischen den Schritten können längere Entwicklungsphasen liegen. Manche späteren Möglichkeiten müssen im konkreten Universum nicht oder nicht früh auftreten.
 
 ---
 
-## 4. Das erste Echo entdecken
+## 3. Dramaturgie der ersten Spielerfahrung
 
-Nach der ersten Schöpfung soll der Spieler erkennen können, dass das Echo individuelle Eigenschaften besitzt.
+Die folgende Dramaturgie beschreibt den gewünschten emotionalen Verlauf. Zeitangaben sind grobe Orientierungswerte für Inszenierung und Playtesting, keine harten Simulationsfristen.
 
-Diese Eigenschaften müssen nicht sofort vollständig angezeigt werden. Die erste Phase soll Neugier erzeugen und schrittweise verständliche Informationen vermitteln.
+Die ersten Minuten dürfen nicht durch einen Timer künstlich beschleunigt werden. Ebenso darf das Spiel den Spieler nicht unbegrenzt in einem unverständlichen Zustand ohne erkennbare Entwicklung festhalten.
 
-### 4.1 Frequenz als erste entdeckbare Eigenschaft
+### Phase 0 – Eintritt: Noch kein Anfang
 
-Jedes Echo besitzt ein Frequenzprofil.
+**Ziel:** Die üblichen Erwartungen an einen Spielstart bewusst zurücknehmen.
 
-Für den Einstieg genügt eine visuell und akustisch erkennbare Charakteristik. Der Spieler muss zunächst keine exakten Zahlenwerte verstehen.
+Beim Start wird der Spieler ohne erklärenden Vorspann in die visuelle Übersetzung von THE SILENCE geführt.
 
-Mögliche Darstellungsformen:
+- Kein sichtbares Hauptmenü innerhalb der Szene.
+- Keine Spielwelt, kein Horizont und keine räumliche Tiefe.
+- Keine Partikel, Sterne, Nebel oder dekorativen Bewegungen.
+- Keine Kamera, die scheinbar durch einen leeren Raum fliegt.
+- Keine Musik und zunächst keine bewusst gestalteten Umgebungsgeräusche.
+- Keine sichtbare Benutzeroberfläche.
 
-- Unterschiedliche Schwingungsrhythmen.
-- Dezente Farb- oder Lichtvariationen.
-- Unterschiedliche Wellenformen.
-- Individuelle Klangfarben.
-- Unterschiedliche Reaktionen auf einen zweiten Impuls.
+Das Spiel darf technische Lade- und Initialisierungsvorgänge nicht als Teil dieser Erfahrung offenlegen. Der Übergang muss kontrolliert und bewusst gestaltet sein, damit der Spieler nicht glaubt, das Spiel sei abgestürzt.
 
-Diese Darstellung ist eine Übersetzung des Simulationszustands. Farbe oder Klang dürfen nicht die einzige Informationsquelle sein, wenn eine Eigenschaft spielmechanisch relevant ist.
+**Wichtig:** Das Bild kann schwarz sein. Der Zustand selbst ist aber nicht „ein schwarzer Ort“. Es gibt keinen Ort.
 
-### 4.2 Echo untersuchen
+### Phase 1 – THE SILENCE: Die Abwesenheit
 
-Wenn der Spieler das Echo auswählt oder näher betrachtet, kann eine kleine kontextbezogene Informationsdarstellung erscheinen.
+**Ziel:** Fragen und Unsicherheit entstehen lassen.
 
-Mögliche Informationen:
+Der Spieler erlebt eine kurze, bewusst reduzierte Phase ohne erkennbare Orientierungspunkte.
 
-- Identität des Echos.
-- Aktueller Zustand.
-- Erkennbares Frequenzprofil.
-- Stabilität oder Aktivität.
-- Bereits beobachtete Wechselwirkungen.
+- Keine Bewegung, die eine räumliche Umgebung suggeriert.
+- Keine scheinbare Entfernung oder Perspektive.
+- Keine hörbare Uhr, kein Puls und kein künstlicher Countdown.
+- Keine Aufforderung, eine Taste zu drücken.
+- Keine Erklärung durch Erzählerstimme oder Texttafel.
 
-Nicht bekannte Eigenschaften sollen als unbekannt oder unerforscht behandelt werden. Das Spiel darf keine vollständige Analyse vortäuschen, bevor der Spieler entsprechende Zusammenhänge entdeckt hat.
+Die Dauer wird nicht als starre Wartezeit festgelegt. Die Inszenierung soll ausreichend Raum für Irritation lassen, aber nicht so lange dauern, dass sie wie ein technischer Fehler wirkt.
 
-### 4.3 Experimentieren
+**Audio:** Stille beziehungsweise das Fehlen einer bewusst komponierten Klangwelt. Technische Audioausgabe darf nicht mit einem künstlichen „kosmischen Rauschen“ gefüllt werden.
 
-Der Spieler soll früh erkennen, dass ein Echo beeinflusst werden kann.
+**Interaktion:** Es gibt noch keine spielerische Aktion. Der Spieler kann die erste Existenz nicht herbeiführen oder beschleunigen.
 
-Mögliche erste Experimente:
+### Phase 2 – THE FIRST DISTURBANCE: Etwas ist anders
 
-- Einen weiteren Impuls erzeugen.
-- Ein Echo verstärken oder abschwächen.
-- Einen Impuls in räumlicher Nähe erzeugen.
-- Die Position eines Echos verändern.
-- Zwei Echos näher zusammenbringen.
+**Ziel:** Den Übergang erfahrbar machen, ohne ihn zu erklären.
 
-Nicht alle Aktionen müssen bereits beim ersten Echo verfügbar sein. Sie werden schrittweise eingeführt, sobald ihre Voraussetzungen bestehen.
+Die absolute Abwesenheit wird durch ein Ereignis unterbrochen. Dieses Ereignis darf nicht wie eine Explosion, ein Knall, ein Lichtblitz oder eine klassische Schöpfungsanimation wirken.
+
+Die Darstellung soll zunächst nur eine minimale, aber unmissverständliche Differenz vermitteln: Der Zustand ist nicht mehr derselbe.
+
+- Keine sofortige räumliche Ausdehnung.
+- Keine materielle Form.
+- Keine sichtbare Energiequelle.
+- Keine erklärende Beschriftung.
+- Kein Spielerinput als Auslöser.
+
+Die Inszenierung kann mit einem sehr subtilen visuellen Übergang arbeiten. Ob dieser als Helligkeitsänderung, Kontrast, Form oder andere Darstellungsform umgesetzt wird, bleibt Teil des Visual-Designs.
+
+**Audio:** Ein erster akustischer Eindruck kann hier oder bei THE FIRST ECHO beginnen. Er ist eine Wahrnehmungsübersetzung für den Spieler und darf nicht behaupten, dass bereits Schall oder ein Medium existiert.
+
+### Phase 3 – THE FIRST EXISTENCE: Das erste Vorhandensein
+
+**Ziel:** Etwas zeigen, ohne zu verraten, was es ist.
+
+Die erste Existenz wird wahrnehmbar. Ihre konkrete Natur bleibt unbestimmt.
+
+Die visuelle Sprache bleibt abstrakt und zurückhaltend. Es gibt keine vertrauten Objekte, keine Sterne und keine Materieformen, die eine bereits bekannte Kosmologie suggerieren.
+
+Der Spieler soll erkennen: Es ist nicht mehr nichts. Er soll aber nicht glauben, bereits zu wissen, was dieses Etwas ist.
+
+- Keine Ressourcenbezeichnung.
+- Keine Zahlenwerte.
+- Keine voreilige Klassifizierung.
+- Keine Schöpfungsanimation, die eine bewusste Hand oder einen Verursacher suggeriert.
+- Keine Kamera, die eine räumliche Position als ontologische Tatsache festlegt.
+
+**Audio:** Eine erste Klangfarbe oder ein sehr zurückhaltender Klang kann die Wahrnehmbarkeit unterstützen. Klangfarbe, Lautstärke und räumliche Wirkung sind zunächst audiovisuelle Gestaltungsmittel.
+
+### Phase 4 – THE FIRST ECHO: Die erste unterscheidbare Veränderung
+
+**Ziel:** Den ersten Unterschied innerhalb der Existenz erfahrbar machen.
+
+Innerhalb der ersten Existenz wird eine Veränderung erkennbar. Sie ist THE FIRST ECHO.
+
+Das Echo ist nicht zwingend ein Objekt, das sich durch einen Raum bewegt. Die Darstellung kann eine Veränderung, eine Manifestation, eine Verformung oder eine andere abstrakte Differenz zeigen.
+
+Der entscheidende Punkt ist nicht die konkrete Form, sondern die Unterscheidbarkeit gegenüber dem vorherigen Zustand.
+
+- Das Echo erhält zunächst keine vollständige technische Klassifizierung.
+- Es wird nicht automatisch als Frequenz oder Ressource behandelt.
+- Seine Identität bleibt von späteren Eigenschaften getrennt.
+- Die Darstellung soll nicht mit einer Belohnungsanimation verwechselt werden.
+
+**Audio:** Das Klangbild kann erstmals eine erkennbare Veränderung enthalten. Ein einzelner Klang ist noch keine Frequenz. Eine Wiederholung darf nicht nur deshalb angenommen werden, weil ein Soundeffekt mehrfach abgespielt wird.
+
+### Phase 5 – Wahrnehmung und erste Beobachtung
+
+**Ziel:** Den Spieler von der reinen Betrachtung zur bewussten Beobachtung führen.
+
+Nachdem THE FIRST ECHO erkennbar ist, beginnt der Spieler, Unterschiede wahrzunehmen. Die erste sinnvolle Spielerhandlung sollte keine Schöpfung sein, sondern eine Form der Aufmerksamkeit.
+
+Mögliche Interaktion:
+
+- Den Fokus auf die Manifestation richten.
+- Sie auswählen oder näher untersuchen.
+- Eine beobachtete Veränderung erneut betrachten.
+- Zwischen bekannten und noch unbekannten Eigenschaften unterscheiden.
+
+Die konkrete Bedienung kann über Maus, Controller oder andere unterstützte Eingaben erfolgen. Sie wird nicht durch ein aufdringliches Popup erklärt. Ein dezenter visueller Fokus, eine subtile Hervorhebung oder eine kontextbezogene Reaktion kann die Entdeckung unterstützen.
+
+**Erste UI:** Falls eine Informationsdarstellung erscheint, zeigt sie nur das, was tatsächlich bekannt ist. Ein neutraler Zustand wie „unbekannt“ oder „noch nicht untersucht“ ist besser als erfundene Zahlenwerte.
+
+Der Spieler soll lernen: Beobachten ist eine Handlung mit Bedeutung. Es ist nicht bloß das Warten auf die nächste Animation.
+
+### Phase 6 – Erste Eigenschaften und Muster
+
+**Ziel:** Erkenntnis ermöglichen, ohne ein Daten-Dashboard einzuführen.
+
+Mit weiteren beobachtbaren Veränderungen können erste Eigenschaften erkennbar werden. Das Spiel darf diese Informationen schrittweise offenlegen.
+
+Eine Frequenz wird erst dann eingeführt, wenn ein wiederkehrendes oder periodisch beschreibbares Muster tatsächlich vorliegt.
+
+Daraus folgen verbindliche Regeln:
+
+- Nicht jedes Echo besitzt automatisch von Beginn an ein Frequenzprofil.
+- Eine einzelne Veränderung ist noch keine Frequenz.
+- Eine visuelle Wiederholung, die nur aus einer geskripteten Animation stammt, ist kein Beleg für ein Simulationsmuster.
+- Amplitude, Phase, Spektrum und Stabilität werden nur dann als Eigenschaften angeboten, wenn das zugrunde liegende Modell sie sinnvoll definiert.
+- Unbekannte Eigenschaften bleiben unbekannt.
+
+Die Darstellung darf die Entdeckung visuell und akustisch unterstützen. Exakte Werte sind zu diesem Zeitpunkt nicht erforderlich.
+
+### Phase 7 – Erste Einflussnahme
+
+**Ziel:** Den Übergang von Beobachtung zu bewusster Einflussnahme vermitteln.
+
+Erst nachdem der Spieler etwas beobachten und zumindest in Grundzügen verstehen konnte, wird eine erste Einflussmöglichkeit angeboten.
+
+Die erste Einflussnahme sollte nicht darin bestehen, THE FIRST EXISTENCE oder THE FIRST ECHO nachträglich zu erschaffen. Sie bezieht sich auf einen bereits vorhandenen Zustand oder auf eine Bedingung, die der Spieler verändern kann.
+
+Mögliche Formen, abhängig von den später festgelegten Systemregeln:
+
+- Eine vorhandene Manifestation vorsichtig beeinflussen.
+- Eine bereits erkennbare Eigenschaft variieren.
+- Eine Bedingung verändern, unter der ein Prozess abläuft.
+- Einen Einfluss verstärken, abschwächen oder aussetzen.
+- Eine Veränderung auslösen, deren Ergebnis anschließend beobachtet werden kann.
+
+Die konkrete erste Aktion ist noch nicht endgültig festgelegt. Sie muss aus dem tatsächlichen Simulationsmodell hervorgehen und darf keine Eigenschaft voraussetzen, die zu diesem Zeitpunkt noch nicht existiert.
+
+**Feedback:** Das Spiel zeigt eine erkennbare Reaktion, aber keine Erfolgsmeldung im Stil eines Tutorials. Der Spieler soll Ursache und Wirkung beobachten können.
+
+### Phase 8 – Wechselwirkungen entdecken
+
+**Ziel:** Zeigen, dass Beziehungen wichtiger sind als isolierte Einzelaktionen.
+
+Weitere Manifestationen oder Elemente können entstehen, sofern die Simulationsbedingungen dies ermöglichen. Sie müssen nicht durch einen festen Questschritt oder eine identische Spieleraktion erzeugt werden.
+
+Sobald geeignete Elemente vorhanden sind, kann der Spieler ihre Beziehungen untersuchen.
+
+Mögliche Einflussgrößen können später Abstand, Ausrichtung, Intensität, Frequenzprofil, Phase, Stabilität und Umgebungsbedingungen umfassen. Diese Größen sind nicht alle von Beginn an vorhanden oder sichtbar.
+
+**Resonanz:** Eine Resonanz entsteht nur, wenn die erforderlichen frequenztragenden Elemente und geeigneten Wechselwirkungsbedingungen tatsächlich bestehen. Sie ist keine automatische Folge davon, dass zwei Echos gleichzeitig existieren.
+
+Die erste Resonanz soll als nachvollziehbare Beziehung erfahrbar werden, nicht als zufälliger Freischaltmoment.
+
+### Phase 9 – Autonomie und der Übergang zu THE AWAKENING
+
+**Ziel:** Den Moment erlebbar machen, in dem das Universum eigene Dynamik entwickelt.
+
+Ein besonders wichtiger Moment entsteht, wenn ein Prozess ohne direkte Eingabe des Spielers weiterwirkt oder auf seine Umgebung reagiert.
+
+Das kann beispielsweise ein fortbestehendes Muster, eine autonome Veränderung oder eine Wechselwirkung sein, die sich aus den vorhandenen Bedingungen ergibt.
+
+Ein erstes Phänomen kann daraus hervorgehen, muss aber nicht innerhalb einer festen Zeit oder Reihenfolge auftreten.
+
+**THE AWAKENING** beginnt qualitativ dann, wenn aus einzelnen Manifestationen und möglichen Wechselwirkungen eine erkennbare, eigenständige Dynamik hervorgeht. Es ist kein Timer-Ablauf und keine starre Checkliste.
+
+Der Übergang soll durch die Welt selbst vermittelt werden. Keine große Quest-Abschlussmeldung und kein erzwungener Szenenwechsel sind erforderlich.
 
 ---
 
-## 5. Vom einzelnen Echo zur Wechselwirkung
+## 4. Zeitgestaltung und Spieltempo
 
-Ein einzelnes Echo zeigt, dass Schöpfung möglich ist. Erst mehrere Echos eröffnen die Möglichkeit, Wechselwirkungen zu entdecken.
+Die erste Spielerfahrung soll in den ersten 10–15 Minuten eine klare emotionale und spielerische Entwicklung ermöglichen. Diese Zeitspanne ist ein Playtesting-Ziel, keine verbindliche Abfolge mit festen Zeitmarken.
 
-### 5.1 Ein zweites Echo
+### 4.1 Dramaturgische Orientierung
 
-**Arbeitsvorschlag:** Der nächste erkennbare Entwicklungsschritt besteht darin, ein weiteres Echo zu erschaffen.
+| Abschnitt | Grobe Orientierung | Schwerpunkt |
+|---|---:|---|
+| Eintritt und THE SILENCE | ca. 0–1 Minute | Irritation, Abwesenheit |
+| THE FIRST DISTURBANCE | ca. 1–2 Minuten | Erste Differenz |
+| THE FIRST EXISTENCE | ca. 2–3 Minuten | Erstes Vorhandensein |
+| THE FIRST ECHO | ca. 3–4 Minuten | Erste erkennbare Veränderung |
+| Beobachtung und Entdeckung | ca. 4–7 Minuten | Aufmerksamkeit und Erkenntnis |
+| Erste Einflussnahme | ca. 6–10 Minuten | Ursache und Wirkung |
+| Weitere Entwicklung | variabel | Wechselwirkungen und mögliche Autonomie |
 
-Das zweite Echo muss nicht dieselben Eigenschaften wie das erste besitzen.
+Die Zeitfenster überlappen bewusst. Ein Spieler kann länger beobachten oder früher experimentieren. Die Inszenierung darf ihn nicht für Neugier bestrafen.
 
-Es kann:
+### 4.2 Kein künstlicher Stillstand
 
-- Ein ähnliches Frequenzprofil aufweisen.
-- Eine abweichende Frequenz besitzen.
-- Eine andere Amplitude oder Phase zeigen.
-- Unter leicht veränderten Bedingungen entstehen.
+- Das Spiel soll keine lange Leere erzeugen, nur um geheimnisvoll zu wirken.
+- Die erste Existenz darf nicht von einem versteckten Countdown abhängen, der keinen spielerischen Sinn besitzt.
+- Die erste Spielerinteraktion darf nicht als künstliche Pflichtaufgabe erscheinen.
+- Der Spieler soll jederzeit erkennen können, dass die Erfahrung bewusst gestaltet ist und nicht technisch festhängt.
+- Optionale Hinweise dürfen Orientierung geben, ohne eine Aufgabenliste zu erzeugen.
 
-Die Unterschiede sollen aus nachvollziehbaren Regeln hervorgehen. Zufall kann Variation erzeugen, darf aber nicht willkürlich und undurchschaubar wirken.
+### 4.3 Unterschiedliche Spielweisen
 
-### 5.2 Räumliche Beziehung
+Der Einstieg muss sowohl aktive als auch beobachtende Spieler unterstützen.
 
-Sobald mindestens zwei Echos existieren, wird ihre räumliche Beziehung relevant.
-
-Mögliche Einflussgrößen:
-
-- Abstand.
-- Ausrichtung.
-- Frequenzkompatibilität.
-- Amplitude.
-- Phase.
-- Stabilität.
-- Weitere Umgebungsbedingungen, sobald diese existieren.
-
-Der Spieler soll durch Positionierung und Beobachtung erkennen, dass nicht nur die Existenz der Echos, sondern auch ihre Beziehung zueinander Bedeutung besitzt.
-
-### 5.3 Erste Resonanz
-
-Wenn die Bedingungen geeignet sind, beginnen die Echos miteinander zu interagieren.
-
-Die erste Resonanz ist ein zentraler Meilenstein der Anfangsphase.
-
-Sie soll nicht einfach durch eine Meldung freigeschaltet werden. Der Spieler soll die Wechselwirkung in der Welt beobachten können.
-
-Mögliche visuelle Hinweise:
-
-- Wellen überlagern sich.
-- Zwischen den Echos entsteht eine sichtbare Verbindung oder ein gemeinsames Schwingungsmuster.
-- Lichtimpulse beginnen sich zeitlich aufeinander abzustimmen.
-- Die Umgebung reagiert auf die entstehende Wechselwirkung.
-- Das Klangbild verändert sich und erhält eine erkennbare Harmonie oder Dissonanz.
-
-Die genaue visuelle Umsetzung wird später im Visual-Design-Konzept ausgearbeitet.
-
-### 5.4 Resonanz ist nicht immer positiv
-
-Die erste Resonanz soll zunächst eine verständliche und gut beobachtbare Wechselwirkung vermitteln.
-
-Langfristig darf Resonanz jedoch unterschiedliche Ergebnisse erzeugen:
-
-- Verstärkung.
-- Abschwächung.
-- Stabilisierung.
-- Veränderung von Frequenzprofilen.
-- Energieübertragung.
-- Instabilität.
-- Neue Phänomene.
-
-Nicht jede Kombination muss erfolgreich sein. Fehlversuche sollen Erkenntnisse liefern und nicht automatisch wertvolle Schöpfungen zerstören.
+- Aktive Spieler dürfen früh Zusammenhänge untersuchen und verfügbare Bedingungen beeinflussen.
+- Beobachtende Spieler dürfen länger betrachten und Veränderungen verfolgen.
+- Unterstützte Spieler können dezente kontextbezogene Hinweise erhalten.
+- Keine dieser Spielweisen darf als einzig richtige behandelt werden.
 
 ---
 
-## 6. Die erste emergente Entwicklung
+## 5. Die Rolle des Spielers
 
-Die erste Resonanz zeigt, dass das Universum mehr ist als die Summe einzelner Echos.
+### 5.1 Keine Ursache des Ursprungs
 
-Aus mehreren Elementen und ihren Wechselwirkungen kann ein neuer Zustand entstehen.
+Der Spieler ist weder Schöpfer von THE FIRST EXISTENCE noch Auslöser von THE FIRST ECHO.
 
-### 6.1 Resonanzmuster
+Seine Anwesenheit wird nicht erklärt. Das Spiel muss nicht festlegen, ob der Spieler innerhalb der Welt eine räumliche oder körperliche Existenz besitzt.
 
-**Arbeitsvorschlag:** Eine ausreichend stabile oder ausgeprägte Wechselwirkung kann ein erstes Resonanzmuster hervorbringen.
+### 5.2 Observer und Resonator
 
-Dieses Muster ist zunächst kein neues Gebäude und keine klassische Produktionsstation. Es ist ein dynamischer Zustand beziehungsweise ein beginnendes Phänomen.
+Die Rolle des Spielers entwickelt sich aus zwei grundlegenden Fähigkeiten:
 
-Es kann:
+- **Observer:** wahrnehmen, untersuchen, vergleichen, Zusammenhänge entdecken.
+- **Resonator:** Bedingungen beeinflussen und Wechselwirkungen gezielt verändern, soweit die vorhandenen Regeln dies erlauben.
 
-- Die beteiligten Echos beeinflussen.
-- Eine eigene Schwingungsstruktur entwickeln.
-- Weitere Wechselwirkungen begünstigen.
-- Energie freisetzen oder binden.
-- Unter geeigneten Bedingungen bestehen bleiben.
+Der Spieler ist nicht allmächtig. Er kann Entwicklungen anstoßen, begünstigen, hemmen oder umlenken, aber nicht jede autonome Entwicklung direkt kontrollieren.
 
-Ob das erste Resonanzmuster bereits als eigenständiges Phänomen klassifiziert wird oder zunächst ein Prozesszustand bleibt, ist im Systemmodell weiter zu präzisieren.
+### 5.3 Keine erzwungene Avatar-Einführung
 
-### 6.2 Erste Energie
+Ein sichtbarer Avatar ist für den Einstieg nicht erforderlich. Die Spielerpräsenz kann zunächst ausschließlich durch Wahrnehmung und Interaktion vermittelt werden.
 
-Aus geeigneten Resonanzprozessen kann erstmals nutzbare Energie hervorgehen.
-
-Die Energie soll nicht als beliebiger Bonus erscheinen, sondern als nachvollziehbares Ergebnis eines Prozesses.
-
-Der Spieler soll erkennen:
-
-- Welche Wechselwirkung Energie hervorgebracht hat.
-- Ob Energie kontinuierlich entsteht oder nur einmalig freigesetzt wurde.
-- Welche Bedingungen die Entstehung beeinflussen.
-- Ob die Energie gespeichert, übertragen oder für weitere Prozesse genutzt werden kann.
-
-**Offen:** Die erste Energiegewinnung und ihre genaue Beziehung zu Resonanz müssen mathematisch und spielmechanisch spezifiziert werden.
-
-### 6.3 Erste autonome Reaktion
-
-Ein besonders wichtiger Moment entsteht, wenn das Universum erstmals ohne direkte Eingabe des Spielers reagiert.
-
-Beispiele:
-
-- Ein Resonanzmuster verändert sich eigenständig.
-- Ein Echo passt seine Schwingung an eine Wechselwirkung an.
-- Ein stabiler Prozess setzt sich fort.
-- Ein Phänomen reagiert auf seine Umgebung.
-
-Diese Reaktion muss aus den definierten Simulationsregeln hervorgehen.
-
-Der Spieler soll erkennen, dass seine Schöpfung nicht nur existiert, sondern beginnt, eigene Dynamik zu entwickeln.
+Kamera und Fokus sind Bedienwerkzeuge. Sie dürfen nicht als Beweis für einen innerhalb von THE SILENCE existierenden Beobachterkörper interpretiert werden.
 
 ---
 
-## 7. Der Spieler und die ersten Werkzeuge
+## 6. Visuelle Dramaturgie
 
-Die erste Spielphase führt die schöpferischen Interaktionsmöglichkeiten schrittweise ein.
+Die visuelle Entwicklung folgt der tatsächlichen Erkenntnis des Spielers. Sie darf keine physikalischen Eigenschaften behaupten, die im Systemmodell noch nicht existieren.
 
-### 7.1 Creator's Presence
+### 6.1 Von Abwesenheit zu Unterscheidbarkeit
 
-Die schöpferische Präsenz wird durch direkte Interaktion mit dem 3D-Raum vermittelt.
+- THE SILENCE: vollständige visuelle Zurückhaltung.
+- THE FIRST DISTURBANCE: minimale Differenz gegenüber dem vorherigen Zustand.
+- THE FIRST EXISTENCE: eine abstrakte, noch nicht klassifizierte Manifestation.
+- THE FIRST ECHO: eine erkennbare Veränderung oder Ausprägung.
+- Erste Beobachtung: Details werden nur bei Bedarf und durch Fokus deutlicher.
+- Erste Muster: Wiederholungen und Beziehungen werden sichtbar, wenn sie tatsächlich vorliegen.
+- Resonanz: Wechselwirkungen erhalten eine eigene visuelle Sprache, sobald Resonanzbedingungen bestehen.
+- Autonomie: Veränderungen geschehen auch ohne direkte Eingabe des Spielers.
 
-Erste mögliche Aktionen:
+### 6.2 Keine voreilige Kosmologie
 
-- Erschaffen.
-- Auswählen und untersuchen.
-- Positionieren.
-- Beeinflussen.
-- Wechselwirkungen beobachten.
+In der frühen Phase sind Sterne, Planeten, Galaxien, Nebel, Kristalle und vertraute Materieformen zu vermeiden, solange ihre Grundlagen noch nicht entstanden sind.
 
-Ein dauerhaft sichtbarer Avatar ist nicht erforderlich.
+Abstrakte Formen sind erlaubt, dürfen aber nicht ungewollt als fertige physikalische Objekte gelesen werden.
 
-### 7.2 Universal Interface
+### 6.3 Visuelle Zurückhaltung
 
-Die Benutzeroberfläche bleibt zu Beginn zurückhaltend.
+Jeder neue Effekt muss eine erkennbare Bedeutung besitzen. Partikel, Leuchten, Wellen und volumetrische Effekte dürfen nicht bloß dekorativ eingesetzt werden.
 
-Sie wird kontextabhängig erweitert, sobald neue Möglichkeiten entstehen.
-
-Mögliche frühe Elemente:
-
-- Eine dezente Anzeige verfügbarer Echo-Ressourcen.
-- Kontextinformationen zum ausgewählten Echo.
-- Eine einfache Schöpfungsaktion.
-- Hinweise auf beobachtete Wechselwirkungen.
-- Eine kompakte Anzeige neu entdeckter Eigenschaften.
-
-Die vollständigen Bereiche für Frequenzen, Gesetze, Evolution, Entdeckungen und Universumsverwaltung müssen noch nicht zu Beginn sichtbar sein.
-
-### 7.3 Lernen durch Beobachtung
-
-Das Spiel erklärt neue Zusammenhänge vorzugsweise durch kurze, kontextbezogene Hinweise.
-
-Beispiel:
-
-Wenn zwei Echos erstmals eine erkennbare Wechselwirkung eingehen, kann ein dezenter Hinweis auf die entstehende Resonanz erscheinen.
-
-Der Spieler soll anschließend selbst beobachten und experimentieren können.
-
-Ein ausführliches Glossar oder ein Nachschlagewerk kann später verfügbar sein. Es darf den Spielfluss in der Anfangsphase nicht dominieren.
+Die Welt soll nicht möglichst schnell spektakulär werden. Sie soll schrittweise verständlicher und interessanter werden.
 
 ---
 
-## 8. Fortschritt der ersten Entwicklungsphase
+## 7. Akustische Dramaturgie
 
-The Silence soll eine erkennbare Entwicklung besitzen, ohne zu einer linearen Aufgabenliste zu werden.
+Sound ist ein wesentlicher Teil der Identität von ECHOES. Er soll die Entwicklung des Universums begleiten, ohne ontologische Aussagen vorwegzunehmen.
 
-### 8.1 Mögliche Entwicklungsschritte
+### 7.1 Stille
 
-Die folgende Reihenfolge ist ein vorgeschlagenes Einstiegsszenario:
+Zu Beginn gibt es keine komponierte Musik und keine künstliche kosmische Geräuschkulisse. Die Stille ist bewusst und nicht mit einem tiefen Dauerton oder Rauschen zu füllen.
 
-1. **THE SILENCE:** Der metaphysische Ursprung wird als Prolog vermittelt; es existiert noch keine simulierbare Welt.
-2. **THE FIRST DISTURBANCE:** Die erste Existenz entsteht spontan und ohne bekannten Auslöser.
-3. **THE FIRST EXISTENCE:** Etwas ist vorhanden, dessen Natur zunächst unbekannt bleibt.
-4. **THE FIRST ECHO:** Die erste unterscheidbare Veränderung beziehungsweise Manifestation wird erkennbar.
-5. **Erkenntnis:** Der Spieler entdeckt erste Eigenschaften und Verhaltensweisen des Echos.
-6. **Weitere Manifestationen:** Neue Echos oder verwandte Erscheinungen können unter geeigneten Bedingungen entstehen.
-7. **Wechselwirkung:** Mehrere Echos treten in Beziehung.
-8. **Resonanz:** Eine erste Wechselwirkung wird als Resonanz erkennbar.
-9. **Autonomie:** Ein Prozess reagiert erstmals ohne direkte Eingabe des Spielers.
+### 7.2 Erste akustische Wahrnehmung
 
-Diese Schritte beschreiben eine mögliche Dramaturgie. Sie sollen nicht zwingend als starre Questfolge umgesetzt werden.
+Mit THE FIRST DISTURBANCE oder THE FIRST ECHO kann erstmals ein akustischer Eindruck auftreten.
 
-### 8.2 Freies Experimentieren
+Dieser Klang ist eine Übersetzung für die Wahrnehmung des Spielers. Er beweist nicht, dass im ursprünglichen Zustand Schall oder ein Medium existiert.
 
-Der Spieler darf von der vorgeschlagenen Reihenfolge abweichen, sofern die vorhandenen Mechaniken dies ermöglichen.
+### 7.3 Klang als Informationssprache
 
-Beispiele:
+Wenn später wiederkehrende Muster und Frequenzen tatsächlich entstehen, kann Audio diese Eigenschaften widerspiegeln.
 
-- Mehrere Echos erschaffen, bevor er eines genauer untersucht.
-- Echos an unterschiedlichen Positionen platzieren.
-- Frequenzprofile gezielt verändern, sobald diese Aktion verfügbar ist.
-- Ungewöhnliche Kombinationen ausprobieren.
-- Eine Resonanz bewusst vermeiden oder destabilisieren.
+- Einzelne Ereignisse können eigene Klangsignaturen erhalten.
+- Wiederkehrende Muster können rhythmisch erkennbar werden.
+- Wechselwirkungen können sich als Überlagerung, Harmonie oder Dissonanz ausdrücken.
+- Resonanz kann das Klangbild verändern, sofern die zugrunde liegenden Bedingungen dies rechtfertigen.
+- Autonome Prozesse können das Klangbild auch ohne Spielerinput weiterentwickeln.
 
-Das Spiel darf alternative Wege nicht als Fehler behandeln.
+Nicht jede Frequenz muss hörbar sein. Nicht jeder Klang muss eine Frequenz repräsentieren.
 
-### 8.3 Fortschritt und Schutz
+### 7.4 Musik entsteht aus dem Universum
 
-Die erste Phase soll zum Experimentieren einladen.
-
-Daher gelten folgende Regeln:
-
-- Ein misslungenes Experiment darf nicht ohne klare Vorwarnung das gesamte Universum zurücksetzen.
-- Frühe Ressourcen dürfen nicht durch unverständliche Prozesse verschwinden.
-- Instabilität muss visuell und verständlich erkennbar sein.
-- Der Spieler muss kritische Prozesse beeinflussen oder unterbrechen können, sobald dies spielmechanisch relevant wird.
-- Fehler sollen möglichst Erkenntnisse und neue Entscheidungen erzeugen.
+Langfristig soll die Klanglandschaft möglichst dynamisch aus dem Simulationszustand abgeleitet werden. Eine feste musikalische Dramaturgie darf den Einstieg unterstützen, aber nicht den Eindruck erwecken, das Universum entwickle sich nur entlang eines geskripteten Soundtracks.
 
 ---
 
-## 9. Übergang zu THE AWAKENING
+## 8. Benutzeroberfläche und Informationsvermittlung
 
-THE AWAKENING beginnt nicht nach einer festen Spielzeit und ist nicht das Ende einer simulierbaren Epoche namens THE SILENCE. Es bezeichnet den Zustand, in dem aus der ersten Existenz erkennbare, wiederkehrende und miteinander wechselwirkende Prozesse hervorgehen.
+### 8.1 Keine UI in THE SILENCE
 
-### 9.1 Inhaltliche Bedeutung
+Während THE SILENCE und des ersten Übergangs soll keine gewöhnliche Spieloberfläche sichtbar sein.
 
-Das Universum hat begonnen, eigene Dynamik zu entwickeln. Echos und ihre Eigenschaften sind nicht mehr nur isolierte Manifestationen. Es entstehen Muster, Resonanzbeziehungen und erste autonome Prozesse.
+Das umfasst insbesondere:
 
-### 9.2 Mögliche Übergangsbedingungen
+- Ressourcenanzeigen;
+- Inventare;
+- Menüs;
+- Questlisten;
+- Tooltips;
+- technische Statuswerte;
+- dauerhaft sichtbare Aktionsleisten.
 
-Der Übergang kann qualitativ anhand mehrerer Entwicklungen erkannt werden:
+### 8.2 Kontext statt Dauer-Dashboard
 
-- THE FIRST EXISTENCE ist vorhanden.
-- Mindestens ein Echo beziehungsweise eine unterscheidbare Manifestation wurde erkannt.
-- Mehrere Manifestationen können miteinander wechselwirken.
-- Eine erste Resonanzbeziehung ist entstanden.
-- Ein wiederkehrender oder stabiler Prozess wurde beobachtet.
-- Das Universum hat eine eigenständige Reaktion gezeigt.
+Erst wenn der Spieler etwas untersuchen kann, darf eine zurückhaltende kontextbezogene Informationsdarstellung erscheinen.
 
-Diese Bedingungen sind keine starre Quest-Checkliste. Der Übergang soll aus der tatsächlichen Entwicklung des Universums hervorgehen.
+Sie zeigt nur bekannte oder tatsächlich beobachtete Informationen. Unbekannte Werte werden nicht durch Schätzungen oder Platzhalter ersetzt.
 
-### 9.3 Inszenierung des Übergangs
+### 8.3 Lernen ohne Aufgabenliste
 
-Der Übergang wird durch eine sichtbare Veränderung der Welt vermittelt. Das Universum zeigt, dass es nicht länger nur aus einzelnen Manifestationen besteht, sondern zusammenhängende Prozesse hervorbringt.
+Hinweise sollen aus dem Kontext entstehen. Sie können eine neu verfügbare Interaktion subtil erkennbar machen, dürfen aber nicht den Eindruck eines klassischen Tutorials erzeugen.
 
-### 9.4 Kontinuität
-
-Der Übergang zu THE AWAKENING ersetzt keine bisherigen Schöpfungen. Alle Echos, Resonanzen, Phänomene und Ressourcen bleiben Teil desselben Universums und behalten ihre Bedeutung.
-
----
-
-## 10. Akustische und visuelle Dramaturgie
-
-The Silence ist besonders stark von seiner Atmosphäre abhängig.
-
-### 10.1 Audio
-
-Die Klanggestaltung kann die Entwicklung des Universums unmittelbar vermitteln.
-
-Mögliche Entwicklung:
-
-- **Leere:** Nahezu vollständige Stille.
-- **Erster Impuls:** Ein einzelner, klarer und räumlich wirkender Klang.
-- **Erstes Echo:** Eine subtile, wiedererkennbare Schwingung.
-- **Mehrere Echos:** Unterschiedliche Klangfarben und Rhythmen.
-- **Resonanz:** Überlagerung und hörbare Wechselwirkung.
-- **Erste Energie:** Eine zusätzliche Klangdimension oder ein wachsender Grundton.
-- **Autonomie:** Das Klangbild verändert sich auch ohne direkte Eingabe des Spielers.
-
-Audio muss dynamisch aus dem Simulationszustand abgeleitet werden können. Es darf nicht nur eine feste Abfolge geskripteter Sounds sein.
-
-### 10.2 Visuelle Entwicklung
-
-Die visuelle Entwicklung folgt dem Entstehen von Existenz:
-
-- Zunächst kaum wahrnehmbare Impulse.
-- Einzelne Echos mit individuellen Schwingungsmustern.
-- Sichtbare Beziehungen zwischen Echos.
-- Resonanzfelder und dynamische Muster.
-- Erste Energieerscheinungen.
-- Größere räumliche Reaktionen.
-
-Die Welt darf dabei nicht zu schnell mit Effekten gefüllt werden. Jeder neue visuelle Schritt soll eine erkennbare Bedeutung besitzen.
-
-### 10.3 Kamera
-
-Die Kamera bleibt ein freies Werkzeug des Spielers.
-
-- Freie Rotation.
-- Freies Bewegen.
-- Zoom in und aus.
-- Keine dauerhafte Bindung an ein Objekt.
-- Ereignisfokus nur kurz und abbrechbar.
-- Nach einer automatischen Fokussierung wird die vorherige Kameraposition wiederhergestellt, sofern der Spieler nicht selbst eingegriffen hat.
-
-Die erste Schöpfung soll aus jeder sinnvollen Kameraperspektive verständlich bleiben.
+Das Spiel soll nicht jeden Schritt kommentieren. Stille, Beobachtung und selbstständige Erkenntnis sind ausdrücklich Teil des Gameplays.
 
 ---
 
-## 11. Informationsvermittlung und Benutzeroberfläche
+## 9. Schutz der ersten Spielerfahrung
 
-Die UI wird mit der Komplexität des Universums erweitert, nicht umgekehrt.
+Die ersten Minuten sind besonders empfindlich. Fehlbedienungen oder unverständliche Systemreaktionen dürfen nicht den Eindruck erzeugen, der Spieler habe den Ursprung beschädigt.
 
-### 11.1 Zu Beginn sichtbar
-
-Vorgeschlagen:
-
-- Dezente Anzeige des verfügbaren Echo-Bestands, sobald dieser spielmechanisch relevant ist.
-- Kontextaktion zum Erschaffen eines Echos.
-- Auswahl- und Untersuchungsfeedback.
-- Kurze Hinweise bei neuen Entdeckungen.
-
-### 11.2 Später eingeblendete Informationen
-
-Mit dem Entstehen neuer Systeme können weitere Informationen verfügbar werden:
-
-- Frequenzprofile.
-- Resonanzbeziehungen.
-- Prozesszustände.
-- Energiefluss und Energieverfügbarkeit.
-- Aktive und ruhende Phänomene.
-- Entdeckungen und bekannte Wechselwirkungen.
-
-### 11.3 Keine Informationsüberlastung
-
-- Nicht jede interne Simulationsgröße wird angezeigt.
-- Unbekannte Eigenschaften werden nicht mit technischen Zahlen überladen.
-- Detaillierte Informationen sind auf Nachfrage erreichbar.
-- Die 3D-Welt bleibt der primäre Informationsraum.
-- Die UI ergänzt die Welt und ersetzt sie nicht.
+- THE FIRST EXISTENCE und THE FIRST ECHO dürfen nicht durch einen Fehlklick gelöscht werden.
+- Die erste Einflussnahme muss reversibel oder in ihren Konsequenzen verständlich sein.
+- Kritische Instabilitäten müssen rechtzeitig erkennbar werden.
+- Das Spiel soll Experimente ermöglichen, ohne frühe Fehler unverhältnismäßig zu bestrafen.
+- Autonome Entwicklungen müssen nachvollziehbar bleiben.
+- Der Spieler muss nicht jede Entwicklung kontrollieren, aber er soll verstehen können, was geschehen ist und warum.
 
 ---
 
-## 12. Technische und fachliche Abgrenzung
+## 10. Übergang zu THE AWAKENING
 
-Dieses Dokument beschreibt die Spielerfahrung und die fachlichen Anforderungen der ersten Epoche. Es ist keine Implementierungsspezifikation.
+THE AWAKENING ist keine Belohnung für das Abschließen eines Tutorials. Es beschreibt einen qualitativen Zustand des Universums.
 
-### 12.1 Aus dem Systemmodell zu übernehmen
+Der Übergang wird relevant, wenn eigenständige Dynamik erkennbar wird: Prozesse bestehen fort, beeinflussen sich gegenseitig oder reagieren ohne direkte Spieleraktion auf ihre Bedingungen.
 
-- Echo und Frequenz bleiben getrennte Konzepte.
-- Frequenz ist zunächst eine Eigenschaft, keine gewöhnliche Ressource.
-- Resonanz ist eine Wechselwirkung und nicht grundsätzlich positiv.
-- Prozesse besitzen nachvollziehbare Voraussetzungen und Ergebnisse.
-- Phänomene sind Manifestationen und keine Gebäude.
-- Ressourcenidentitäten entstehen nur bei spielmechanischer Relevanz.
-- Autonome Entwicklungen müssen regelbasiert und nachvollziehbar sein.
+Mögliche Anzeichen sind:
 
-### 12.2 Für die spätere technische Spezifikation
+- wiederkehrende Muster;
+- anhaltende Wechselwirkungen;
+- stabile oder sich verändernde Resonanzbeziehungen;
+- eigenständige Prozesse;
+- erste Phänomene, sofern deren Entstehungsbedingungen erfüllt sind;
+- erkennbare Rückkopplungen innerhalb des Universums.
 
-- Datenstruktur und Identität eines Echos.
-- Mathematische Darstellung eines Frequenzprofils.
-- Berechnung von Resonanz und Frequenzkompatibilität.
-- Räumliche Reichweite und Einfluss von Echos.
-- Bedingungen für Resonanzmuster.
-- Energieentstehung und Energiebilanz.
-- Simulationszeit und Aktualisierungsintervalle.
-- Speicherung und Wiederherstellung des Anfangszustands.
-- Ereignisse und Rückmeldungen zwischen Simulation, Audio, Rendering und UI.
+Keines dieser Merkmale darf isoliert als universelle Pflichtbedingung gelten. Der Übergang hängt von der tatsächlichen Entwicklung ab.
 
-Keine konkreten Formeln, Grenzwerte oder technischen APIs werden durch dieses Dokument vorweggenommen.
+Alle bestehenden Manifestationen, Entdeckungen und Prozesse bleiben erhalten. THE AWAKENING setzt die Entwicklung fort und ersetzt nichts.
 
 ---
 
-## 13. Abnahmekriterien für die erste spielbare Erfahrung
+## 11. Abnahmekriterien für den Einstieg
 
-Die erste Epoche ist als spielbare Grundlage erst dann überzeugend, wenn mindestens folgende Erfahrungen möglich sind:
+Der Einstieg gilt konzeptionell als gelungen, wenn folgende Erfahrungen möglich sind:
 
-1. Der Ursprung THE SILENCE wird als Prolog vermittelt, ohne ihn als simulierbaren Raum auszugeben.
-2. THE FIRST EXISTENCE entsteht spontan und ohne Spielerhandlung.
-3. THE FIRST ECHO manifestiert sich als erste erkennbare Veränderung.
-4. Der Spieler erhält erst nach dem Auftreten der Existenz sinnvolle Beobachtungs- und Einflussmöglichkeiten.
-4. Das Echo besitzt ein individuelles, beobachtbares Eigenschaftsprofil.
-5. Ein weiteres Echo kann entstehen.
-6. Die Beziehung zwischen mehreren Echos ist räumlich und visuell nachvollziehbar.
-7. Eine Resonanzwechselwirkung kann unter geeigneten Bedingungen entstehen.
-8. Der Spieler kann erkennen, dass Resonanz unterschiedliche Auswirkungen haben kann.
-9. Ein erster Prozess kann nachvollziehbar nutzbare Energie hervorbringen.
-10. Das Universum kann eine eigenständige Reaktion zeigen.
-11. Der Spieler kann frei experimentieren, ohne durch unverständliche Verluste bestraft zu werden.
-12. Der Übergang zu The Awakening ergibt sich aus der Entwicklung des Universums und wird in der Welt sichtbar.
-13. Die bisherigen Schöpfungen bleiben beim Epochenwechsel erhalten.
-
-Diese Kriterien sind ein Qualitätsziel für die erste spielbare Erfahrung. Sie schreiben noch keine konkrete technische Umsetzung vor.
+1. Der Spieler erkennt THE SILENCE als bewusste Inszenierung und nicht als Ladefehler.
+2. THE SILENCE wird nicht als tatsächlich existierender Raum dargestellt.
+3. THE FIRST EXISTENCE tritt unabhängig von jeder Spieleraktion auf.
+4. Die Ursache der ersten Existenz bleibt ungeklärt.
+5. THE FIRST ECHO wird als erste erkennbare Veränderung der Existenz vermittelt.
+6. Das Echo wird nicht automatisch als Schall, Energie, Materie, Frequenz oder Ressource klassifiziert.
+7. Der Spieler erhält Zeit, die ersten Veränderungen zu beobachten.
+8. Beobachtung ist eine sinnvolle erste Interaktion.
+9. Die erste Einflussnahme erfolgt erst nach dem Entstehen eines geeigneten beeinflussbaren Zustands.
+10. Frequenz und Resonanz werden nicht ohne ihre jeweiligen Voraussetzungen eingeführt.
+11. Der Einstieg funktioniert ohne aufdringliche Popups, Questlisten oder Ressourcenanzeigen.
+12. Unterschiedliche Spielweisen – aktiv, beobachtend und unterstützt – bleiben möglich.
+13. Das Universum kann eigene Dynamik entwickeln, ohne dass der Spieler jeden Schritt auslösen muss.
+14. Der Übergang zu THE AWAKENING entsteht aus dem Zustand des Universums und nicht aus einem festen Timer.
 
 ---
 
-## 14. Offene Designentscheidungen
+## 12. Offene Designentscheidungen
 
-Vor der endgültigen Freigabe und Implementierung müssen insbesondere folgende Punkte geklärt werden:
+Folgende Punkte bleiben bewusst offen und müssen in späteren Konzepten oder im Prototyp validiert werden:
 
-### 14.1 Erste Schöpfung
+- Die konkrete visuelle Form von THE FIRST EXISTENCE.
+- Die konkrete visuelle Form von THE FIRST ECHO.
+- Der genaue Zeitpunkt des ersten akustischen Eindrucks.
+- Die erste tatsächlich verfügbare Beobachtungsinteraktion.
+- Die konkrete erste Einflussmöglichkeit.
+- Wie der Spieler eine beeinflussbare Eigenschaft erkennt.
+- Ob die erste Einflussnahme direkt oder indirekt erfolgt.
+- Welche Bedingungen weitere Manifestationen ermöglichen.
+- Wann und unter welchen Bedingungen ein Frequenzmuster entsteht.
+- Welche Elemente Resonanz tragen können.
+- Wann ein Prozess als autonom gilt.
+- Wann ein Prozesszustand als Phänomen klassifiziert wird.
+- Wie stark die ersten 10–15 Minuten zeitlich variieren dürfen.
+- Welche Hinweise optional angeboten werden.
+- Wie Kamera und Fokus technisch umgesetzt werden.
+- Wie audiovisuelle Darstellung und Simulationszustand eindeutig miteinander verknüpft werden.
 
-- Ist das erste Echo kostenlos und unbegrenzt erschaffbar oder kostet jede weitere Schöpfung Echo-Ressourcen?
-- Ist das erste Echo ein besonderes, dauerhaftes Ursprungsecho?
-- Kann das Ursprungsecho verändert oder entfernt werden?
-- Wie wird verhindert, dass die erste Schöpfung durch einen Fehlklick verloren geht?
-
-### 14.2 Echo-Eigenschaften
-
-- Welche Eigenschaften werden beim Entstehen festgelegt?
-- Welche Eigenschaften können später verändert werden?
-- Wie stark dürfen Echos voneinander abweichen?
-- Wie werden Unterschiede verständlich dargestellt?
-
-### 14.3 Resonanz
-
-- Welche Bedingungen reichen für die erste Resonanz?
-- Ist Resonanz ein kontinuierlicher Zustand, ein Ereignis oder beides?
-- Wie werden Harmonie, Neutralität, Dissonanz und Instabilität unterschieden?
-- Welche Rückmeldungen erhält der Spieler bei unterschiedlichen Ergebnissen?
-
-### 14.4 Energie
-
-- Welche Prozesse können in The Silence Energie hervorbringen?
-- Ist Energie zunächst ein Bestand, ein kontinuierlicher Fluss oder beides?
-- Wofür wird die erste Energie benötigt?
-- Wie wird verhindert, dass die erste Energieproduktion zu einer starren Klick- oder Warteschleife führt?
-
-### 14.5 Epochenübergang
-
-- Welche qualitativen Bedingungen lösen The Awakening aus?
-- Kann ein Spieler länger in The Silence experimentieren?
-- Gibt es alternative Wege zum Erwachen?
-- Welche neuen Möglichkeiten werden tatsächlich erst mit The Awakening verfügbar?
-
-### 14.6 Spieltempo
-
-- Wie lange soll die erste Phase bei normalem Spielverhalten ungefähr dauern?
-- Wie viel aktive Interaktion ist erforderlich?
-- Welche Prozesse dürfen bereits autonom ablaufen?
-- Wie wird ein Spieler unterstützt, der lieber beobachtet als ständig aktiv einzugreifen?
+Diese Fragen sollen nicht durch willkürliche Tutorial-Skripte beantwortet werden. Die Lösungen müssen aus den grundlegenden Systemregeln von ECHOES hervorgehen.
 
 ---
 
-## 15. Zusammenfassung
+## 13. Zusammenspiel mit anderen Dokumenten
 
-THE SILENCE ist nicht einfach ein Tutorial. Es ist der metaphysische Ursprung der Spielwelt und der erzählerische Auftakt zur ersten spielbaren Entwicklung.
+- \`FOUNDATION.md\` definiert die übergeordneten Designprinzipien und die Rolle des Spielers.
+- \`SYSTEM_MODEL.md\` beschreibt die konzeptionellen Grundlagen der Simulation.
+- \`FIRST_ECHO.md\` definiert Echo und THE FIRST ECHO.
+- \`RESONANCE_SYSTEM.md\` beschreibt Frequenzen und Resonanz.
+- \`PHENOMENA_SYSTEM.md\` beschreibt Phänomene und ihre Entstehung.
+- \`RESOURCE_SYSTEM.md\` beschreibt Ressourcen und ihre Abgrenzung von Eigenschaften und Manifestationen.
+- \`EVOLUTION_SYSTEM.md\` beschreibt langfristige Entwicklungsprozesse.
+- \`GAMEPLAY.md\` beschreibt Core Loop, Interaktionen und Spielweisen.
+- \`THE_AWAKENING.md\` beschreibt die Entwicklung des Universums nach dem Übergang zu eigenständiger Dynamik.
 
-Aus absoluter Nichtexistenz entsteht spontan THE FIRST EXISTENCE. Ihre erste erkennbare Veränderung wird THE FIRST ECHO. Erst danach kann der Spieler beobachten, Zusammenhänge entdecken und Bedingungen beeinflussen. Aus weiteren Manifestationen und Wechselwirkungen können Frequenzen, Resonanzen, Energie und komplexere Prozesse hervorgehen.
-
-Der Ursprung vermittelt damit die zentrale Philosophie von ECHOES:
-
-> **Existenz wird nicht durch einen Schöpfer erklärt. Aus ihr entstehen Veränderungen, Beziehungen und neue Formen der Existenz.**
-
-THE SILENCE bleibt der Ursprung. THE AWAKENING beginnt, sobald das Universum eigenständige und nachvollziehbare Dynamik entwickelt.
+Dieses Dokument definiert die Dramaturgie des Ursprungs und der ersten Spielerfahrung. Es ersetzt keine mathematischen oder technischen Systemdefinitionen.
 
 ---
 
-*Ende des Dokuments The Silence.*
+## 14. Zentrale Aussage
+
+THE SILENCE ist nicht einfach ein leerer Bildschirm und THE AWAKENING nicht das Ende eines Tutorials.
+
+ECHOES beginnt mit einem Zustand, in dem nichts existiert. Ohne bekannte Ursache ist plötzlich etwas vorhanden. Eine erste Veränderung wird erkennbar. Der Spieler entdeckt, beobachtet und versteht allmählich, dass er Bedingungen beeinflussen kann, während das Universum seine eigene Dynamik entwickelt.
+
+> **Erst war da nichts. Dann war da etwas. Und jetzt gibt es etwas zu entdecken.**
+
+Der Spieler soll nicht das Gefühl haben, eine Welt nach Anleitung zusammenzubauen. Er soll das Gefühl haben, Zeuge einer Entstehung zu sein und langsam zu begreifen, dass er Teil ihrer weiteren Geschichte werden kann.
+
+---
+
+*Ende des Konzepts THE SILENCE – Ursprung und Spieleinstieg.*
