@@ -549,7 +549,7 @@ Ein erster Prototyp gilt als konzeptionell erfolgreich, wenn:
 - die Oberfläche auch bei mehreren sichtbaren Zielen übersichtlich bleibt,
 - die Welt nicht durch permanente UI-Elemente verdrängt wird.
 
-## 20.1 Visuelle Referenz
+## 20. Visuelle Referenz
 
 Die Datei [`UI-Reference.png`](UI-Reference.png) ist die **verbindliche visuelle Referenz** für die Grundstruktur und gestalterische Ausrichtung der ECHOES-Oberfläche.
 
@@ -562,7 +562,7 @@ Die sieben Activity-Bereiche werden in ihrer vorhandenen Benennung und Funktion 
 ![Verbindliche UI-Referenz für ECHOES](UI-Reference.png)
 
 
-## 20. Zusammenfassung
+## 21. Zusammenfassung
 
 Die Benutzeroberfläche von ECHOES folgt einem einfachen Grundgedanken:
 
@@ -573,7 +573,7 @@ Die World View bleibt im Mittelpunkt. Fokus und Kontext liefern Orientierung. We
 So kann die Oberfläche mit der Komplexität des Universums wachsen, ohne selbst zum komplexen Hindernis zu werden.
 
 
-## 21. Konkrete UI-Zustände
+## 22. Konkrete UI-Zustände
 
 Die folgenden drei Situationen konkretisieren das gemeinsame Grundlayout. Sie sind keine drei unabhängigen Interfaces und keine getrennten Spielmodi. Header, Navigation, World View und Activity Bar behalten ihre festgelegte Bedienlogik. Je nach Spielerhandlung verändert sich lediglich die Informations- und Interaktionsebene.
 
