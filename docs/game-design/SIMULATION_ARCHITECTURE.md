@@ -1138,3 +1138,9 @@ Das Ziel ist eine Simulation, deren Komplexität aus nachvollziehbaren Wechselwi
 ## 20. Netzwerke aus mehreren eigenständigen Phänomenen
 
 Ein Netzwerk aus Phänomenen ist zunächst ein Beziehungsgefüge und keine eigene Phänomen-Instanz. Lokale Wirkungen können sich entlang geeigneter Beziehungen fortsetzen, verzweigen, abschwächen oder enden. Nicht jede theoretische Verbindung wird geprüft und nicht jede Wechselwirkung erzeugt eine neue Manifestation. Eine emergente Netzwerkeigenschaft bleibt von einem möglichen Netzwerkphänomen zu unterscheiden; eine neue Instanz muss alle vier Identitätskriterien des Phänomensystems erfüllen. Energie- und Materiebilanzen verbleiben vollständig in ihren jeweiligen Fachsystemen. Der fünfte Validierungsfall ist in `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` dokumentiert.
+
+---
+
+## 21. Fragmentierung, Identitätskontinuität und Auflösung
+
+Netzwerkfragmentierung und Phänomenfragmentierung sind getrennte Vorgänge. Beim Zerfall eines Beziehungsnetzwerks bleiben die Identitäten der beteiligten Phänomene grundsätzlich erhalten; nur Beziehungen und daraus hervorgehende gemeinsame Eigenschaften können enden. Bei der Teilung eines einzelnen Phänomens muss das Phänomensystem entscheiden, ob eine Teilmanifestation die ursprüngliche Identität kausal nachvollziehbar fortsetzt oder ob die ursprüngliche Instanz endet und eigenständige Fragmente neue IDs erhalten. Eine Instanz-ID darf niemals vervielfältigt werden. Materie, Energie und Ressourcen werden ausschließlich in ihren jeweiligen Fachsystemen bilanziert. Ruhe, Inaktivität, Fragmentierung und Auflösung bleiben unterscheidbare Zustände. Der sechste Validierungsfall ist in `SIMULATION_WALKTHROUGH_FRAGMENTATION_AND_IDENTITY.md` dokumentiert.
