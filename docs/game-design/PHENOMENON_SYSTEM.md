@@ -102,17 +102,24 @@ Das Resonanzsystem unterscheidet Resonanzereignisse, wiederkehrende Resonanzen, 
 
 Nicht jedes dauerhafte Muster muss als eigenständige Phänomen-Instanz behandelt werden.
 
-**Arbeitsmodell:** Ein Resonanzmuster bleibt zunächst eine Struktur beziehungsweise ein Zustand von Wechselwirkungen. Es wird erst dann als Phänomen geführt, wenn es eine hinreichend eigenständige Identität und Manifestation besitzt.
+**Festgelegtes Arbeitsmodell:** Ein Resonanzmuster oder Prozess wird erst dann als eigenständige Phänomen-Instanz geführt, wenn aus ihm eine unterscheidbare Manifestation mit eigener Identität hervorgegangen ist. Dauer, Stärke oder visuelle Auffälligkeit allein reichen dafür nicht aus.
 
-Mögliche Kriterien dafür:
+Die Entscheidung stützt sich auf vier zusammengehörige Merkmale:
 
-- Es besitzt eine über die beteiligten Einzelbeziehungen hinaus erkennbare Eigenstruktur.
-- Es beeinflusst seine Umgebung auf eine eigenständige Weise.
-- Es kann weitere Prozesse auslösen oder dauerhaft prägen.
-- Es besitzt einen eigenen Entwicklungsverlauf.
-- Es lässt sich als eigenständige Manifestation beobachten und untersuchen.
+1. **Unterscheidbare Manifestation:** Es gibt eine erkennbare Ausprägung oder Eigenstruktur, die nicht nur die Beschreibung einer Beziehung zwischen anderen Elementen ist.
+2. **Eigene Identität:** Die Erscheinung lässt sich als konkrete Instanz mit eigener Herkunft und einem fortführbaren individuellen Zustand identifizieren.
+3. **Eigenständige Wirkung:** Sie besitzt mindestens eine eigene Wirkung, Eigenschaft oder Prozessfähigkeit, durch die sie die Umgebung oder andere Elemente beeinflusst.
+4. **Zeitliche Kontinuität:** Ihre Identität bleibt über einen relevanten Verlauf nachvollziehbar. Das kann durch Beständigkeit, eigenständige Zustandsentwicklung oder wiederholte Selbsterneuerung geschehen. Eine lange Lebensdauer ist keine Pflicht.
 
-Diese Kriterien sind qualitative Leitlinien. Exakte Schwellenwerte oder mathematische Prüfungen werden nicht in diesem Dokument festgelegt.
+Kein einzelnes Merkmal wird durch einen universellen Zahlenwert geprüft. Die Kriterien werden im Zusammenspiel und passend zur Art der Manifestation bewertet. Ein kurzlebiges, aber klar eigenständiges Gebilde kann ein Phänomen sein; ein über lange Zeit bestehendes Muster ohne eigene Identität und Wirkung bleibt dagegen ein Muster.
+
+**Klassifizierungsregel:** Solange diese Eigenständigkeit nicht erkennbar ist, verwaltet das System die Erscheinung als Prozess, Resonanzmuster, Feld oder Zustandsstruktur. Eine spätere Entwicklung kann daraus ein Phänomen hervorbringen, ohne dass die frühere Erscheinung rückwirkend umklassifiziert werden muss.
+
+### 3.1.1 Mindestentscheidung ohne starre Checkliste
+
+Die vier Merkmale aus Abschnitt 3.1 bilden eine qualitative Entscheidungshilfe und keine vier technischen Pflichtfelder, die der Spieler ausfüllen muss. Das Phänomensystem trifft die interne Zuordnung anhand des tatsächlichen Simulationsverlaufs. Grenzfälle dürfen zunächst als unklassifizierte Manifestation geführt werden. Erst wenn die Eigenständigkeit ausreichend belegt ist, wird eine Phänomen-Instanz angelegt.
+
+Die Spieleroberfläche vermittelt das Ergebnis verständlich und darf Unsicherheit sichtbar lassen. Eine vorschnelle Klassifizierung ist weniger wichtig als eine konsistente und nachvollziehbare Einordnung.
 
 ### 3.2 Ein Phänomen kann mehrere Prozesse enthalten
 
