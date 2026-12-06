@@ -341,6 +341,20 @@ Beispiele:
 
 Das Phänomen ist dabei nicht die Summe einer Ressourcenliste. Seine Identität und sein Verhalten bilden eine eigene Ebene.
 
+### 6.8 Zusammengesetzte Emergenz aus Phänomenwechselwirkungen
+
+Mehrere eigenständige Phänomene können durch ihre wechselseitige Beziehung Eigenschaften oder Verhaltensweisen hervorbringen, die keines der beteiligten Phänomene allein besitzt. Eine solche Wirkung ist nicht automatisch eine neue Phänomen-Instanz.
+
+Das Interaktionsmodell unterscheidet dabei:
+
+1. **Einzelidentitäten:** Die beteiligten Phänomene behalten ihre eigenen IDs, Zustände und Entwicklungsgeschichten.
+2. **Emergente Beziehung oder Eigenschaft:** Eine neue gemeinsame Wirkung entsteht aus der konkreten Wechselwirkung und ist nicht vollständig als Addition der Einzelwirkungen erklärbar.
+3. **Neue Phänomen-Instanz:** Erst wenn eine unterscheidbare Manifestation mit eigener Identität, eigener Wirkung und zeitlicher Kontinuität entsteht, klassifiziert das Phänomensystem sie als neue Instanz.
+
+Eine räumliche Überschneidung, additive Überlagerung oder einseitige Beeinflussung reicht nicht als Nachweis. Die neue Manifestation darf von den Ausgangsphänomenen und ihrer Beziehung abhängig bleiben; vollständige Unabhängigkeit ist kein zusätzliches Identitätskriterium. Beziehungen, Eigenschaften und Phänomenidentitäten werden getrennt geführt.
+
+Der vierte systemübergreifende Validierungsfall `SIMULATION_WALKTHROUGH_COMPOSITE_EMERGENCE.md` prüft diese Unterscheidungen anhand eines konkreten Arbeitsmodells.
+
 ### 6.7 Bewusstsein und andere Grundlagen
 
 - Bewusstsein kann Resonanzmuster wahrnehmen, beeinflussen oder gezielt verändern.
