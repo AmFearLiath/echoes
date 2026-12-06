@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Status:** Arbeitsentwurf – konzeptionelle Grundregeln festgelegt; konkrete Evolutionsmechanismen, Schwellenwerte und Balancing offen  
 **Zuordnung:** Game Design / Simulationssysteme  
-**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENA_SYSTEM.md`, `RESOURCE_SYSTEM.md`  
+**Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENON_SYSTEM.md`, `RESOURCE_SYSTEM.md`  
 **Zweck:** Dieses Dokument definiert Evolution als emergenten Entwicklungsprozess in ECHOES. Es beschreibt, wie sich Phänomene und komplexe Organisationsformen verändern, an Bedingungen anpassen, Eigenschaften weitergeben, auseinanderentwickeln oder verschwinden können.
 
 ---
@@ -47,6 +47,15 @@ Es umfasst unter anderem:
 - Autonome Entwicklung auf unterschiedlichen Komplexitätsebenen.
 
 Nicht jede Veränderung ist Evolution. Kurzfristige Zustandswechsel, Wachstum, direkte Transformation und gewöhnliche Reaktionen werden durch die jeweils zuständigen Systeme beschrieben.
+
+
+### 1.3 Zuständigkeit und Verhältnis zum Lebenssystem
+
+Dieses Dokument definiert die **systemübergreifenden Regeln langfristiger Evolution**. Es gilt für geeignete Phänomene, selbstorganisierte Strukturen und Entwicklungslinien, unabhängig davon, ob diese biologisch, nichtbiologisch oder anders organisiert sind.
+
+Die lebensspezifischen Regeln werden im ergänzenden Dokument `EVOLUTION_AND_LIFE_SYSTEM.md` konkretisiert. Dort liegen insbesondere Lebensentstehung, Lebensmerkmale, Reproduktion, lebensspezifische Vererbung, Ökosysteme und Lebenszyklen. Das Lebenssystem verwendet die hier beschriebenen allgemeinen Evolutionsprinzipien, ersetzt sie aber nicht und definiert keine abweichende allgemeine Evolutionslogik.
+
+Die Definition von Bewusstsein, Wahrnehmung, Gedächtnis und Intelligenz bleibt ausschließlich dem `CONSCIOUSNESS_AND_INTELLIGENCE_SYSTEM.md` zugeordnet. Evolution kann solche Organisationsformen ermöglichen oder beeinflussen, definiert sie aber nicht selbst.
 
 ---
 
