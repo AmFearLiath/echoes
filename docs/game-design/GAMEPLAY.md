@@ -1,8 +1,8 @@
 # ECHOES – Gameplay-Konzept
 
 **Dokument:** Spielerlebnis, Interaktionen, Spielschleife und Progression  
-**Version:** 0.1  
-**Status:** Arbeitsentwurf – grundlegende Spielerrolle und Designprinzipien festgelegt; konkrete Bedienung, Zahlenwerte und Balancing offen  
+**Version:** 0.2  
+**Status:** Arbeitsentwurf – grundlegende Spielerrolle und Spielschleife festgelegt; Tätigkeitsbereiche und Interaktionsvermittlung in `PLAYER_CAPABILITIES.md` präzisiert; konkrete Bedienung, Zahlenwerte und Balancing offen  
 **Zuordnung:** Game Design / Gameplay  
 **Grundlagen:** `FOUNDATION.md`, `SYSTEM_MODEL.md`, `RESONANCE_SYSTEM.md`, `PHENOMENA_SYSTEM.md`, `RESOURCE_SYSTEM.md`, `EVOLUTION_SYSTEM.md`  
 **Zweck:** Dieses Dokument beschreibt, was der Spieler in ECHOES tut, warum er es tut und wie Beobachtung, Entdeckung, Einfluss und autonome Universumsentwicklung zu einem zusammenhängenden Spielerlebnis werden.
@@ -626,7 +626,7 @@ ECHOES soll ausdrücklich nicht werden:
 
 Die folgenden Punkte benötigen eigene Detailkonzepte oder spätere gemeinsame Entscheidungen:
 
-- Konkrete Werkzeuge und Bedienhandlungen für Beobachtung, Analyse und Einfluss.
+- Konkrete Werkzeuge und Bedienhandlungen für Beobachtung, Analyse und Einfluss (Detailkonzept: `PLAYER_CAPABILITIES.md`).
 - Welche Eingriffe direkt, indirekt oder nur unter besonderen Bedingungen möglich sind.
 - Wie Experimente und Erkenntnisse im Spiel dokumentiert und verglichen werden.
 - Welche Formen von Spielerprogression ohne klassisches XP-System eingesetzt werden.
@@ -643,11 +643,12 @@ Diese Entscheidungen dürfen die festgelegte Spielerrolle, die Autonomie des Uni
 
 ## 19. Zusammenspiel mit den übrigen Konzepten
 
-Dieses Dokument beschreibt die Gameplay-Ebene und ersetzt keine Fachkonzepte der Simulation.
+Dieses Dokument beschreibt die Gameplay-Ebene und ersetzt keine Fachkonzepte der Simulation. Die sieben grundlegenden Tätigkeitsbereiche, die Trennung von Möglichkeiten und Werkzeugen sowie die Vermittlung neuer Interaktionen werden in `PLAYER_CAPABILITIES.md` detailliert.
 
 | Konzept | Verantwortung im Zusammenspiel |
 |---|---|
 | `FOUNDATION.md` | Vision, Identität und übergeordnete Designprinzipien |
+| `PLAYER_CAPABILITIES.md` | Spielerfähigkeiten, Tätigkeitsbereiche, Werkzeuge und Vermittlung der Interaktionen |
 | `SYSTEM_MODEL.md` | Fachliche Kategorien und Beziehungen der Simulation |
 | `RESONANCE_SYSTEM.md` | Frequenzen, Resonanzbeziehungen und Resonanzwirkungen |
 | `PHENOMENA_SYSTEM.md` | Entstehung, Verhalten, Zustände und Entdeckung von Phänomenen |
