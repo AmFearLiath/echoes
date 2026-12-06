@@ -748,3 +748,19 @@ Es ist ein zusammenhängendes Gefüge aus Eigenschaften, Beziehungen, Energiefl�
 ---
 
 *Ende des Arbeitsentwurfs.*
+
+---
+
+## 1. Netzwerkartige Ausbreitung lokaler Wechselwirkungen
+
+Mehrere eigenständige Phänomene können ein räumlich verteiltes Netzwerk lokaler Beziehungen bilden. Eine Veränderung kann entlang geeigneter Beziehungen weitere lokale Wechselwirkungen beeinflussen, muss aber nicht unverändert oder unbegrenzt weitergegeben werden.
+
+- Nicht jedes Phänomen ist mit jedem anderen verbunden.
+- Jeder Übergang hängt von der konkreten Beziehung, den beteiligten Eigenschaften und den lokalen Bedingungen ab.
+- Wirkungen können weitergegeben, verändert, abgeschwächt, verstärkt, umgelenkt oder beendet werden.
+- Ein Netzwerk kann sich verzweigen, in Teilbereiche zerfallen, ruhen oder neu organisieren.
+- Das Netzwerk als Beziehungsstruktur ist nicht automatisch ein Phänomen.
+- Eine neue Netzwerkeigenschaft ist von einer eigenständigen Netzwerkmanifestation zu unterscheiden.
+- Ein mögliches Netzwerkphänomen benötigt eine unterscheidbare Manifestation, eigene Identität und Herkunft, eigene Wirkung sowie zeitliche Identitätskontinuität.
+
+Die Ausbreitung darf keine unkontrollierte Kettenreaktion voraussetzen. Nur fachlich relevante lokale Änderungen begründen Folgeprüfungen; konkrete Schwellenwerte und Optimierungsverfahren bleiben offen. Das Netzwerkmodell führt keine eigene Energie- oder Materiebilanz. Der vollständige Prüfdurchlauf ist in `SIMULATION_WALKTHROUGH_PHENOMENON_NETWORK.md` dokumentiert.
