@@ -747,7 +747,7 @@ Es ist ein zusammenhängendes Gefüge aus Eigenschaften, Beziehungen, Energiefl�
 
 ---
 
-*Ende des Arbeitsentwurfs.*
+
 
 ---
 
@@ -797,6 +797,8 @@ Eine Transformation eines einzelnen Phänomens ist von der Wechselwirkung mehrer
 
 Der siebte Validierungsfall SIMULATION_WALKTHROUGH_FUSION_AND_TRANSFORMATION.md prüft diese Systemgrenzen.
 
+
+---
 
 ---
 
