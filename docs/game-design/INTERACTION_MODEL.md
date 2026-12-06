@@ -86,21 +86,23 @@ Das Phänomen bleibt dabei dasselbe Phänomen, solange seine Identität nicht du
 
 ## 3. Die Rollen der sechs Grundlagen
 
-### 3.1 Echo – Impuls und Ursprung
+### 3.1 Echo – erkennbare Manifestation einer Existenz
 
-**Festgelegt:** Das Echo ist der ursprüngliche Impuls und der Ausgangspunkt der ersten Entwicklung.
+**Festgelegt:** Ein Echo ist eine erkennbare Manifestation beziehungsweise Veränderung einer bereits vorhandenen Existenz. Es ist nicht der ursprüngliche Schöpfungsimpuls und nicht die Ursache von THE FIRST EXISTENCE.
+
+THE FIRST EXISTENCE entsteht spontan und unabhängig vom Spieler aus THE SILENCE. THE FIRST ECHO ist ihre erste erkennbare Veränderung beziehungsweise Manifestation. Spätere Echo-Ausprägungen können innerhalb der geltenden Regeln auch aus weiteren autonomen oder spielerinitiierten Vorgängen hervorgehen.
 
 Ein Echo:
 
-- besitzt eine eigene Identität beziehungsweise einen unterscheidbaren Ursprung;
-- besitzt ein Frequenzprofil;
+- besitzt eine eigene Identität beziehungsweise eine unterscheidbare Ausprägung;
+- kann ein Frequenzprofil besitzen, sofern seine Eigenschaften eine solche Beschreibung zulassen;
 - kann verstärkt, abgeschwächt, gebündelt oder verändert werden;
 - kann mit anderen Echos und Phänomenen wechselwirken;
-- kann als grundlegende Ressource auftreten.
+- ist nicht automatisch ein verbrauchbarer Ressourcenbestand.
 
-Ein Echo ist nicht mit seiner Frequenz gleichzusetzen. Das Echo bezeichnet den Impuls beziehungsweise das Element; die Frequenz beschreibt eine seiner Eigenschaften.
+Ein Echo ist nicht mit seiner Frequenz gleichzusetzen. Das Echo bezeichnet die Manifestation beziehungsweise das Element; die Frequenz beschreibt eine seiner Eigenschaften.
 
-**Systemgrenze:** Das Echosystem verantwortet Identität, Ursprung und echo-spezifische Eigenschaften. Es entscheidet nicht allein über die vollständigen Folgen einer Resonanz, Energieübertragung oder Materiebildung.
+**Systemgrenze:** Das Echosystem verantwortet Identität und echo-spezifische Eigenschaften. Es entscheidet nicht allein über die vollständigen Folgen einer Resonanz, Energieübertragung oder Materiebildung.
 
 ### 3.2 Frequenz – Eigenschaft und Wirkungsparameter
 
@@ -478,7 +480,7 @@ Die Beispiele zeigen, wie mehrere Systeme zusammenarbeiten können. Sie sind kei
 
 ### 10.1 Vom ersten Echo zu einer dauerhaften Resonanz
 
-1. Der Spieler erschafft ein Echo.
+1. Ein Echo ist im Universum vorhanden – autonom entstanden oder durch einen späteren zulässigen Spielereingriff initiiert.
 2. Das Echosystem vergibt beziehungsweise verwaltet dessen Identität und Eigenschaften.
 3. Das Frequenzsystem beschreibt sein Frequenzprofil.
 4. Ein weiteres Echo oder ein frequenztragendes Phänomen tritt in eine Wechselwirkung.
@@ -612,12 +614,13 @@ Unbekanntheit darf jedoch nicht mit Willkür verwechselt werden: Die Simulation 
 
 Epochen beschreiben den qualitativen Entwicklungsstand und die Dramaturgie eines Universums. Sie sind keine voneinander getrennten Simulationswelten und keine starre Produktionsfreigabe.
 
-### 14.1 The Silence
+### 14.1 The Silence – Ursprung und Prolog
 
-- Absolute Leere als Ausgangspunkt.
-- Erste schöpferische Handlung und erstes Echo.
-- Entdeckung individueller Echo-Eigenschaften.
-- Erste Frequenzbeziehungen und beginnende Wechselwirkungen.
+- THE SILENCE ist der metaphysische Zustand absoluter Nichtexistenz und keine reguläre Simulations- oder Gameplay-Epoche.
+- THE FIRST EXISTENCE tritt spontan und ohne bekannten Auslöser auf.
+- THE FIRST ECHO ist die erste erkennbare Veränderung dieser bereits vorhandenen Existenz.
+- Beide Ereignisse geschehen unabhängig von jeder Spieleraktion.
+- Der Spieler beginnt anschließend mit Wahrnehmung und Beobachtung; erste Einflussnahme ist erst möglich, wenn ein tatsächlich vorhandener und beeinflussbarer Zustand besteht.
 
 ### 14.2 The Awakening
 
