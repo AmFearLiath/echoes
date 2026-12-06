@@ -627,6 +627,16 @@ Nicht jede einzelne Kleinstmenge muss dauerhaft einzeln verfolgt werden. Die not
 
 ### 8.4 Keine unkontrollierte Ressourceninflation
 
+### 8.5 Kosmologischer Anfangszustand und laufende Energiekausalität
+
+Der erste energetische Zustand gehört zur kosmologischen Anfangsbedingung des Universums. THE FIRST DISTURBANCE begründet den Anfangszustand; er wird nicht als gewöhnlicher Produktionsprozess innerhalb der späteren Simulation behandelt.
+
+Mit Beginn der regulären Simulation gilt die normale Kausalitäts- und Bilanzpflicht: Jede weitere Energieänderung muss auf einen vorhandenen Bestand, eine identifizierbare Quelle oder eine definierte Umwandlung zurückgeführt werden können. Das Energiesystem führt die Bilanz. Andere Systeme dürfen energetische Prozesse auslösen oder beeinflussen, aber keine Energie unabhängig hinzufügen oder verbuchen.
+
+Insbesondere ist Resonanz ein möglicher Einfluss auf Übertragung, Freisetzung und Umwandlungsbedingungen – keine eigenständige Energiequelle. Die fachliche Detailregel steht in ENERGY_FLOW_SYSTEM.md und RESONANCE_SYSTEM.md.
+
+
+
 Eine neue Ressourcenidentität entsteht nur, wenn sie einen eigenständigen spielerischen Zweck erfüllt.
 
 Unterschiedliche Profile, Qualitäten oder Zustände sollen nicht automatisch neue Einträge in einer endlosen Ressourcenliste erzeugen.
@@ -767,6 +777,12 @@ Autonome Systeme dürfen:
 - Neue Phänomene begünstigen.
 
 Sie dürfen nicht ohne nachvollziehbare Regeln und angemessenen Spielkontext bestehende Schöpfungen willkürlich vernichten.
+
+### 11.5 Autonomie als selbstständige Prozessfortführung
+
+Ein Prozess gilt als autonom, wenn er nach seinem Start anhand seiner eigenen Zustände, Eigenschaften und Umgebungsbedingungen weiterlaufen kann, ohne fortlaufende Spieleranweisungen zu benötigen. Autonomie setzt weder Bewusstsein noch Intelligenz voraus.
+
+Autonome Prozesse bleiben begrenzt und regelgebunden. Sie können aktiv bleiben, ruhen, sich verändern oder enden, wenn ihre Voraussetzungen entfallen. Ihre Auswirkungen müssen kausal nachvollziehbar sein. Der Spieler kann relevante Bedingungen beeinflussen, muss aber nicht jeden Prozess permanent beaufsichtigen.
 
 ### 11.4 Spielerintervention
 
