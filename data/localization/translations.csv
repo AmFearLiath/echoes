@@ -251,3 +251,5 @@ ACT_DESC_SUSTAIN,"Empfindliche Gleichgewichte bewahren, Energieflüsse stabilisi
 ACT_HINT_SUSTAIN,"Sobald komplexere Systeme entstehen, ermöglicht dieser Bereich deren langfristige Bewahrung.","Once more complex systems emerge, this domain will allow you to sustain them over time."
 ACT_DESC_EXPAND,"Das Universum über seine bisherigen Grenzen hinaus erweitern und neue Maßstäbe der Schöpfung erschließen.","Expand the universe beyond its current horizon and unlock new scales of creation."
 ACT_HINT_EXPAND,"Dieser Bereich öffnet sich später, wenn dein Universum über das erste Mikrosystem hinauswächst.","This domain opens later as your universe grows beyond its initial microsystem."
+UTIL_AUDIO_ON,Kosmische Klanglandschaft: Ein,Cosmic Soundscape: On
+UTIL_AUDIO_OFF,Kosmische Klanglandschaft: Aus,Cosmic Soundscape: Off

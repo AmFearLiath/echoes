@@ -37,6 +37,7 @@ static func build_visual_assembly(
 		"animated_parts": [], # [{ node, axis, speed, base_pos, amp, phase }]
 		"shader_mats": [],
 		"glow_mats": [],
+		"energy_field": {},
 		"light": null,
 		"light_energy_base": float(profile.get("light_energy_base", 2.2)),
 		"light_range_mult": float(profile.get("light_range_mult", 10.0)),
@@ -69,6 +70,11 @@ static func build_visual_assembly(
 		_:
 			_build_anomaly_singularity(assembly, base_radius, core_col, accent_col, sec_col, seed_int)
 
+	# Typspezifisches volumetrisches Cosmic Energy Field + verzweigtes Filamentnetzwerk anbinden (P1.2 Ext)
+	assembly["energy_field"] = CosmicEnergyFieldRenderer.build_energy_field(
+		assembly, profile_id, base_radius, core_col, accent_col, sec_col, seed_int
+	)
+
 	var light := OmniLight3D.new()
 	light.name = "ManifestationLight"
 	light.light_color = core_col.lerp(accent_col, 0.25)
@@ -82,9 +88,9 @@ static func build_visual_assembly(
 
 # ==============================================================================
 # 1. RESONANZPHAENOMENE (fixture_resonance_node):
-#    Facettierter Obsidian-Plasma-Kristallkern + 3 offene sichelfoermige
-#    Energieboegen + schwebende Resonanz-Obelisken + stehendes Interferenzfeld.
-#    KEINE geschlossenen Atommodell-Ringe!
+#    Facettierter Obsidian-Plasma-Kristallkern + schwebende Resonanz-Obelisken +
+#    weitlaeufiges volumetrisches Energiefeld & verzweigtes Filamentnetzwerk.
+#    VOLLSTAENDIG FREI VON RING- UND KREISSTRUKTUREN!
 # ==============================================================================
 static func _build_resonance_lattice(
 	a: Dictionary, r: float, core_col: Color, accent_col: Color, sec_col: Color, seed_int: int
@@ -97,105 +103,58 @@ static func _build_resonance_lattice(
 	a["shader_mats"].append(core_mat)
 
 	var primary_prism := MeshInstance3D.new()
-	primary_prism.mesh = ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.64, r * 1.48, 6)
+	primary_prism.mesh = ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.62, r * 1.46, 6)
 	primary_prism.material_override = core_mat
 	a["core_root"].add_child(primary_prism)
 	a["animated_parts"].append({"node": primary_prism, "axis": Vector3(0.08, 1.0, 0.05).normalized(), "speed": 0.22, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 0.0})
 
 	var cross_prism := MeshInstance3D.new()
-	cross_prism.mesh = ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.56, r * 1.18, 4)
+	cross_prism.mesh = ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.54, r * 1.16, 4)
 	cross_prism.rotation_degrees = Vector3(54.0, 35.0, 42.0)
 	cross_prism.material_override = core_mat
 	a["core_root"].add_child(cross_prism)
 	a["animated_parts"].append({"node": cross_prism, "axis": Vector3(-0.3, -0.8, 0.5).normalized(), "speed": 0.18, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 1.2})
 
-	# 3 asymmetrische, OFFENE sichelfoermige Energieboegen (keine geschlossenen Ringe!)
-	var arc_radii := [r * 1.18, r * 1.48, r * 1.78]
-	var arc_spans := [PI * 1.18, PI * 0.96, PI * 1.08]
-	var arc_tilts := [
-		Vector3(18.0, 15.0, 22.0),
-		Vector3(-42.0, 132.0, -28.0),
-		Vector3(58.0, -95.0, 16.0),
-	]
-	var arc_cols := [core_col, accent_col, sec_col]
-	for i in range(3):
-		var arc_pivot := Node3D.new()
-		arc_pivot.rotation_degrees = arc_tilts[i]
-		a["structure_root"].add_child(arc_pivot)
-
-		var arc_mesh := MeshInstance3D.new()
-		arc_mesh.mesh = ManifestationGeometryBuilders.create_open_arc_mesh(
-			arc_radii[i], arc_spans[i], r * 0.068, r * 0.048, 32
-		)
-		var arc_mat := VisualShaderLibrary.create_material("sculpted_arc")
-		arc_mat.set_shader_parameter("u_glow_color", arc_cols[i])
-		arc_mat.set_shader_parameter("u_phase_offset", float(i) * 2.1)
-		arc_mesh.material_override = arc_mat
-		arc_pivot.add_child(arc_mesh)
-		a["shader_mats"].append(arc_mat)
-
-		var spd := 0.34 - float(i) * 0.07
-		var sign_v := 1.0 if (i % 2 == 0) else -1.0
-		a["animated_parts"].append({
-			"node": arc_pivot,
-			"axis": Vector3(0.15 * sign_v, 1.0 * sign_v, 0.12).normalized(),
-			"speed": spd,
-			"base_pos": Vector3.ZERO,
-			"amp": 0.0,
-			"phase": float(i) * 1.7,
-		})
-
-	# 6 schwebende Resonanz-Obelisken im Detail-Layer (bei LOW-LOD ausblendbar)
+	# 7 asymmetrisch schwebende Resonanz-Obelisken als kristalline Anker im Energiefeld
 	var obelisk_mat := StandardMaterial3D.new()
 	obelisk_mat.albedo_color = Color(0.07, 0.09, 0.17)
 	obelisk_mat.metallic = 0.88
 	obelisk_mat.roughness = 0.15
 	obelisk_mat.emission_enabled = true
 	obelisk_mat.emission = core_col
-	obelisk_mat.emission_energy_multiplier = 1.8
+	obelisk_mat.emission_energy_multiplier = 1.9
 	a["glow_mats"].append(obelisk_mat)
 
-	var obelisk_mesh := ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.095, r * 0.42, 4)
-	for k in range(6):
-		var ang := float(k) * (TAU / 6.0) + 0.25
-		var elev := 0.28 if (k % 2 == 0) else -0.28
-		var dist := r * (1.26 if (k % 2 == 0) else 1.54)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_int + 111
+	var obelisk_mesh := ManifestationGeometryBuilders.create_crystal_shard_mesh(r * 0.085, r * 0.44, 4)
+	for k in range(7):
+		var ang := float(k) * (TAU / 7.0) + rng.randf_range(-0.22, 0.22)
+		var elev := rng.randf_range(-0.55, 0.55)
+		var dist := r * rng.randf_range(1.18, 1.88)
 		var pos := Vector3(cos(ang) * dist, elev * r, sin(ang) * dist)
 		var ob := MeshInstance3D.new()
 		ob.mesh = obelisk_mesh
 		ob.material_override = obelisk_mat
 		ob.position = pos
 		ob.look_at_from_position(pos, Vector3.ZERO, Vector3.UP)
-		a["detail_root"].add_child(ob)
+		a["structure_root"].add_child(ob)
 		a["animated_parts"].append({
 			"node": ob,
 			"axis": Vector3.UP,
-			"speed": 0.45,
+			"speed": 0.38,
 			"base_pos": pos,
-			"amp": r * 0.09,
-			"phase": float(k) * 1.05,
+			"amp": r * 0.11,
+			"phase": float(k) * 1.15,
 		})
 
-	# Stehende Interferenz-Wellenebene (vermittelt Resonanzfeld ohne Ring-Optik)
-	var field := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(r * 4.5, r * 4.5)
-	field.mesh = plane
-	field.rotation_degrees = Vector3(12.0, 0.0, -14.0)
-	var field_mat := VisualShaderLibrary.create_material("interference_field")
-	field_mat.set_shader_parameter("u_inner_color", core_col)
-	field_mat.set_shader_parameter("u_outer_color", accent_col)
-	field.material_override = field_mat
-	a["detail_root"].add_child(field)
-	a["shader_mats"].append(field_mat)
-
-	_add_mote_cloud(a, r * 1.15, r * 2.25, 18, [core_col, accent_col, sec_col], seed_int, r * 0.032)
+	_add_mote_cloud(a, r * 1.0, r * 2.45, 14, [core_col, accent_col, sec_col], seed_int, r * 0.028)
 
 
 # ==============================================================================
 # 2. URSPRUENGLICHE PHAENOMENE (fixture_harmonic_echo):
-#    Schwerelose wellenfoermige Lichtmembran + 2 offene kalligrafische
-#    Spiral-Lichtbaender + schwebende Echo-Funken. NULL Ringe!
+#    Schwerelose wellenfoermige Doppel-Lichtmembran + weitlaeufiger kosmischer
+#    Aurora-Nebel & organisch wogende Echo-Filamente. NULL Ringe oder Schleifen!
 # ==============================================================================
 static func _build_echo_wave(
 	a: Dictionary, r: float, core_col: Color, accent_col: Color, sec_col: Color, seed_int: int
@@ -210,55 +169,28 @@ static func _build_echo_wave(
 	var inner_shell := MeshInstance3D.new()
 	var sp1 := SphereMesh.new()
 	sp1.radius = r * 0.78
-	sp1.height = r * 1.24 # leicht abgeflacht/organisch asymmetrisch statt perfekter Kugel
+	sp1.height = r * 1.24
 	sp1.radial_segments = 44
 	sp1.rings = 28
 	inner_shell.mesh = sp1
 	inner_shell.material_override = mem_mat
 	a["core_root"].add_child(inner_shell)
-	a["animated_parts"].append({"node": inner_shell, "axis": Vector3(0.15, 0.95, 0.25).normalized(), "speed": 0.26, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 0.4})
+	a["animated_parts"].append({"node": inner_shell, "axis": Vector3(0.15, 0.95, 0.25).normalized(), "speed": 0.24, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 0.4})
 
 	# Zweite phasenverschobene aeussere Echo-Wellenhuelle
 	var outer_shell := MeshInstance3D.new()
 	var sp2 := SphereMesh.new()
-	sp2.radius = r * 1.06
-	sp2.height = r * 1.56
+	sp2.radius = r * 1.04
+	sp2.height = r * 1.54
 	sp2.radial_segments = 36
 	sp2.rings = 22
 	outer_shell.mesh = sp2
 	outer_shell.rotation_degrees = Vector3(26.0, 0.0, -32.0)
 	outer_shell.material_override = mem_mat
 	a["structure_root"].add_child(outer_shell)
-	a["animated_parts"].append({"node": outer_shell, "axis": Vector3(-0.2, -0.9, 0.35).normalized(), "speed": 0.19, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 2.0})
+	a["animated_parts"].append({"node": outer_shell, "axis": Vector3(-0.2, -0.9, 0.35).normalized(), "speed": 0.17, "base_pos": Vector3.ZERO, "amp": 0.0, "phase": 2.0})
 
-	# 2 weit geschwungene, offene kalligrafische Spiral-Lichtbaender (wie kosmische Aurora-Schleppen)
-	for i in range(2):
-		var rib_pivot := Node3D.new()
-		rib_pivot.rotation_degrees = Vector3(22.0 if i == 0 else -34.0, float(i) * 140.0, -18.0 if i == 0 else 28.0)
-		a["structure_root"].add_child(rib_pivot)
-
-		var rib := MeshInstance3D.new()
-		rib.mesh = ManifestationGeometryBuilders.create_spiral_ribbon_mesh(
-			1.35, r * 0.72, r * 2.25, r * 1.65, r * 0.28, float(i) * PI, 52
-		)
-		var rib_mat := VisualShaderLibrary.create_material("echo_ribbon")
-		rib_mat.set_shader_parameter("u_color_a", accent_col if i == 0 else core_col)
-		rib_mat.set_shader_parameter("u_color_b", sec_col)
-		rib.material_override = rib_mat
-		rib_pivot.add_child(rib)
-		a["shader_mats"].append(rib_mat)
-
-		a["animated_parts"].append({
-			"node": rib_pivot,
-			"axis": Vector3(0.12, 1.0 if i == 0 else -0.85, 0.2).normalized(),
-			"speed": 0.32 if i == 0 else 0.24,
-			"base_pos": Vector3.ZERO,
-			"amp": 0.0,
-			"phase": float(i) * 2.4,
-		})
-
-	# Schwebende Echo-Lichtfunken entlang eines offenen Schleiers
-	_add_mote_cloud(a, r * 0.85, r * 2.40, 22, [accent_col, core_col, sec_col, Color(0.92, 0.96, 1.0)], seed_int, r * 0.036)
+	_add_mote_cloud(a, r * 0.9, r * 2.50, 14, [accent_col, core_col, sec_col, Color(0.92, 0.96, 1.0)], seed_int, r * 0.030)
 
 
 # ==============================================================================
@@ -714,6 +646,23 @@ static func animate_assembly(
 
 	var motes_root: Node3D = assembly["motes_root"]
 	if motes_root != null and motes_root.visible:
-		motes_root.rotate_y(0.16 * rhythm * delta)
+		motes_root.rotate_y(0.12 * rhythm * delta)
 		if move_style == "organic_breathing":
 			motes_root.position.y = sin(anim_time * 1.1) * 0.08
+
+	var energy_field: Dictionary = assembly.get("energy_field", {})
+	if not energy_field.is_empty():
+		CosmicEnergyFieldRenderer.animate_filament_streams(energy_field, anim_time, frequency_hz, lod_level)
+
+
+## Steuert visuelle Entstehungs- und Aufloesungs-Uebergaenge (u_transition 0..1) ohne Simulationsaenderung.
+static func apply_transition_factor(assembly: Dictionary, factor: float) -> void:
+	var f := clampf(factor, 0.0, 1.0)
+	var energy_field: Dictionary = assembly.get("energy_field", {})
+	if not energy_field.is_empty():
+		for mat in energy_field.get("field_mats", []):
+			var sm: ShaderMaterial = mat
+			sm.set_shader_parameter("u_transition", f)
+	var light: OmniLight3D = assembly.get("light", null)
+	if light != null:
+		light.light_energy = float(assembly.get("light_energy_base", 2.0)) * f

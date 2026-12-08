@@ -13,6 +13,7 @@ var persistence: SqlitePersistenceService
 
 var world_view: WorldView
 var hud: HudController
+var soundscape: CosmicSoundscape
 
 var _selected_id: String = ""
 var _focused_id: String = ""
@@ -56,6 +57,11 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(localization, engine)
 
+	soundscape = CosmicSoundscape.new()
+	soundscape.name = "CosmicSoundscape"
+	add_child(soundscape)
+	soundscape.sync_from_state(engine.state)
+
 	_connect_signals()
 
 	world_view.rebuild_from_state(engine)
@@ -76,7 +82,13 @@ func _connect_signals() -> void:
 	engine.player_intervention_applied.connect(_on_player_intervention_applied)
 	engine.insight_unlocked.connect(_on_insight_unlocked)
 	engine.onboarding_changed.connect(func() -> void: hud.sync_from_engine())
-	engine.pause_changed.connect(func(_p: bool) -> void: hud.sync_from_engine())
+	engine.pause_changed.connect(func(p: bool) -> void:
+		if world_view != null:
+			world_view.set_paused_visuals(p)
+		if soundscape != null:
+			soundscape.set_paused(p)
+		hud.sync_from_engine()
+	)
 	engine.time_scale_changed.connect(func(_s: float) -> void: hud.sync_from_engine())
 	engine.perspective_changed.connect(_on_perspective_changed)
 
@@ -91,6 +103,10 @@ func _connect_signals() -> void:
 	hud.save_requested.connect(_on_save_requested)
 	hud.load_requested.connect(_on_load_requested)
 	hud.overlays_toggled.connect(func(e: bool) -> void: world_view.set_relationships_visible(e))
+	hud.audio_toggled.connect(func(e: bool) -> void:
+		if soundscape != null:
+			soundscape.set_audio_enabled(e)
+	)
 	hud.investigate_requested.connect(_on_investigate_requested)
 	hud.frequency_tune_requested.connect(_on_frequency_tune_requested)
 	hud.focus_target_requested.connect(_on_focus_requested)
@@ -164,6 +180,8 @@ func _clear_selection() -> void:
 func _on_sim_tick_completed(_sim_time: float, _tick_count: int) -> void:
 	if world_view != null:
 		world_view.sync_from_state(engine)
+	if soundscape != null:
+		soundscape.sync_from_state(engine.state)
 	if hud != null:
 		hud.sync_from_engine()
 
@@ -197,8 +215,15 @@ func _on_frequency_tune_requested(instance_id: String, target_frequency_hz: floa
 		var partner_id := String(res.get("partner_id", ""))
 		var before_s := float(res.get("before_strength", -1.0))
 		var after_s := float(res.get("after_strength", -1.0))
-		if partner_id != "" and world_view != null:
-			world_view.trigger_partner_reaction(partner_id, after_s >= before_s)
+		var is_harmonic := (after_s >= before_s) if (before_s >= 0.0 and after_s >= 0.0) else (float(res.get("after_harmony", 0.7)) >= 0.65)
+		var delta_freq := float(res.get("event", {}).get("payload", {}).get("delta_frequency", 0.0))
+		var partner_ids: Array[String] = []
+		if partner_id != "":
+			partner_ids.append(partner_id)
+		if world_view != null:
+			world_view.trigger_intervention_feedback(instance_id, delta_freq, partner_ids, is_harmonic)
+		if soundscape != null:
+			soundscape.trigger_impulse_sound(float(res.new_frequency), is_harmonic)
 		var outcome_text := UniverseInterpreter.describe_intervention_outcome(res, engine.state, definitions, localization)
 		if outcome_text != "":
 			hud.focus_panel.show_intervention_outcome(outcome_text)
@@ -220,15 +245,16 @@ func _on_insight_unlocked(insight_entry: Dictionary) -> void:
 	if not def_entry.is_empty():
 		var title := localization.tr_key(String(def_entry["title_key"]))
 		hud.show_toast(localization.tr_key("INSIGHTS_TOAST_NEW", [title]), 4.4, true)
+	if soundscape != null:
+		soundscape.trigger_insight_chime()
 	hud.sync_from_engine()
 
 
-func _on_player_intervention_applied(instance_id: String, event_entry: Dictionary) -> void:
-	var payload: Dictionary = event_entry.get("payload", {})
-	var delta_freq := float(payload.get("delta_frequency", 0.0))
+func _on_player_intervention_applied(_instance_id: String, _event_entry: Dictionary) -> void:
 	if world_view != null:
-		world_view.trigger_intervention_feedback(instance_id, delta_freq)
 		world_view.sync_from_state(engine)
+	if soundscape != null:
+		soundscape.sync_from_state(engine.state)
 	if hud != null:
 		hud.sync_from_engine()
 

@@ -86,6 +86,7 @@ void sky() {
 var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
 var _energy_flow_visual: EnergyFlowVisual
+var _impulse_renderer: ImpulsePropagationRenderer
 var _stardust_pivot: Node3D
 var _nebula_depth_pivot: Node3D
 var _show_relationships: bool = true
@@ -112,6 +113,10 @@ func _ready() -> void:
 	_energy_flow_visual = EnergyFlowVisual.new()
 	_energy_flow_visual.name = "EnergyFlowVisual"
 	add_child(_energy_flow_visual)
+
+	_impulse_renderer = ImpulsePropagationRenderer.new()
+	_impulse_renderer.name = "ImpulsePropagationRenderer"
+	add_child(_impulse_renderer)
 
 	camera_rig = CosmicCameraRig.new()
 	camera_rig.name = "CosmicCameraRig"
@@ -333,15 +338,24 @@ func update_all_lods() -> void:
 			var dist := camera_rig.get_distance()
 			flow_lod = ManifestationVisualIdentitySystem.LodLevel.LOW if dist >= ManifestationVisualIdentitySystem.LOD_LOW_DIST else ManifestationVisualIdentitySystem.LodLevel.HIGH
 		_energy_flow_visual.set_lod_level(flow_lod)
+		if _impulse_renderer != null:
+			_impulse_renderer.set_lod_level(flow_lod)
+
+
+func set_paused_visuals(paused: bool) -> void:
+	if _impulse_renderer != null:
+		_impulse_renderer.set_paused(paused)
 
 
 func get_visual_diagnostics() -> Dictionary:
 	var total_particles := 0
+	var total_filaments := 0
 	var lod_counts := {0: 0, 1: 0, 2: 0}
 	var profiles: Array[String] = []
 	for vis in _visuals.values():
 		var m: Dictionary = vis.get_visual_metrics()
 		total_particles += int(m["particle_count"])
+		total_filaments += int(m.get("filament_branches", 0))
 		var lvl := int(m["lod_level"])
 		lod_counts[lvl] = int(lod_counts.get(lvl, 0)) + 1
 		var pid := String(m["profile_id"])
@@ -351,6 +365,8 @@ func get_visual_diagnostics() -> Dictionary:
 		"visual_count": _visuals.size(),
 		"distinct_profiles": profiles,
 		"total_mote_particles": total_particles,
+		"total_filament_branches": total_filaments,
+		"active_impulses": _impulse_renderer.get_active_impulse_count() if _impulse_renderer != null else 0,
 		"lod_counts": lod_counts,
 	}
 
@@ -365,16 +381,31 @@ func set_relationships_visible(visible_flag: bool) -> void:
 		_energy_flow_visual.visible = visible_flag
 
 
-func trigger_intervention_feedback(instance_id: String, delta_freq: float) -> void:
-	if _visuals.has(instance_id):
-		var vis: ManifestationVisual = _visuals[instance_id]
-		vis.trigger_frequency_ripple(delta_freq)
+## Loest die neue raeumliche kosmische Impulsausbreitung aus (ersetzt alle Ringwellen!).
+func trigger_intervention_feedback(
+	instance_id: String,
+	delta_freq: float,
+	partner_ids: Array[String] = [],
+	is_harmonic: bool = true
+) -> void:
+	if _impulse_renderer == null or not _visuals.has(instance_id):
+		return
+	var src_vis: ManifestationVisual = _visuals[instance_id]
+	var partner_targets: Array[Dictionary] = []
+	for pid in partner_ids:
+		if _visuals.has(pid):
+			var p_vis: ManifestationVisual = _visuals[pid]
+			partner_targets.append({
+				"position": p_vis.global_position,
+				"callback": Callable(),
+			})
+	_impulse_renderer.spawn_impulse(src_vis.global_position, delta_freq, is_harmonic, partner_targets, 6.4)
 
 
 func trigger_partner_reaction(partner_id: String, is_strengthened: bool) -> void:
-	if partner_id != "" and _visuals.has(partner_id):
+	if _impulse_renderer != null and partner_id != "" and _visuals.has(partner_id):
 		var partner_vis: ManifestationVisual = _visuals[partner_id]
-		partner_vis.trigger_resonance_reaction_pulse(is_strengthened)
+		_impulse_renderer.spawn_target_reaction_flare(partner_vis.global_position, is_strengthened)
 
 
 func rebuild_from_state(engine: SimulationEngine) -> void:
@@ -387,23 +418,33 @@ func rebuild_from_state(engine: SimulationEngine) -> void:
 		var def_data := engine.definitions.get_definition(inst.definition_id)
 		var visual := ManifestationVisual.new()
 		add_child(visual)
-		visual.setup(inst, def_data)
+		visual.setup(inst, def_data, false)
 		_visuals[id] = visual
 
 	sync_from_state(engine)
 
 
 func sync_from_state(engine: SimulationEngine) -> void:
+	var live_ids: Dictionary = {}
 	for id in engine.state.instances.keys():
+		live_ids[id] = true
 		var inst: ManifestationInstance = engine.state.instances[id]
 		if _visuals.has(id):
 			_visuals[id].sync_from_instance(inst)
 		else:
+			# Dynamisch neu entstandene Manifestation kondensiert organisch aus Energie!
 			var def_data := engine.definitions.get_definition(inst.definition_id)
 			var visual := ManifestationVisual.new()
 			add_child(visual)
-			visual.setup(inst, def_data)
+			visual.setup(inst, def_data, engine.state.tick_count > 1)
 			_visuals[id] = visual
+
+	# Aufgeloeste Manifestationen spielen sanfte Aufloesungsanimation vor queue_free()
+	for old_id in _visuals.keys():
+		if not live_ids.has(old_id):
+			var old_vis: ManifestationVisual = _visuals[old_id]
+			_visuals.erase(old_id)
+			old_vis.play_dissolution_transition(1.15)
 
 	if _energy_flow_visual != null:
 		_energy_flow_visual.visible = _show_relationships

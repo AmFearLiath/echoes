@@ -83,6 +83,55 @@ static func run(t: TestRunner, root_node: Node) -> void:
 		t.assert_eq(lod_h, ManifestationVisualIdentitySystem.LodLevel.HIGH, "Close distance selects LOD_HIGH (%s)" % pid)
 		t.assert_eq(lod_m, ManifestationVisualIdentitySystem.LodLevel.MEDIUM, "Medium distance selects LOD_MEDIUM (%s)" % pid)
 		t.assert_eq(lod_l, ManifestationVisualIdentitySystem.LodLevel.LOW, "Far distance selects LOD_LOW (%s)" % pid)
+		var vm := vis.get_visual_metrics()
+		t.assert_true(int(vm.get("filament_branches", 0)) >= 8, "Profile '%s' builds organic branching filament network" % pid)
+
+	# 4b. Dynamische Impulsausbreitung (ImpulsePropagationRenderer – keine Ringe, Pause-sicher & kausale Ankunft)
+	var imp_renderer := ImpulsePropagationRenderer.new()
+	container.add_child(imp_renderer)
+	var arrival_fired := {"ok": false}
+	imp_renderer.spawn_impulse(
+		Vector3.ZERO,
+		0.15,
+		true,
+		[{"position": Vector3(4.0, 0.0, 0.0), "callback": func() -> void: arrival_fired["ok"] = true}],
+		6.0
+	)
+	t.assert_eq(imp_renderer.get_active_impulse_count(), 1, "ImpulsePropagationRenderer spawns active volumetric impulse")
+	imp_renderer.set_paused(true)
+	imp_renderer._process(0.8)
+	t.assert_true(not bool(arrival_fired["ok"]), "Paused ImpulsePropagationRenderer freezes visual propagation")
+	imp_renderer.set_paused(false)
+	imp_renderer._process(1.4)
+	t.assert_true(bool(arrival_fired["ok"]), "Propagating impulse triggers causal arrival reaction upon reaching partner")
+	imp_renderer._process(3.0)
+	t.assert_eq(imp_renderer.get_active_impulse_count(), 0, "Completed volumetric impulses clean up automatically")
+
+	# 4c. Entstehungs- & Aufloesungs-Uebergangsanimationen
+	var trans_inst := ManifestationInstance.create_from_definition("vis_trans_01", node_def, Vector3.ZERO, 0.0)
+	var trans_vis := ManifestationVisual.new()
+	container.add_child(trans_vis)
+	trans_vis.setup(trans_inst, node_def, true)
+	t.assert_true(trans_vis.get_transition_factor() < 0.2, "Emergence transition starts condensed near 0")
+	trans_vis._process(1.5)
+	t.assert_near(trans_vis.get_transition_factor(), 1.0, 1e-4, "Emergence transition completes cleanly to 1.0")
+	trans_vis.play_dissolution_transition(0.5)
+	t.assert_true(trans_vis.is_dissolving(), "Dissolution transition enters dissolving state")
+
+	# 4d. Prozedurale kosmische Klanglandschaft (CosmicSoundscape – streng read-only & headless-sicher)
+	var sound := CosmicSoundscape.new()
+	container.add_child(sound)
+	var sound_eng := SimulationEngine.new(defs)
+	sound_eng.initialize_default_universe(654321)
+	var f_before := sound_eng.state.get_instance("manif_resonance_node_001").frequency_hz
+	sound.sync_from_state(sound_eng.state)
+	t.assert_near(sound_eng.state.get_instance("manif_resonance_node_001").frequency_hz, f_before, 1e-9, "CosmicSoundscape never mutates simulation state")
+	var snap := sound.get_audio_snapshot()
+	t.assert_true(float(snap["target_base_hz"]) >= 110.0 and float(snap["target_base_hz"]) <= 250.0, "CosmicSoundscape maps simulation frequency into harmonic audio range")
+	sound.set_audio_enabled(false)
+	t.assert_eq(sound.is_audio_enabled(), false, "CosmicSoundscape mute toggle works")
+	sound.trigger_impulse_sound(0.65, true)
+	sound.trigger_insight_chime()
 
 	# 5. Visuelle Trennung: Resonanzfeld bleibt im Gleichgewicht sichtbar, Energiefluss-Schicht nur bei aktivem Transfer
 	var efv := EnergyFlowVisual.new()

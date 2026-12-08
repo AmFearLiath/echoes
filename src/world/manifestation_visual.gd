@@ -1,10 +1,13 @@
 class_name ManifestationVisual
 extends Node3D
 
-## Schlanker 3D-Host fuer eine Manifestations-Instanz (P1.2).
-## Delegiert Silhouette, Materialien, 6-Kanal-Zustandssynchronisation, Bewegung und
-## 3-stufiges Level-of-Detail vollstaendig an ManifestationVisualIdentitySystem.
-## Rein darstellend: veraendert niemals Simulationsdaten.
+## Schlanker 3D-Host fuer eine Manifestations-Instanz (P1.2 Extension).
+## Delegiert Silhouette, volumetrisches Cosmic Energy Field, verzweigtes Filamentnetzwerk,
+## 6-Kanal-Zustandssynchronisation, Bewegung und 3-stufiges LOD an ManifestationVisualIdentitySystem.
+## Unterstuetzt zudem visuelle Entstehungs- und Aufloesungs-Uebergaenge ohne Simulationsaenderung.
+## VOLLSTAENDIG FREI VON TORUS-RINGEN UND KREISWELLEN!
+
+signal dissolution_finished(instance_id: String)
 
 var instance_id: String = ""
 var profile_id: String = ""
@@ -13,13 +16,14 @@ var _assembly: Dictionary = {}
 var _lod_level: int = ManifestationVisualIdentitySystem.LodLevel.HIGH
 var _forced_lod: int = -1
 
-# Dezente, silhouettenschonende Auswahl- & Fokus-Indikatoren (Aufgabe J)
-var _hover_brackets: Node3D
-var _selection_brackets: Node3D
-var _focus_halo: MeshInstance3D
+# Silhouettenschonende 4-Punkt-Kristall-Fokusmarker (keine geschlossenen Ringe!)
+var _hover_markers: Node3D
+var _selection_markers: Node3D
 
-# Aktive Frequenz- & Reaktions-Impulswellen
-var _ripples: Array[Dictionary] = []
+# Entstehungs- & Aufloesungs-Uebergang (Bonus-Wunsch: dynamische Emergenz-/Aufloesungsanimation)
+var _transition_mode: String = "idle" # "idle" | "emerging" | "dissolving"
+var _transition_t: float = 1.0
+var _transition_duration: float = 1.25
 
 var _is_hovered: bool = false
 var _is_selected: bool = false
@@ -30,7 +34,7 @@ var _visual_stability: float = 0.78
 var _visual_coherence: float = 0.86
 
 
-func setup(inst: ManifestationInstance, definition: Dictionary) -> void:
+func setup(inst: ManifestationInstance, definition: Dictionary, animate_emergence: bool = false) -> void:
 	instance_id = inst.instance_id
 	name = "Visual_%s" % instance_id
 	position = inst.position
@@ -54,6 +58,9 @@ func setup(inst: ManifestationInstance, definition: Dictionary) -> void:
 	_build_state_indicators()
 	sync_from_instance(inst)
 
+	if animate_emergence:
+		play_emergence_transition(1.35)
+
 
 func _build_pick_collider() -> void:
 	var body := StaticBody3D.new()
@@ -61,30 +68,24 @@ func _build_pick_collider() -> void:
 	body.set_meta("instance_id", instance_id)
 	var shape_node := CollisionShape3D.new()
 	var sphere_shape := SphereShape3D.new()
-	sphere_shape.radius = _base_radius * 1.95
+	sphere_shape.radius = _base_radius * 2.15
 	shape_node.shape = sphere_shape
 	body.add_child(shape_node)
 	add_child(body)
 
 
 func _build_state_indicators() -> void:
-	# Dezente 4-Segment-Auswahlklammern verfaelschen niemals die Silhouette der Manifestation
-	_hover_brackets = _create_corner_brackets(_base_radius * 2.05, Color(0.50, 0.92, 1.0, 0.45), 0.34)
-	_hover_brackets.visible = false
-	add_child(_hover_brackets)
+	# Dezente 4-Punkt-Diamant-Eckmarker statt geschlossener Kreise oder Ringe
+	_hover_markers = _create_corner_diamonds(_base_radius * 2.15, Color(0.50, 0.94, 1.0, 0.55), 0.11)
+	_hover_markers.visible = false
+	add_child(_hover_markers)
 
-	_selection_brackets = _create_corner_brackets(_base_radius * 2.18, Color(0.38, 0.96, 1.0, 0.85), 0.48)
-	_selection_brackets.visible = false
-	add_child(_selection_brackets)
-
-	# Subtiler Fokus-Schimmer nur am aeusseren Rand (kein dicker knallpinker Ring mehr!)
-	_focus_halo = _create_thin_arc_ring(_base_radius * 2.38, 0.012, Color(0.72, 0.50, 1.0, 0.42))
-	_focus_halo.rotation_degrees = Vector3(18.0, 0.0, -14.0)
-	_focus_halo.visible = false
-	add_child(_focus_halo)
+	_selection_markers = _create_corner_diamonds(_base_radius * 2.35, Color(0.38, 0.98, 1.0, 0.92), 0.16)
+	_selection_markers.visible = false
+	add_child(_selection_markers)
 
 
-func _create_corner_brackets(radius: float, col: Color, arc_span: float) -> Node3D:
+func _create_corner_diamonds(radius: float, col: Color, size_v: float) -> Node3D:
 	var root_node := Node3D.new()
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -92,31 +93,17 @@ func _create_corner_brackets(radius: float, col: Color, arc_span: float) -> Node
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.albedo_color = col
 
-	var seg_mesh := ManifestationGeometryBuilders.create_open_arc_mesh(radius, arc_span, 0.022, 0.014, 12)
+	var shard := ManifestationGeometryBuilders.create_crystal_shard_mesh(size_v * 0.45, size_v * 1.6, 4)
 	for i in range(4):
-		var seg := MeshInstance3D.new()
-		seg.mesh = seg_mesh
-		seg.rotation.y = float(i) * (PI * 0.5)
-		seg.material_override = mat
-		root_node.add_child(seg)
+		var ang := float(i) * (PI * 0.5) + PI * 0.25
+		var pos := Vector3(cos(ang) * radius, 0.0, sin(ang) * radius)
+		var m := MeshInstance3D.new()
+		m.mesh = shard
+		m.position = pos
+		m.look_at_from_position(pos, Vector3.ZERO, Vector3.UP)
+		m.material_override = mat
+		root_node.add_child(m)
 	return root_node
-
-
-func _create_thin_arc_ring(radius: float, tube: float, col: Color) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var torus := TorusMesh.new()
-	torus.inner_radius = maxf(0.05, radius - tube)
-	torus.outer_radius = radius + tube
-	torus.rings = 64
-	torus.ring_segments = 8
-	mi.mesh = torus
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_color = col
-	mi.material_override = mat
-	return mi
 
 
 func sync_from_instance(inst: ManifestationInstance) -> void:
@@ -126,6 +113,38 @@ func sync_from_instance(inst: ManifestationInstance) -> void:
 	_visual_coherence = inst.coherence
 	if not _assembly.is_empty():
 		ManifestationVisualIdentitySystem.apply_simulation_state(_assembly, inst)
+
+
+## Startet eine organische visuelle Entstehungs-Uebergangsanimation (Kondensation aus Energie).
+func play_emergence_transition(duration: float = 1.35) -> void:
+	_transition_mode = "emerging"
+	_transition_t = 0.0
+	_transition_duration = maxf(0.2, duration)
+	_apply_transition_visual(0.01)
+
+
+## Startet eine organische visuelle Aufloesungs-Uebergangsanimation vor dem Entfernen.
+func play_dissolution_transition(duration: float = 1.15) -> void:
+	if _transition_mode == "dissolving":
+		return
+	_transition_mode = "dissolving"
+	_transition_t = 1.0
+	_transition_duration = maxf(0.2, duration)
+
+
+func is_dissolving() -> bool:
+	return _transition_mode == "dissolving"
+
+
+func get_transition_factor() -> float:
+	return _transition_t
+
+
+func _apply_transition_visual(f: float) -> void:
+	var eased := f * f * (3.0 - 2.0 * f)
+	scale = Vector3.ONE * lerpf(0.18, 1.0, eased)
+	if not _assembly.is_empty():
+		ManifestationVisualIdentitySystem.apply_transition_factor(_assembly, eased)
 
 
 func update_lod(camera_position: Vector3, forced_lod: int = -1) -> int:
@@ -142,61 +161,43 @@ func get_lod_level() -> int:
 
 
 func get_visual_metrics() -> Dictionary:
+	var ef: Dictionary = _assembly.get("energy_field", {})
 	return {
 		"profile_id": profile_id,
 		"lod_level": _lod_level,
 		"particle_count": int(_assembly.get("particle_count", 0)),
 		"animated_parts": Array(_assembly.get("animated_parts", [])).size(),
+		"filament_branches": Array(ef.get("filament_paths", [])).size(),
+		"transition_mode": _transition_mode,
 	}
-
-
-## Frequenz-Impulswelle bei bewusster Abstimmung durch den Spieler (Aufgabe J).
-func trigger_frequency_ripple(delta_freq: float) -> void:
-	var primary_col := Color(0.28, 0.96, 1.0, 0.88) if delta_freq >= 0.0 else Color(0.96, 0.42, 0.88, 0.88)
-	var secondary_col := Color(0.68, 0.44, 1.0, 0.68)
-	for layer_idx in range(2):
-		var col := primary_col if layer_idx == 0 else secondary_col
-		var ripple := _create_thin_arc_ring(_base_radius * (1.0 + float(layer_idx) * 0.22), 0.028 - float(layer_idx) * 0.008, col)
-		ripple.rotation_degrees = Vector3(14.0 + float(layer_idx) * 24.0, float(layer_idx) * 32.0, -12.0 * float(layer_idx))
-		add_child(ripple)
-		_ripples.append({
-			"node": ripple,
-			"mat": ripple.material_override,
-			"age": -float(layer_idx) * 0.14,
-			"duration": 1.45,
-			"color": col,
-		})
-
-
-## Dezenter Echo-Reaktionsimpuls, wenn eine verbundene Nachbar-Manifestation kausal reagiert (Aufgabe J).
-func trigger_resonance_reaction_pulse(is_strengthened: bool) -> void:
-	var col := Color(0.45, 0.98, 0.92, 0.78) if is_strengthened else Color(0.98, 0.46, 0.72, 0.78)
-	var ripple := _create_thin_arc_ring(_base_radius * 1.15, 0.020, col)
-	ripple.rotation_degrees = Vector3(-18.0, 22.0, 14.0)
-	add_child(ripple)
-	_ripples.append({
-		"node": ripple,
-		"mat": ripple.material_override,
-		"age": -0.18,
-		"duration": 1.35,
-		"color": col,
-	})
 
 
 func set_interaction_state(hovered: bool, selected: bool, focused: bool) -> void:
 	_is_hovered = hovered
 	_is_selected = selected
 	_is_focused = focused
-	if _hover_brackets != null:
-		_hover_brackets.visible = _is_hovered and not _is_selected
-	if _selection_brackets != null:
-		_selection_brackets.visible = _is_selected
-	if _focus_halo != null:
-		_focus_halo.visible = _is_focused
+	if _hover_markers != null:
+		_hover_markers.visible = _is_hovered and not _is_selected
+	if _selection_markers != null:
+		_selection_markers.visible = _is_selected or _is_focused
 
 
 func _process(delta: float) -> void:
 	_anim_time += delta
+	if _transition_mode == "emerging":
+		_transition_t = minf(1.0, _transition_t + delta / _transition_duration)
+		_apply_transition_visual(_transition_t)
+		if _transition_t >= 1.0:
+			_transition_mode = "idle"
+	elif _transition_mode == "dissolving":
+		_transition_t = maxf(0.0, _transition_t - delta / _transition_duration)
+		_apply_transition_visual(_transition_t)
+		if _transition_t <= 0.0:
+			_transition_mode = "idle"
+			dissolution_finished.emit(instance_id)
+			queue_free()
+			return
+
 	if not _assembly.is_empty():
 		ManifestationVisualIdentitySystem.animate_assembly(
 			_assembly,
@@ -208,30 +209,7 @@ func _process(delta: float) -> void:
 			_lod_level
 		)
 
-	if _selection_brackets != null and _selection_brackets.visible:
-		_selection_brackets.rotate_y(0.24 * delta)
-	if _focus_halo != null and _focus_halo.visible:
-		_focus_halo.rotate_y(-0.18 * delta)
-
-	var idx := _ripples.size() - 1
-	while idx >= 0:
-		var r: Dictionary = _ripples[idx]
-		r["age"] = float(r["age"]) + delta
-		var age := float(r["age"])
-		var node: MeshInstance3D = r["node"]
-		if age < 0.0:
-			node.visible = false
-			idx -= 1
-			continue
-		node.visible = true
-		var t := age / float(r["duration"])
-		if t >= 1.0:
-			node.queue_free()
-			_ripples.remove_at(idx)
-		else:
-			var scale_v := 1.0 + t * 3.4
-			node.scale = Vector3(scale_v, 1.0, scale_v)
-			var mat: StandardMaterial3D = r["mat"]
-			var base_col: Color = r["color"]
-			mat.albedo_color = Color(base_col.r, base_col.g, base_col.b, (1.0 - t) * (1.0 - t) * 0.85)
-		idx -= 1
+	if _selection_markers != null and _selection_markers.visible:
+		_selection_markers.rotate_y(0.28 * delta)
+		var pulse := 1.0 + sin(_anim_time * 3.0) * 0.05
+		_selection_markers.scale = Vector3.ONE * pulse

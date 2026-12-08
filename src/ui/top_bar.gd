@@ -9,6 +9,7 @@ signal time_scale_changed(new_scale: float)
 signal save_requested()
 signal load_requested()
 signal overlays_toggled(enabled: bool)
+signal audio_toggled(enabled: bool)
 signal chronicle_toggled()
 signal language_toggled()
 
@@ -28,6 +29,7 @@ var _sim_time_label: Label
 var _btn_save: Button
 var _btn_load: Button
 var _btn_overlays: Button
+var _btn_audio: Button
 var _btn_chronicle: Button
 var _btn_lang: Button
 
@@ -36,6 +38,7 @@ var _is_paused: bool = false
 var _time_scale: float = 1.0
 var _sim_time: float = 0.0
 var _overlays_enabled: bool = true
+var _audio_enabled: bool = true
 var _updating_slider: bool = false
 
 
@@ -147,6 +150,10 @@ func setup(loc: LocalizationService) -> void:
 	_btn_overlays.pressed.connect(_on_overlays_pressed)
 	right_box.add_child(_btn_overlays)
 
+	_btn_audio = Button.new()
+	_btn_audio.pressed.connect(_on_audio_pressed)
+	right_box.add_child(_btn_audio)
+
 	_btn_chronicle = Button.new()
 	_btn_chronicle.pressed.connect(func() -> void: chronicle_toggled.emit())
 	UiThemeFactory.style_button(_btn_chronicle, false, 6)
@@ -181,6 +188,13 @@ func _on_overlays_pressed() -> void:
 	overlays_toggled.emit(_overlays_enabled)
 
 
+func _on_audio_pressed() -> void:
+	_audio_enabled = not _audio_enabled
+	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
+	refresh_texts()
+	audio_toggled.emit(_audio_enabled)
+
+
 func update_state(perspective: String, paused: bool, time_scale: float, sim_time: float) -> void:
 	_active_perspective = perspective
 	_is_paused = paused
@@ -191,6 +205,7 @@ func update_state(perspective: String, paused: bool, time_scale: float, sim_time
 	UiThemeFactory.style_button(_btn_living, perspective == "living_universe", 6)
 	UiThemeFactory.style_button(_btn_pause, not paused, 5)
 	UiThemeFactory.style_button(_btn_overlays, _overlays_enabled, 6)
+	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
 
 	_btn_pause.text = "▶" if paused else "||"
 	_updating_slider = true
@@ -210,6 +225,8 @@ func refresh_texts() -> void:
 	_btn_load.text = "↺ " + _loc.tr_key("UTIL_LOAD")
 	_btn_overlays.text = "◎"
 	_btn_overlays.tooltip_text = _loc.tr_key("UTIL_OVERLAYS")
+	_btn_audio.text = "♪" if _audio_enabled else "✕♪"
+	_btn_audio.tooltip_text = _loc.tr_key("UTIL_AUDIO_ON" if _audio_enabled else "UTIL_AUDIO_OFF")
 	_btn_chronicle.text = "☰"
 	_btn_chronicle.tooltip_text = _loc.tr_key("UTIL_ARCHIVE")
 	_btn_lang.text = _loc.get_locale().to_upper()
