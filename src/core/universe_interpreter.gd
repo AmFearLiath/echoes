@@ -232,13 +232,13 @@ static func get_property_explanation(prop_id: String, loc: LocalizationService) 
 ## Kategorisiert Ereignisse fuer klare Unterscheidung in Verlauf & Chronik (Aufgabe G / P1.3).
 static func classify_event(ev_type: String) -> String:
 	match ev_type:
-		"player_intervention", "player_shaping", "player_stabilization", "experiment_completed", "sector_discovered", "manifestation_condensed":
+		"player_intervention", "player_shaping", "player_stabilization", "experiment_completed", "sector_discovered", "manifestation_condensed", "tool_impulse", "tool_modulation":
 			return "player"
-		"insight_unlocked", "analyzed", "activity_unlocked":
+		"insight_unlocked", "analyzed", "activity_unlocked", "tool_scan", "goal_completed":
 			return "insight"
-		"relationship_formed", "relationship_strengthened", "relationship_weakened", "relationship_dissolved", "coupling_surge":
+		"relationship_formed", "relationship_strengthened", "relationship_weakened", "relationship_dissolved", "coupling_surge", "player_link_created", "player_link_dissolved":
 			return "resonance"
-		"energy_flow_started", "energy_flow_reversed", "energy_flow_interrupted":
+		"energy_flow_started", "energy_flow_reversed", "energy_flow_interrupted", "energy_channeled":
 			return "energy_flow"
 		_:
 			return "autonomous"
@@ -299,8 +299,21 @@ static func format_event_text(
 			var ins_def := InsightSystem.get_definition(ins_id)
 			var title := loc.tr_key(String(ins_def.get("title_key", "STATUS_KNOWLEDGE")))
 			text = loc.tr_key("SEM_HIST_INSIGHT", [title])
-		"analyzed":
+		"analyzed", "tool_scan":
 			text = loc.tr_key("SEM_HIST_ANALYZED", [inst_name])
+		"tool_impulse":
+			text = loc.tr_key("SEM_HIST_TOOL_IMPULSE", [inst_name])
+		"player_link_created":
+			text = loc.tr_key("SEM_HIST_LINK_CREATED", [inst_name, partner_name])
+		"player_link_dissolved":
+			text = loc.tr_key("SEM_HIST_LINK_DISSOLVED", [inst_name, partner_name])
+		"energy_channeled":
+			text = loc.tr_key("SEM_HIST_ENERGY_CHANNELED", [partner_name, inst_name])
+		"tool_modulation":
+			text = loc.tr_key("SEM_HIST_TOOL_MODULATED", [inst_name])
+		"goal_completed":
+			var g_title := loc.tr_key(String(payload.get("title_key", "GOAL_1_TITLE")))
+			text = loc.tr_key("SEM_HIST_GOAL_DONE", [g_title])
 		"relationship_formed":
 			text = loc.tr_key("SEM_HIST_REL_FORMED", [inst_name, partner_name])
 		"relationship_strengthened", "coupling_surge":

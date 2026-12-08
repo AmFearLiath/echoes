@@ -8,9 +8,9 @@ extends RefCounted
 
 static func get_origin_for_event_type(ev_type: String) -> String:
 	match ev_type:
-		"player_intervention", "player_shaping", "player_stabilization", "experiment_completed", "sector_discovered":
+		"player_intervention", "player_shaping", "player_stabilization", "experiment_completed", "sector_discovered", "tool_impulse", "player_link_created", "player_link_dissolved", "energy_channeled", "tool_modulation":
 			return "player"
-		"insight_unlocked", "analyzed", "activity_unlocked":
+		"insight_unlocked", "analyzed", "activity_unlocked", "tool_scan", "goal_completed":
 			return "insight"
 		_:
 			return "autonomous"
@@ -20,15 +20,15 @@ static func get_category_for_event_type(ev_type: String) -> String:
 	match ev_type:
 		"initialized", "manifestation_condensed", "sector_discovered":
 			return "manifestation"
-		"relationship_formed", "relationship_strengthened", "relationship_weakened", "relationship_dissolved", "coupling_surge":
+		"relationship_formed", "relationship_strengthened", "relationship_weakened", "relationship_dissolved", "coupling_surge", "player_link_created", "player_link_dissolved":
 			return "resonance"
-		"energy_flow_started", "energy_flow_reversed", "energy_flow_interrupted":
+		"energy_flow_started", "energy_flow_reversed", "energy_flow_interrupted", "energy_channeled":
 			return "energy"
-		"player_intervention", "player_shaping", "player_stabilization":
+		"player_intervention", "player_shaping", "player_stabilization", "tool_impulse", "tool_modulation":
 			return "player"
 		"experiment_completed":
 			return "experiment"
-		"insight_unlocked", "analyzed", "activity_unlocked":
+		"insight_unlocked", "analyzed", "activity_unlocked", "tool_scan", "goal_completed":
 			return "insight"
 		"state_transition", "resonance_shift", "stability_warning":
 			return "state"

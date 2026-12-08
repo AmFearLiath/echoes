@@ -17,6 +17,8 @@ signal research_question_answered(question_entry: Dictionary)
 signal sector_expanded(new_instance_id: String, definition_id: String)
 signal manifestation_stabilized(instance_id: String)
 signal manifestation_shaped(instance_id: String, mode: String)
+signal goal_completed(goal_id: String)
+signal tool_action_applied(tool_id: String, instance_id: String, result: Dictionary)
 signal onboarding_changed()
 signal pause_changed(is_paused: bool)
 signal time_scale_changed(time_scale: float)
@@ -184,6 +186,22 @@ func _sync_progression_and_questions() -> void:
 	var answered_q := ResearchQuestionSystem.sync_questions(state)
 	for q in answered_q:
 		research_question_answered.emit(q)
+	var done_goals := GoalSystem.sync_completed_goals(state)
+	for gid in done_goals:
+		var g_title_key := "GOAL_1_TITLE"
+		for gspec in GoalSystem.GOALS:
+			if String(gspec["id"]) == gid:
+				g_title_key = String(gspec["title_key"])
+				break
+		state.append_history(
+			state.selected_instance_id,
+			"goal_completed",
+			"HIST_GOAL_COMPLETED",
+			{"goal_id": gid, "title_key": g_title_key},
+			"insight",
+			"insight"
+		)
+		goal_completed.emit(gid)
 
 
 func set_paused(paused: bool) -> void:
@@ -627,6 +645,346 @@ func toggle_event_bookmarked(event_id: String) -> bool:
 	return EventChronicleSystem.toggle_bookmark(state, event_id)
 
 
+# ============================================================================
+# Gameplay-Werkzeug- & Kontextinteraktions-Schnittstellen (UI -> Gameplay -> Sim)
+# ============================================================================
+
+## Werkzeug 1: Resonanzscanner – scannt Manifestation, deckt verborgene Eigenschaften auf,
+## schaltet Erkenntnisse frei und hebt latente Wechselwirkungen hervor.
+func apply_scanner_tool(instance_id: String) -> Dictionary:
+	var inst := state.get_instance(instance_id)
+	if inst == null:
+		return {"ok": false, "error": "Unknown manifestation instance."}
+	var first_scan := inst.knowledge_status != "KNOWLEDGE_ANALYZED"
+	investigate_instance(instance_id)
+	state.mark_onboarding_step("tool_used_scanner")
+	var rels := state.get_relationships_for(instance_id)
+	if not rels.is_empty():
+		notify_relationship_examined(instance_id)
+	if not first_scan:
+		state.append_history(
+			instance_id,
+			"tool_scan",
+			"HIST_ANALYZED",
+			{"definition_id": inst.definition_id, "resonance": snappedf(inst.resonance, 0.001)},
+			"insight",
+			"insight"
+		)
+	_sync_progression_and_questions()
+	var res := {
+		"ok": true,
+		"tool_id": "scanner",
+		"instance_id": instance_id,
+		"first_scan": first_scan,
+		"relationship_count": rels.size(),
+	}
+	tool_action_applied.emit("scanner", instance_id, res)
+	return res
+
+
+## Werkzeug 2: Energieimpuls – sendet einen gezielten Resonanzimpuls mit
+## manifestationstyp-spezifischer Reaktion (kein blosser Schieberegler!).
+func apply_impulse_tool(instance_id: String, target_frequency_hz: float = -1.0) -> Dictionary:
+	var inst := state.get_instance(instance_id)
+	if inst == null:
+		return {"ok": false, "error": "Unknown manifestation instance."}
+
+	var def_data := definitions.get_definition(inst.definition_id)
+	var profile := VisualProfileRegistry.resolve_profile_id(def_data)
+
+	# Partner bestimmen, um harmonische Zielrichtung zu berechnen
+	var partner_id := ""
+	var rels := state.get_relationships_for(instance_id)
+	if not rels.is_empty():
+		var r0: Dictionary = rels[0]
+		partner_id = String(r0["target_id"]) if String(r0["source_id"]) == instance_id else String(r0["source_id"])
+	else:
+		for other_id in state.get_sorted_instance_ids():
+			if other_id != instance_id:
+				partner_id = other_id
+				break
+
+	var chosen_hz := target_frequency_hz
+	if chosen_hz < 0.0:
+		var partner := state.get_instance(partner_id) if partner_id != "" else null
+		if partner != null:
+			# Sanfte harmonische Annaeherung (oder Resonanz-Akzentuierung bei bereits hohem Gleichklang)
+			var diff := absf(inst.frequency_hz - partner.frequency_hz)
+			if diff > 0.025:
+				chosen_hz = lerpf(inst.frequency_hz, partner.frequency_hz, 0.72)
+			else:
+				chosen_hz = clampf(partner.frequency_hz + 0.045, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+		else:
+			chosen_hz = clampf(inst.frequency_hz + 0.08, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+
+	var tune_res := tune_manifestation_frequency(instance_id, chosen_hz)
+	if not bool(tune_res.get("ok", false)):
+		return tune_res
+
+	# Typ-spezifische physische Reaktion der Manifestation (kein Energie-Cheating!)
+	var reaction_key := "IMPULSE_REACT_CRYSTAL"
+	match profile:
+		"profile_resonance_structure":
+			inst.coherence = clampf(inst.coherence + 0.05, 0.1, 0.99)
+			inst.resonance = clampf(inst.resonance + 0.06, 0.05, 0.99)
+			reaction_key = "IMPULSE_REACT_CRYSTAL"
+		"profile_origin_echo":
+			inst.resonance = clampf(inst.resonance + 0.08, 0.05, 0.99)
+			inst.phase = fposmod(inst.phase + 0.35, TAU)
+			reaction_key = "IMPULSE_REACT_ECHO"
+		"profile_matter_formation":
+			inst.stability = clampf(inst.stability + 0.07, 0.15, 0.99)
+			reaction_key = "IMPULSE_REACT_MATTER"
+		"profile_stellar_phenomenon":
+			inst.intensity = clampf(inst.intensity + 0.09, 0.10, 0.99)
+			reaction_key = "IMPULSE_REACT_STELLAR"
+		"profile_unknown_anomaly":
+			inst.phase = fposmod(inst.phase + 0.85, TAU)
+			inst.stability = clampf(inst.stability - 0.04, 0.20, 0.99)
+			reaction_key = "IMPULSE_REACT_VOID"
+		_:
+			inst.resonance = clampf(inst.resonance + 0.05, 0.05, 0.99)
+
+	state.mark_onboarding_step("tool_used_impulse")
+	resonance_system.evaluate_relationships_now(state)
+	_sync_progression_and_questions()
+
+	tune_res["tool_id"] = "impulse"
+	tune_res["reaction_key"] = reaction_key
+	tune_res["profile"] = profile
+	if String(tune_res.get("partner_id", "")) == "" and partner_id != "":
+		tune_res["partner_id"] = partner_id
+	tool_action_applied.emit("impulse", instance_id, tune_res)
+	return tune_res
+
+
+## Werkzeug 3: Verbindungsgenerator – knuepft eine neue reale Resonanzverbindung
+## zwischen zwei beliebigen Manifestationen oder staerkt eine bestehende Kopplung.
+func apply_link_generator_tool(source_id: String, target_id: String, dissolve_existing: bool = false) -> Dictionary:
+	var src := state.get_instance(source_id)
+	var dst := state.get_instance(target_id)
+	if src == null or dst == null or source_id == target_id:
+		return {"ok": false, "error": "Two distinct manifestations are required for linking."}
+
+	var existing := state.get_relationship_between(source_id, target_id)
+	if dissolve_existing and not existing.is_empty():
+		var removed := state.remove_relationship(String(existing.get("relationship_id", "")))
+		var ev_dis := state.append_history(
+			source_id,
+			"player_link_dissolved",
+			"HIST_LINK_DISSOLVED",
+			{"partner_id": target_id, "relationship_id": String(removed.get("relationship_id", ""))},
+			"player",
+			"resonance"
+		)
+		energy_flow_system.step(state, 0.1)
+		_sync_progression_and_questions()
+		var res_dis := {"ok": true, "tool_id": "link_generator", "mode": "dissolved", "partner_id": target_id, "event": ev_dis}
+		tool_action_applied.emit("link_generator", source_id, res_dis)
+		return res_dis
+
+	# Frequenzen sanft in gemeinsamen Resonanzkorridor fuehren
+	var mid_hz := clampf((src.frequency_hz + dst.frequency_hz) * 0.5, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	src.frequency_hz = lerpf(src.frequency_hz, mid_hz, 0.65)
+	dst.frequency_hz = lerpf(dst.frequency_hz, mid_hz, 0.55)
+	var src_def := definitions.get_definition(src.definition_id)
+	var dst_def := definitions.get_definition(dst.definition_id)
+	src.frequency_offset = clampf(src.frequency_hz - float(src_def.get("base_properties", {}).get("frequency_hz", src.frequency_hz)), -0.95, 0.95)
+	dst.frequency_offset = clampf(dst.frequency_hz - float(dst_def.get("base_properties", {}).get("frequency_hz", dst.frequency_hz)), -0.95, 0.95)
+
+	var harmony := ResonanceSystem.compute_frequency_harmony(src.frequency_hz, dst.frequency_hz)
+	var phase_sync := ResonanceSystem.compute_phase_sync(src.phase, dst.phase)
+	var mode := "strengthened"
+	if existing.is_empty():
+		mode = "created"
+		var new_rel_id := state.generate_next_relationship_id()
+		state.add_relationship(
+			new_rel_id,
+			source_id,
+			target_id,
+			"REL_TYPE_HARMONIC_COUPLING",
+			clampf(0.58 + harmony * 0.28, 0.45, 0.95),
+			harmony,
+			phase_sync,
+			"active"
+		)
+	else:
+		for rel in state.relationships:
+			if String(rel.get("relationship_id", "")) == String(existing.get("relationship_id", "")):
+				rel["strength"] = clampf(float(rel.get("strength", 0.5)) + 0.16, 0.25, 0.99)
+				rel["harmony"] = maxf(float(rel.get("harmony", 0.5)), harmony)
+				rel["pattern_state"] = "resonant_peak" if float(rel["strength"]) >= 0.85 else "active"
+				break
+
+	state.mark_onboarding_step("tool_used_link_generator")
+	var ev := state.append_history(
+		source_id,
+		"player_link_created",
+		"HIST_LINK_CREATED",
+		{"partner_id": target_id, "mode": mode, "harmony": snappedf(harmony, 0.001)},
+		"player",
+		"resonance"
+	)
+	resonance_system.evaluate_relationships_now(state)
+	energy_flow_system.step(state, 0.1)
+	var unlocked_rel := insight_system.on_relationship_examined(state, source_id)
+	for ins in unlocked_rel:
+		insight_unlocked.emit(ins)
+	var unlocked_shape := insight_system.on_shaping_applied(state, source_id, String(ev.get("event_id", "")))
+	for ins in unlocked_shape:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+
+	var res := {
+		"ok": true,
+		"tool_id": "link_generator",
+		"mode": mode,
+		"source_id": source_id,
+		"partner_id": target_id,
+		"harmony": harmony,
+		"event": ev,
+	}
+	tool_action_applied.emit("link_generator", source_id, res)
+	manifestation_shaped.emit(source_id, "link")
+	return res
+
+
+## Werkzeug 4: Stabilisator – daempft Schwankungen und bewahrt instabile Zustaende.
+func apply_stabilizer_tool(instance_id: String) -> Dictionary:
+	var res := stabilize_manifestation(instance_id)
+	if bool(res.get("ok", false)):
+		state.mark_onboarding_step("tool_used_stabilizer")
+		_sync_progression_and_questions()
+		res["tool_id"] = "stabilizer"
+		tool_action_applied.emit("stabilizer", instance_id, res)
+	return res
+
+
+## Werkzeug 5: Manipulator – moduliert Struktur, Phase und Schwingungscharakter einer Manifestation.
+func apply_manipulator_tool(instance_id: String, mode: String = "modulate") -> Dictionary:
+	var inst := state.get_instance(instance_id)
+	if inst == null:
+		return {"ok": false, "error": "Unknown manifestation instance."}
+
+	if mode == "condense":
+		var cond := shape_condense_manifestation(instance_id)
+		if bool(cond.get("ok", false)):
+			state.mark_onboarding_step("tool_used_manipulator")
+			_sync_progression_and_questions()
+			cond["tool_id"] = "manipulator"
+			tool_action_applied.emit("manipulator", instance_id, cond)
+		return cond
+
+	var def_data := definitions.get_definition(inst.definition_id)
+	var base_freq := float(def_data.get("base_properties", {}).get("frequency_hz", inst.frequency_hz))
+	var old_freq := inst.frequency_hz
+	# Struktur-Modulation: hebt innere Ordnung & schaltet in eine harmonisch reichere Schwingungsmode
+	var shift := 0.065 if inst.frequency_hz <= base_freq else -0.055
+	inst.frequency_hz = clampf(inst.frequency_hz + shift, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	inst.frequency_offset = clampf(inst.frequency_hz - base_freq, -0.95, 0.95)
+	inst.coherence = clampf(inst.coherence + 0.09, 0.12, 0.99)
+	inst.intensity = clampf(inst.intensity + 0.07, 0.12, 0.99)
+	inst.phase = fposmod(inst.phase + 0.62, TAU)
+	inst.updated_at_sim_time = state.sim_time
+	if inst.resonance >= 0.72 and inst.coherence >= 0.80:
+		inst.state_key = "STATE_RESONANCE_PEAK"
+
+	state.mark_onboarding_step("tool_used_manipulator")
+	var ev := state.append_history(
+		instance_id,
+		"tool_modulation",
+		"HIST_TOOL_MODULATED",
+		{
+			"old_frequency": snappedf(old_freq, 0.001),
+			"new_frequency": snappedf(inst.frequency_hz, 0.001),
+			"coherence": snappedf(inst.coherence, 0.001),
+		},
+		"player",
+		"player"
+	)
+	resonance_system.evaluate_relationships_now(state)
+	var unlocked := insight_system.on_shaping_applied(state, instance_id, String(ev.get("event_id", "")))
+	for ins in unlocked:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+
+	var partner_id := ""
+	var rels := state.get_relationships_for(instance_id)
+	if not rels.is_empty():
+		var r0: Dictionary = rels[0]
+		partner_id = String(r0["target_id"]) if String(r0["source_id"]) == instance_id else String(r0["source_id"])
+
+	var res := {
+		"ok": true,
+		"tool_id": "manipulator",
+		"mode": "modulate",
+		"instance_id": instance_id,
+		"partner_id": partner_id,
+		"new_frequency": inst.frequency_hz,
+		"event": ev,
+	}
+	tool_action_applied.emit("manipulator", instance_id, res)
+	manifestation_shaped.emit(instance_id, "modulate")
+	return res
+
+
+## Direkte Kontextaktion "Energie zufuehren":
+## Kanalisiert real existierende Energie vom energiereichsten Partner zur Ziel-Manifestation
+## unter strikter Nullsummen-Energieerhaltung!
+func apply_feed_energy_action(target_id: String, amount: float = 12.0) -> Dictionary:
+	var target := state.get_instance(target_id)
+	if target == null:
+		return {"ok": false, "error": "Unknown target manifestation."}
+
+	var best_donor: ManifestationInstance = null
+	for inst in state.instances.values():
+		if inst.instance_id == target_id:
+			continue
+		if inst.energy_potential > 28.0:
+			if best_donor == null or inst.energy_potential > best_donor.energy_potential:
+				best_donor = inst
+
+	if best_donor == null:
+		return {"ok": false, "error": "No partner manifestation has transferable energy reserve."}
+
+	var transfer := clampf(amount, 4.0, best_donor.energy_potential - 20.0)
+	if transfer <= 0.5:
+		return {"ok": false, "error": "Insufficient transferable energy."}
+
+	# STRIKTE NULLSUMMEN-ENERGIEERHALTUNG!
+	best_donor.energy_potential -= transfer
+	target.energy_potential += transfer
+	target.intensity = clampf(target.intensity + 0.08, 0.1, 0.99)
+	target.resonance = clampf(target.resonance + 0.05, 0.05, 0.99)
+	target.updated_at_sim_time = state.sim_time
+	best_donor.updated_at_sim_time = state.sim_time
+
+	state.mark_onboarding_step("energy_channeled")
+	var ev := state.append_history(
+		target_id,
+		"energy_channeled",
+		"HIST_ENERGY_CHANNELED",
+		{"donor_id": best_donor.instance_id, "partner_id": best_donor.instance_id, "amount": snappedf(transfer, 0.01)},
+		"player",
+		"energy"
+	)
+	resonance_system.evaluate_relationships_now(state)
+	energy_flow_system.step(state, 0.1)
+	_sync_progression_and_questions()
+
+	var res := {
+		"ok": true,
+		"tool_id": "feed_energy",
+		"target_id": target_id,
+		"donor_id": best_donor.instance_id,
+		"partner_id": best_donor.instance_id,
+		"transferred": transfer,
+		"event": ev,
+	}
+	tool_action_applied.emit("feed_energy", target_id, res)
+	return res
+
+
 func get_summary_metrics() -> Dictionary:
 	var total_phenomena := state.instances.size()
 	var analyzed_count := 0
@@ -646,6 +1004,7 @@ func get_summary_metrics() -> Dictionary:
 		"phenomena": total_phenomena,
 		"resonances": state.relationships.size(),
 		"knowledge_percent": int(round(knowledge_ratio * 100.0)),
+		"progress_percent": GoalSystem.compute_progress_percent(state),
 		"journey_phase_index": int(journey.get("index", 1)),
 		"journey_phase_title_key": String(journey.get("title_key", "JOURNEY_PHASE_1_TITLE")),
 	}

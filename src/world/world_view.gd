@@ -479,6 +479,61 @@ func focus_camera_on_instance(instance_id: String) -> void:
 		camera_rig.focus_on_position(vis.global_position, 7.2)
 
 
+func project_instance_to_screen(instance_id: String) -> Dictionary:
+	if camera_rig == null or camera_rig.camera == null or not _visuals.has(instance_id):
+		return {"visible": false, "pos": Vector2.ZERO}
+	var vis: ManifestationVisual = _visuals[instance_id]
+	var world_p := vis.global_position
+	if camera_rig.camera.is_position_behind(world_p):
+		return {"visible": false, "pos": Vector2.ZERO}
+	return {"visible": true, "pos": camera_rig.camera.unproject_position(world_p)}
+
+
+func project_relationship_midpoint(source_id: String, target_id: String) -> Dictionary:
+	if camera_rig == null or camera_rig.camera == null:
+		return {"visible": false, "pos": Vector2.ZERO}
+	if not _visuals.has(source_id) or not _visuals.has(target_id):
+		return {"visible": false, "pos": Vector2.ZERO}
+	var p_a: Vector3 = (_visuals[source_id] as ManifestationVisual).global_position
+	var p_b: Vector3 = (_visuals[target_id] as ManifestationVisual).global_position
+	var mid := (p_a + p_b) * 0.5 + Vector3(0.0, 0.35, 0.0)
+	if camera_rig.camera.is_position_behind(mid):
+		return {"visible": false, "pos": Vector2.ZERO}
+	return {"visible": true, "pos": camera_rig.camera.unproject_position(mid)}
+
+
+func trigger_tool_visual_feedback(tool_id: String, instance_id: String, partner_id: String = "", is_harmonic: bool = true) -> void:
+	if not _visuals.has(instance_id):
+		return
+	var vis: ManifestationVisual = _visuals[instance_id]
+	var origin := vis.global_position
+	var partners: Array[String] = []
+	if partner_id != "" and _visuals.has(partner_id):
+		partners.append(partner_id)
+
+	match tool_id:
+		"scanner":
+			if _impulse_renderer != null:
+				_impulse_renderer.spawn_target_reaction_flare(origin, true)
+		"impulse":
+			trigger_intervention_feedback(instance_id, 0.14 if is_harmonic else -0.18, partners, is_harmonic)
+		"link_generator":
+			trigger_intervention_feedback(instance_id, 0.16, partners, true)
+		"stabilizer":
+			if _impulse_renderer != null:
+				_impulse_renderer.spawn_target_reaction_flare(origin, true)
+		"manipulator":
+			trigger_intervention_feedback(instance_id, 0.12, partners, true)
+		"feed_energy":
+			if partner_id != "" and _visuals.has(partner_id):
+				trigger_intervention_feedback(partner_id, 0.18, [instance_id], true)
+			elif _impulse_renderer != null:
+				_impulse_renderer.spawn_target_reaction_flare(origin, true)
+		_:
+			if _impulse_renderer != null:
+				_impulse_renderer.spawn_target_reaction_flare(origin, is_harmonic)
+
+
 func _refresh_visual_indicators() -> void:
 	for id in _visuals.keys():
 		var vis: ManifestationVisual = _visuals[id]

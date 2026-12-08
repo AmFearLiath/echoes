@@ -89,7 +89,8 @@ func _handle_keyboard_pan(delta: float) -> void:
 		forward = forward.normalized()
 		right.y = 0.0
 		right = right.normalized()
-		var speed := KEYBOARD_PAN_SPEED * _speed_mult * (_current_distance / 10.0)
+		var boost := 2.6 if Input.is_key_pressed(KEY_SHIFT) else 1.0
+		var speed := KEYBOARD_PAN_SPEED * _speed_mult * boost * (_current_distance / 10.0)
 		_target_pivot += (right * move_dir.x + forward * move_dir.y) * speed * delta
 
 	if Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_EQUAL):

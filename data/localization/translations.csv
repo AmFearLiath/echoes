@@ -495,3 +495,161 @@ SETTINGS_RESET,Standardwerte,Reset Defaults
 ACTION_EXPERIMENT_NOW,△ Experiment durchführen,△ Run Experiment
 ACTION_STABILIZE_NOW,⛨ Harmonisch stabilisieren,⛨ Stabilize Harmonically
 ACTION_SHAPE_NOW,❖ Resonanz gestalten,❖ Shape Resonance
+
+NAV_JOURNEY,Kosmische Reise,Cosmic Journey
+NAV_DISCOVERIES,Entdeckungen,Discoveries
+NAV_ARCHIVE,Archiv,Archive
+NAV_GOALS,Ziele,Goals
+NAV_HELP_TIP,Hilfe & Steuerung,Help & Controls
+NAV_SAVES_TIP,Spielstände & Synchronisation,Saves & Sync
+GOAL_CARD_HEADER,Aktuelles Ziel,Current Goal
+GOAL_REWARD_PREFIX,Freischaltung:,Unlocks:
+GOAL_1_TITLE,Die Resonanz erforschen,Explore the Resonance
+GOAL_1_DESC,"Entdecke das Wesen der kristallinen Manifestation und erlebe ihre lebendige Reaktion.","Discover the essence of the crystalline manifestation and witness its living response."
+GOAL_1_REWARD,Verbindungsgenerator & Experimentieren,Link Generator & Experiment
+GOAL_1_STEP_1,Untersuche die kristalline Manifestation,Investigate the crystalline manifestation
+GOAL_1_STEP_2,Wende einen Resonanzimpuls an,Apply a resonance impulse
+GOAL_1_STEP_3,Beobachte die Reaktion,Observe the reaction
+GOAL_2_TITLE,Kosmische Verbindungen knüpfen,Forge Cosmic Connections
+GOAL_2_DESC,"Verbinde Manifestationen gezielt und prüfe deine Hypothese im Experiment.","Link manifestations intentionally and test your hypothesis through experimentation."
+GOAL_2_REWARD,Stabilisator · Manipulator & Gestalten,Stabilizer · Manipulator & Shape
+GOAL_2_STEP_1,Prüfe oder knüpfe eine Resonanzverbindung,Inspect or forge a resonance link
+GOAL_2_STEP_2,Führe ein kontrolliertes Experiment durch,Run a controlled experiment
+GOAL_2_STEP_3,Gewinne 4 Erkenntnisse über das Universum,Gain 4 insights about the universe
+GOAL_3_TITLE,Bewahren oder Wandeln,Preserve or Transform
+GOAL_3_DESC,"Triff eine bewusste Entscheidung: Stabilisiere das Gleichgewicht oder moduliere die Struktur.","Make a deliberate choice: stabilize equilibrium or modulate the structure."
+GOAL_3_REWARD,Erweitern & Sektor-Sonde,Expand & Sector Probe
+GOAL_3_STEP_1,Stabilisiere oder moduliere eine Manifestation,Stabilize or modulate a manifestation
+GOAL_3_STEP_2,Leite Energie über eine Resonanzbrücke weiter,Channel energy across a resonance bridge
+GOAL_3_STEP_3,Erlebe die Konsequenz in der Entwicklung,Witness the consequence in evolution
+GOAL_4_TITLE,Jenseits des Ursprungs,Beyond the Origin
+GOAL_4_DESC,"Sondiere äußere Regionen des Kosmos und begegne unbekannten Phänomenfamilien.","Probe outer cosmic regions and encounter unknown phenomenon families."
+GOAL_4_REWARD,Neue Phänomenfamilien & tiefere Wechselwirkungen,New phenomenon families & deeper interactions
+GOAL_4_STEP_1,Sondiere einen äußeren kosmischen Sektor,Probe an outer cosmic sector
+GOAL_4_STEP_2,Scanne eine neu entdeckte Phänomenfamilie,Scan a newly discovered phenomenon family
+GOAL_4_STEP_3,Verbinde zwei verschiedene Phänomenfamilien,Connect two distinct phenomenon families
+GOAL_5_TITLE,Die Symphonie der Schöpfung,The Symphony of Creation
+GOAL_5_DESC,"Erschließe alle äußeren Sektoren und kondensiere eigene kosmische Strukturen.","Explore every outer sector and condense your own cosmic structures."
+GOAL_5_REWARD,Offene kosmische Schöpfungs-Sandbox,Open cosmic creation sandbox
+GOAL_5_STEP_1,Entdecke alle drei äußeren Phänomenfamilien,Discover all three outer phenomenon families
+GOAL_5_STEP_2,Kondensiere eine neue Struktur aus Energie,Condense a new structure from energy
+GOAL_5_STEP_3,Sammle mindestens 9 Erkenntnisse,Gather at least 9 insights
+TOOL_SCANNER_NAME,Resonanzscanner,Resonance Scanner
+TOOL_SCANNER_DESC,"Untersucht Manifestationen, enthüllt verborgene Eigenschaften und macht Wechselwirkungen sichtbar.","Scans manifestations, reveals hidden traits, and unveils subtle interactions."
+TOOL_IMPULSE_NAME,Energieimpuls,Energy Impulse
+TOOL_IMPULSE_DESC,"Sendet einen gezielten kosmischen Impuls und löst typabhängige Reaktionen im Raum aus.","Emits a targeted cosmic impulse and triggers type-specific spatial reactions."
+TOOL_LINK_NAME,Verbindungsgenerator,Link Generator
+TOOL_LINK_DESC,"Verbindet zwei Manifestationen zu einer Resonanzbrücke oder stärkt bestehende Kopplungen.","Connects two manifestations into a resonance bridge or strengthens existing couplings."
+TOOL_STABILIZER_NAME,Stabilisator,Stabilizer
+TOOL_STABILIZER_DESC,"Beruhigt instabile Manifestationen, verhindert Zerfall und bewahrt seltene Zustände.","Calms unstable manifestations, slows decay, and preserves rare states."
+TOOL_MANIPULATOR_NAME,Manipulator,Manipulator
+TOOL_MANIPULATOR_DESC,"Moduliert Schwingungsstruktur und Erscheinungsform für bewusste Wandlungen.","Modulates vibrational structure and form for deliberate transformations."
+TOOL_PROBE_NAME,Sektor-Sonde,Sector Probe
+TOOL_PROBE_DESC,"Sondiert entfernte kosmische Sektoren, um neue Phänomenfamilien zu entdecken.","Probes distant cosmic sectors to discover new phenomenon families."
+TOOL_CATALYST_NAME,Katalysator,Catalyst
+TOOL_CATALYST_DESC,"Kondensiert eine neue Manifestation aus gebundenem Energieüberschuss (Nullsumme).","Condenses a new manifestation from conserved excess energy (zero-sum)."
+TOOL_UNLOCK_LINK,Wird freigeschaltet nach dem ersten Scan einer Manifestation.,Unlocks after scanning your first manifestation.
+TOOL_UNLOCK_STABILIZER,Wird freigeschaltet nach dem ersten Resonanzimpuls.,Unlocks after emitting your first resonance impulse.
+TOOL_UNLOCK_MANIPULATOR,Wird freigeschaltet nach Erforschung der ersten Resonanzverbindung.,Unlocks after exploring your first resonance connection.
+TOOL_UNLOCK_PROBE,Wird freigeschaltet mit dem Aktivitätsbereich Erweitern.,Unlocks together with the Expand activity area.
+TOOL_UNLOCK_CATALYST,Wird freigeschaltet nach 2 äußeren Sektoren und 8 Erkenntnissen.,Unlocks after 2 outer sectors and 8 insights.
+TOOL_LOCKED_LABEL,Gesperrt,Locked
+TOOL_LINK_PROMPT,Wähle eine zweite Manifestation zum Verbinden (ESC zum Abbrechen).,Select a second manifestation to connect (ESC to cancel).
+TOOL_EQUIPPED_HINT,%s ausgerüstet – klicke eine Manifestation in der Welt.,%s equipped – click a manifestation in the universe.
+TOOL_TIER_TAG,Stufe %d,Tier %d
+CTX_INVESTIGATE,Untersuchen,Investigate
+CTX_SCAN,Scannen,Scan
+CTX_CONNECT,Verbinden,Connect
+CTX_IMPULSE,Impuls,Impulse
+CTX_MODULATE,Modulieren,Modulate
+CTX_STABILIZE,Stabilisieren,Stabilize
+PANEL_SEC_INTERACTIONS,Interaktionen,Interactions
+PANEL_SEC_OBSERVATION,Beobachtung,Observation
+PANEL_ACT_SCAN,Manifestation scannen,Scan Manifestation
+PANEL_ACT_IMPULSE,Resonanzimpuls senden,Send Resonance Impulse
+PANEL_ACT_CONNECT,Verbinden,Connect
+PANEL_ACT_FEED_ENERGY,Energie zuführen,Channel Energy
+PANEL_ACT_MODULATE,Struktur modulieren,Modulate Structure
+PANEL_ACT_STABILIZE,Zustand stabilisieren,Stabilize State
+PANEL_ACT_TUNE_FINE,Feinabstimmung (Frequenz),Fine Tuning (Frequency)
+PANEL_OBS_STAGE_1,Keim,Seed
+PANEL_OBS_STAGE_2,Resonant,Resonant
+PANEL_OBS_STAGE_3,Entfaltet,Evolved
+TRAIT_HARMONIC,Harmonisch,Harmonic
+TRAIT_DISSONANT,Spannungsreich,Dissonant
+TRAIT_PULSING,Schwingend,Pulsing
+TRAIT_STABLE,Stabil,Stable
+TRAIT_DYNAMIC,Bewegt,Dynamic
+TRAIT_UNSTABLE,Instabil,Unstable
+TRAIT_REACTIVE,Reaktiv,Reactive
+TRAIT_ENERGETIC,Energiereich,Energetic
+TRAIT_ANOMALOUS,Anomal,Anomalous
+TRAIT_RADIANT,Strahlend,Radiant
+TRAIT_CONDENSED,Verdichtet,Condensed
+CTRL_ACTION,Aktion / Interagieren,Action / Interact
+CTRL_ROTATE,Kamera drehen,Rotate Camera
+CTRL_ZOOM,Zoom,Zoom
+CTRL_MOVE,Bewegen,Move
+CTRL_FAST,Schnellflug,Fast Flight
+PROGRESS_LABEL,Fortschritt,Progress
+WORLD_REL_BADGE_TITLE,Resonanzverbindung,Resonance Link
+WORLD_REL_STRONG,Stark (%d %%),Strong (%d %%)
+WORLD_REL_BALANCED,Ausgewogen (%d %%),Balanced (%d %%)
+WORLD_REL_FRAGILE,Zart (%d %%),Fragile (%d %%)
+IMPULSE_REACT_CRYSTAL,Kristalline Struktur verstärkt den Gleichklang und strahlt klare Filamente aus.,Crystalline structure amplifies harmony and radiates clear filaments.
+IMPULSE_REACT_ECHO,Das Harmonische Echo wirft die Schwingung verstärkt in den Raum zurück.,The Harmonic Echo mirrors the oscillation back across space.
+IMPULSE_REACT_MATTER,Der Materie-Keim verdichtet sich und gewinnt spürbar an innerer Stabilität.,The Matter Nucleus condenses and gains noticeable inner stability.
+IMPULSE_REACT_STELLAR,Die Sternenglut flammt auf und intensiviert ihre kosmische Strahlung.,The Stellar Ember flares up and intensifies its cosmic radiance.
+IMPULSE_REACT_VOID,Die Leere-Anomalie verschluckt den Impuls und kippt ihre Phase unruhig.,The Void Anomaly absorbs the impulse and shifts its phase restlessly.
+TOAST_SCAN_DONE,Resonanzscanner: Verborgene Eigenschaften und Muster aufgedeckt.,Resonance Scanner: Hidden traits and patterns unveiled.
+TOAST_LINK_CREATED,Neue Resonanzverbindung zwischen %s und %s geknüpft.,New resonance link forged between %s and %s.
+TOAST_LINK_STRENGTHENED,Resonanzverbindung zwischen %s und %s spürbar verstärkt.,Resonance link between %s and %s strengthened.
+TOAST_ENERGY_FED,Energie aus %s gezielt zu %s geleitet (Nullsummen-Erhaltung).,Energy channeled from %s to %s (zero-sum conserved).
+TOAST_MODULATED,Struktur von %s moduliert – neue Schwingungsmode aktiv.,Structure of %s modulated – new oscillation mode active.
+TOAST_GOAL_DONE,Ziel erreicht: %s!,Goal completed: %s!
+TOAST_NO_ENERGY_PARTNER,Kein Partner verfügt derzeit über übertragbare Energiereserve.,No partner currently holds transferable energy reserve.
+SEM_HIST_TOOL_IMPULSE,Ein gezielter Energieimpuls traf %s und löste eine Reaktion aus.,A targeted energy impulse struck %s and triggered a reaction.
+SEM_HIST_LINK_CREATED,Du hast eine Resonanzverbindung zwischen %s und %s geknüpft.,You forged a resonance link between %s and %s.
+SEM_HIST_LINK_DISSOLVED,Die Resonanzverbindung zwischen %s und %s wurde gelöst.,The resonance link between %s and %s was dissolved.
+SEM_HIST_ENERGY_CHANNELED,Energie wurde von %s gezielt zu %s geleitet.,Energy was channeled from %s to %s.
+SEM_HIST_TOOL_MODULATED,Du hast die innere Struktur von %s moduliert.,You modulated the inner structure of %s.
+SEM_HIST_GOAL_DONE,Spielziel abgeschlossen: %s.,Goal completed: %s.
+HIST_LINK_CREATED,Resonanzverbindung geknüpft.,Resonance link created.
+HIST_LINK_DISSOLVED,Resonanzverbindung gelöst.,Resonance link dissolved.
+HIST_ENERGY_CHANNELED,Energie über Resonanzbrücke geleitet.,Energy channeled across resonance bridge.
+HIST_TOOL_MODULATED,Manifestationsstruktur moduliert.,Manifestation structure modulated.
+HIST_GOAL_COMPLETED,Spielziel erreicht.,Goal completed.
+VIEW_DISCOVERIES_SUB,"Entdeckte Phänomenfamilien und reale Erkenntnisse aus deinem lebendigen Universum.","Discovered phenomenon families and real insights from your living universe."
+VIEW_DISCOVERIES_PHENOMENA,Entdeckte Phänomene,Discovered Phenomena
+VIEW_DISCOVERIES_INSIGHTS,Erkenntnisse über den Kosmos,Cosmic Insights
+VIEW_ARCHIVE_SUB,"Chronik aller autonomen Ereignisse, Spielereingriffe und kausalen Kettenreaktionen.","Chronicle of all autonomous events, player actions, and causal chain reactions."
+VIEW_GOALS_SUB,"Aktive Spielziele, offene Forschungsfragen und deine kosmische Reise.","Active goals, open research questions, and your cosmic journey."
+VIEW_GOALS_SECTION_ACTIVE,Spielziele & Fortschritt,Goals & Progress
+VIEW_GOALS_SECTION_RQ,Offene Forschungsfragen,Open Research Questions
+VIEW_GOALS_SECTION_JOURNEY,Kosmische Reise (6 Phasen),Cosmic Journey (6 Phases)
+VIEW_HELP_TITLE,Hilfe & Steuerung,Help & Controls
+VIEW_HELP_SUB,"Entdecke das Universum direkt in der 3D-Welt: Klicke Manifestationen für das radiale Aktionsmenü oder nutze Werkzeuge am unteren Rand.","Explore the universe directly in 3D: click manifestations for the radial action menu or equip tools along the bottom bar."
+VIEW_HELP_SEC_CONTROLS,Kamerasteuerung & Navigation,Camera Controls & Navigation
+VIEW_HELP_SEC_TOOLS,Die kosmischen Werkzeuge,The Cosmic Tools
+VIEW_HELP_SEC_ACTIVITIES,Die sieben Aktivitätsbereiche,The Seven Activity Domains
+VIEW_BACK_TO_UNIVERSE,Zurück zur Kosmischen Reise,Return to Cosmic Journey
+BTN_CANCEL,Schließen,Close
+BTN_CLOSE_TIP,Panel schließen,Close panel
+BTN_INFLUENCE_APPLY,Impuls anwenden,Apply Impulse
+BTN_PIN_TIP,Panel anheften,Pin panel
+BTN_SETTINGS_TIP,Einstellungen,Settings
+BTN_TECH_MODE_TIP,Expertenansicht (Technische Werte),Expert View (Technical Values)
+FLOW_NONE,Energie im Gleichgewicht,Energy in equilibrium
+KNOWLEDGE_STAGE_UNKNOWN,Unbekannt,Unknown
+KNOWLEDGE_STAGE_OBSERVED,Beobachtet,Observed
+KNOWLEDGE_STAGE_INVESTIGATED,Untersucht,Investigated
+KNOWLEDGE_STAGE_UNDERSTOOD,Verstanden,Understood
+KNOWLEDGE_STAGE_EXPERIMENTALLY_CONFIRMED,Experimentell bestätigt,Experimentally Confirmed
+ONBOARD_DISMISS,Ausblenden,Dismiss
+PROP_ENERGY,Energiepotenzial,Energy Potential
+SEM_FLOW_IN,Empfängt Energie von %s,Receiving energy from %s
+SEM_FLOW_OUT,Energie fließt hinüber zu %s,Energy flows toward %s
+TAB_HISTORY,Verlauf,History
+TAB_PROPERTIES,Eigenschaften,Properties
+TAB_RELATIONSHIPS,Beziehungen,Relationships
+BTN_PAUSE,Pause / Fortsetzen,Pause / Resume
