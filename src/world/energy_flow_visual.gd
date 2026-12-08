@@ -1,72 +1,94 @@
 class_name EnergyFlowVisual
 extends Node3D
 
-## Epische 3D-Visualisierung aktiver Resonanzbruecken und gerichteter Energiefluesse (P1.1).
-## Kombiniert einen leuchtenden Plasmakern-Kanal mit zwei gegenlaeufig verflochtenen
-## GPU-Helix-Energiefaeden und 16 gerichteten Kometen-Energiepulsen (Quelle -> Ziel).
-## Rein darstellend: liest ausschliesslich reale Relationships & EnergyFlows aus UniverseState.
+## Klare visuelle Trennung zwischen RESONANZ (stehendes Interferenz-Wellenfeld)
+## und ENERGIEFLUSS (gerichteter, partikelgetragener Energietransport Quelle -> Ziel) (P1.2 Aufgabe F).
+## Rein darstellend: synchronisiert sich ausschliesslich mit UniverseState.relationships & energy_flows.
 
-const CORE_BRIDGE_SHADER := """
+# Schicht 1: Stehendes Resonanz-Interferenzfeld (keine Transportrichtung – reine Kopplung/Gleichklang)
+const RESONANCE_FIELD_SHADER := """
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 
-uniform vec4 u_color : source_color = vec4(0.28, 0.92, 1.0, 0.85);
-uniform float u_strength : hint_range(0.0, 1.0) = 0.8;
-uniform float u_flow_speed : hint_range(-6.0, 6.0) = 1.6;
+uniform vec4 u_color : source_color = vec4(0.48, 0.36, 1.0, 0.70);
+uniform float u_strength : hint_range(0.0, 1.0) = 0.78;
+uniform float u_harmony : hint_range(0.0, 1.0) = 0.80;
 
 void fragment() {
-	// Doppelt ueberlagerte Plasmastroemung von Quelle (UV.y=0) nach Ziel (UV.y=1)
-	float w1 = 0.55 + 0.45 * sin(UV.y * 22.0 - TIME * u_flow_speed * 3.4);
-	float w2 = 0.65 + 0.35 * cos(UV.y * 42.0 + UV.x * 6.2831853 * 2.0 - TIME * u_flow_speed * 5.2);
-	float edge_fade = pow(sin(UV.y * 3.14159265), 0.75);
-	float rim = 1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)));
-	float core_glow = pow(clamp(1.0 - rim, 0.0, 1.0), 1.5);
-	float alpha = edge_fade * core_glow * (0.18 + u_strength * 0.62) * w1 * w2;
-	ALBEDO = u_color.rgb * (1.15 + u_strength * 1.45);
-	ALPHA = clamp(alpha, 0.0, 0.88);
+	// UV.y = entlang der Verbindung (0..1), UV.x = quer zur Verbindung (0..1)
+	float end_fade = pow(sin(clamp(UV.y, 0.0, 1.0) * 3.14159265), 1.15);
+	float cross_fade = pow(sin(clamp(UV.x, 0.0, 1.0) * 3.14159265), 1.6);
+
+	// Stehende harmonische Welle (keine gerichtete Stroemung!): Knoten schwingen symmetrisch auf der Stelle
+	float node_count = mix(11.0, 6.0, u_harmony);
+	float standing = abs(sin(UV.y * 3.14159265 * node_count)) * (0.55 + 0.45 * cos(TIME * 2.4));
+	float harmonic_wave = 0.5 + 0.5 * sin((UV.x - 0.5) * 14.0 + sin(UV.y * 12.0) * (1.4 - u_harmony * 0.9) * cos(TIME * 2.0));
+	// Bei Dissonanz unruhiges Flimmern statt ruhiger Stehwelle
+	float dissonance_jitter = (1.0 - u_harmony) * 0.35 * sin(UV.y * 34.0 + TIME * 11.0);
+
+	float alpha = end_fade * cross_fade * (0.16 + standing * 0.42 + harmonic_wave * 0.16 + dissonance_jitter) * (0.30 + u_strength * 0.55);
+	ALBEDO = u_color.rgb * (0.85 + u_strength * 0.95);
+	ALPHA = clamp(alpha, 0.0, 0.58);
 }
 """
 
-const HELIX_FILAMENT_SHADER := """
+# Schicht 2: Gerichteter Energiefluss-Kanal (nur bei aktivem EnergyFlowSystem-Transfer sichtbar!)
+const ENERGY_STREAM_SHADER := """
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 
-uniform vec4 u_color : source_color = vec4(0.68, 0.44, 1.0, 0.75);
-uniform float u_strength : hint_range(0.0, 1.0) = 0.8;
-uniform float u_flow_speed : hint_range(-6.0, 6.0) = 1.8;
+uniform vec4 u_color : source_color = vec4(0.35, 0.96, 1.0, 0.92);
+uniform float u_flow_intensity : hint_range(0.0, 1.0) = 0.7;
+uniform float u_flow_speed : hint_range(0.2, 8.0) = 2.0;
 uniform float u_phase : hint_range(0.0, 6.2831853) = 0.0;
-uniform float u_helix_radius : hint_range(0.02, 0.45) = 0.14;
 
 void vertex() {
-	// UV.y laeuft entlang der Brueckenachse (0..1); sanftes Verjuengen an beiden Endpunkten
 	float t = clamp(UV.y, 0.0, 1.0);
 	float envelope = sin(t * 3.14159265);
-	float angle = t * 18.849556 - TIME * u_flow_speed * 2.2 + u_phase;
-	VERTEX.x += cos(angle) * u_helix_radius * envelope;
-	VERTEX.z += sin(angle) * u_helix_radius * envelope;
+	float angle = t * 14.0 - TIME * u_flow_speed * 2.4 + u_phase;
+	float rad = 0.075 * envelope;
+	VERTEX.x += cos(angle) * rad;
+	VERTEX.z += sin(angle) * rad;
 }
 
 void fragment() {
-	float pulse = 0.45 + 0.55 * sin(UV.y * 16.0 - TIME * u_flow_speed * 4.2 + u_phase);
-	float end_fade = sin(UV.y * 3.14159265);
-	ALBEDO = u_color.rgb * (1.1 + u_strength * 1.25);
-	ALPHA = clamp(end_fade * pulse * (0.18 + u_strength * 0.52), 0.0, 0.72);
+	// Deutlich gerichtete Energiepakete wandern von Quelle (UV.y=0) zum Ziel (UV.y=1)
+	float packet = pow(max(0.0, sin(UV.y * 18.0 - TIME * u_flow_speed * 4.5 + u_phase)), 3.0);
+	float end_fade = sin(clamp(UV.y, 0.0, 1.0) * 3.14159265);
+	ALBEDO = u_color.rgb * (1.2 + u_flow_intensity * 1.15);
+	ALPHA = clamp(end_fade * (0.18 + packet * 0.78) * (0.35 + u_flow_intensity * 0.65), 0.0, 0.86);
 }
 """
 
-const PULSES_PER_FLOW := 16
+const PULSES_PER_FLOW := 12
 
-var _core_shader: Shader
-var _helix_shader: Shader
+var _res_shader: Shader
+var _stream_shader: Shader
 var _links: Dictionary = {}
 var _anim_time: float = 0.0
+var _show_resonance_layer: bool = true
+var _show_energy_layer: bool = true
+var _lod_level: int = ManifestationVisualIdentitySystem.LodLevel.HIGH
 
 
 func _ready() -> void:
-	_core_shader = Shader.new()
-	_core_shader.code = CORE_BRIDGE_SHADER
-	_helix_shader = Shader.new()
-	_helix_shader.code = HELIX_FILAMENT_SHADER
+	_res_shader = Shader.new()
+	_res_shader.code = RESONANCE_FIELD_SHADER
+	_stream_shader = Shader.new()
+	_stream_shader.code = ENERGY_STREAM_SHADER
+
+
+func set_layers_visible(resonance_vis: bool, energy_vis: bool) -> void:
+	_show_resonance_layer = resonance_vis
+	_show_energy_layer = energy_vis
+	for entry in _links.values():
+		_apply_visibility(entry)
+
+
+func set_lod_level(lod: int) -> void:
+	_lod_level = lod
+	for entry in _links.values():
+		_apply_visibility(entry)
 
 
 func sync_from_state(state: UniverseState) -> void:
@@ -98,7 +120,7 @@ func sync_from_state(state: UniverseState) -> void:
 		var flow_state := String(flow.get("state", "dormant"))
 		var flow_rate := float(flow.get("rate_per_sec", 0.0))
 
-		# Richtung des visuellen Energieflusses entspricht exakt EnergyFlowSystem (source -> target).
+		# Richtung des gerichteten Energieflusses folgt exakt EnergyFlowSystem (source -> target)
 		var from_pos := inst_a.position
 		var to_pos := inst_b.position
 		if not flow.is_empty():
@@ -115,9 +137,9 @@ func sync_from_state(state: UniverseState) -> void:
 		entry["flow_rate"] = flow_rate
 		entry["flow_state"] = flow_state
 
-		_update_bridge_geometry(entry)
+		_update_link_geometry(entry)
+		_apply_visibility(entry)
 
-	# Aufgeloeste Beziehungen sauber entfernen.
 	for old_id in _links.keys():
 		if not active_ids.has(old_id):
 			var old_root: Node3D = _links[old_id]["root"]
@@ -127,75 +149,80 @@ func sync_from_state(state: UniverseState) -> void:
 
 func _create_link_visual(rel_id: String) -> Dictionary:
 	var link_root := Node3D.new()
-	link_root.name = "ResonanceBridge_%s" % rel_id
+	link_root.name = "ResonanceAndFlow_%s" % rel_id
 	add_child(link_root)
 
-	# 1. Innerer Plasmakern-Kanal
-	var bridge_mesh := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.036
-	cyl.bottom_radius = 0.036
-	cyl.height = 1.0
-	cyl.radial_segments = 14
-	cyl.rings = 16
-	bridge_mesh.mesh = cyl
+	# --- SCHICHT 1: Stehendes Resonanz-Interferenzfeld (gekreuzte transparente Wellenbaender) ---
+	var res_root := Node3D.new()
+	res_root.name = "ResonanceFieldLayer"
+	link_root.add_child(res_root)
 
-	var bridge_mat := ShaderMaterial.new()
-	bridge_mat.shader = _core_shader
-	bridge_mesh.material_override = bridge_mat
-	link_root.add_child(bridge_mesh)
+	var res_mat := ShaderMaterial.new()
+	res_mat.shader = _res_shader
 
-	# 2. Zwei gegenlaeufig verflochtene GPU-Helix-Energiefaeden
-	var helix_meshes: Array[MeshInstance3D] = []
-	var helix_mats: Array[ShaderMaterial] = []
+	var quad_mesh := QuadMesh.new()
+	quad_mesh.size = Vector2(0.72, 1.0)
+	for idx in range(2):
+		var ribbon := MeshInstance3D.new()
+		ribbon.mesh = quad_mesh
+		ribbon.rotation_degrees.y = 0.0 if idx == 0 else 90.0
+		ribbon.material_override = res_mat
+		res_root.add_child(ribbon)
+
+	# --- SCHICHT 2: Gerichteter Energiefluss (Helix-Strom + Kometen-Energiepulse) ---
+	var energy_root := Node3D.new()
+	energy_root.name = "EnergyTransferLayer"
+	link_root.add_child(energy_root)
+
+	var stream_meshes: Array[MeshInstance3D] = []
+	var stream_mats: Array[ShaderMaterial] = []
 	for h in range(2):
-		var hm := MeshInstance3D.new()
-		var hcyl := CylinderMesh.new()
-		hcyl.top_radius = 0.016
-		hcyl.bottom_radius = 0.016
-		hcyl.height = 1.0
-		hcyl.radial_segments = 8
-		hcyl.rings = 36
-		hm.mesh = hcyl
+		var sm := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.015
+		cyl.bottom_radius = 0.015
+		cyl.height = 1.0
+		cyl.radial_segments = 6
+		cyl.rings = 28
+		sm.mesh = cyl
 
-		var hmat := ShaderMaterial.new()
-		hmat.shader = _helix_shader
-		hmat.set_shader_parameter("u_phase", float(h) * PI)
-		hmat.set_shader_parameter("u_helix_radius", 0.14)
-		hm.material_override = hmat
-		link_root.add_child(hm)
-		helix_meshes.append(hm)
-		helix_mats.append(hmat)
+		var mat := ShaderMaterial.new()
+		mat.shader = _stream_shader
+		mat.set_shader_parameter("u_phase", float(h) * PI)
+		sm.material_override = mat
+		energy_root.add_child(sm)
+		stream_meshes.append(sm)
+		stream_mats.append(mat)
 
-	# 3. Gerichtete Kometen-Energiepulse (Quelle -> Ziel)
-	var pulses: Array[MeshInstance3D] = []
-	var pulse_mesh := CapsuleMesh.new()
-	pulse_mesh.radius = 0.028
-	pulse_mesh.height = 0.19
-	pulse_mesh.radial_segments = 8
-	pulse_mesh.rings = 4
-
+	# MultiMesh fuer gerichtete Kometen-Energiepulse (nur 1 Draw-Call je Verbindung!)
+	var pulse_mm_inst := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var cap := CapsuleMesh.new()
+	cap.radius = 0.026
+	cap.height = 0.20
+	cap.radial_segments = 6
+	cap.rings = 3
+	mm.mesh = cap
+	mm.instance_count = PULSES_PER_FLOW
 	var pulse_mat := StandardMaterial3D.new()
 	pulse_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	pulse_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	pulse_mat.albedo_color = Color(0.65, 0.98, 1.0, 0.96)
-
-	for i in range(PULSES_PER_FLOW):
-		var p := MeshInstance3D.new()
-		p.mesh = pulse_mesh
-		p.material_override = pulse_mat
-		p.visible = false
-		link_root.add_child(p)
-		pulses.append(p)
+	pulse_mat.albedo_color = Color(1.0, 0.88, 0.52, 0.96)
+	pulse_mm_inst.multimesh = mm
+	pulse_mm_inst.material_override = pulse_mat
+	energy_root.add_child(pulse_mm_inst)
 
 	return {
 		"root": link_root,
-		"bridge_mesh": bridge_mesh,
-		"bridge_mat": bridge_mat,
-		"helix_meshes": helix_meshes,
-		"helix_mats": helix_mats,
+		"res_root": res_root,
+		"res_mat": res_mat,
+		"energy_root": energy_root,
+		"stream_meshes": stream_meshes,
+		"stream_mats": stream_mats,
+		"pulse_mm": mm,
+		"pulse_mm_inst": pulse_mm_inst,
 		"pulse_mat": pulse_mat,
-		"pulses": pulses,
 		"src_pos": Vector3.ZERO,
 		"dst_pos": Vector3.RIGHT,
 		"strength": 0.7,
@@ -205,107 +232,110 @@ func _create_link_visual(rel_id: String) -> Dictionary:
 	}
 
 
-func _update_bridge_geometry(entry: Dictionary) -> void:
+func _update_link_geometry(entry: Dictionary) -> void:
 	var src_pos: Vector3 = entry["src_pos"]
 	var dst_pos: Vector3 = entry["dst_pos"]
 	var diff := dst_pos - src_pos
 	var dist := diff.length()
-	var bridge_mesh: MeshInstance3D = entry["bridge_mesh"]
-	var helix_meshes: Array = entry["helix_meshes"]
+	var res_root: Node3D = entry["res_root"]
+	var energy_root: Node3D = entry["energy_root"]
 	if dist < 0.05:
-		bridge_mesh.visible = false
-		for hm in helix_meshes:
-			hm.visible = false
+		res_root.visible = false
+		energy_root.visible = false
 		return
-	bridge_mesh.visible = true
-	for hm in helix_meshes:
-		hm.visible = true
 
 	var mid := (src_pos + dst_pos) * 0.5
 	var dir := diff / dist
 	var up := Vector3.UP if absf(dir.dot(Vector3.UP)) < 0.98 else Vector3.RIGHT
 	var x_axis := up.cross(dir).normalized()
 	var z_axis := dir.cross(x_axis).normalized()
+
 	var strength := float(entry["strength"])
-	var thickness := 0.55 + strength * 1.15
-	var core_basis := Basis(x_axis * thickness, dir * dist, z_axis * thickness)
-	bridge_mesh.transform = Transform3D(core_basis, mid)
-
-	var helix_basis := Basis(x_axis, dir * dist, z_axis)
-	for hm in helix_meshes:
-		hm.transform = Transform3D(helix_basis, mid)
-
 	var harmony := float(entry["harmony"])
-	# Farbe vermittelt intuitiv Gleichklang: Violett-Magenta (dissonant) -> Cyan (harmonisch) -> Gold-Cyan (Resonanzhoch)
-	var col := Color(0.76, 0.24, 0.88).lerp(Color(0.24, 0.94, 1.0), harmony)
-	if strength >= 0.84:
-		col = col.lerp(Color(1.0, 0.82, 0.48), 0.35)
+	var flow_rate := float(entry["flow_rate"])
 
-	var speed := 0.85 + clampf(float(entry["flow_rate"]) * 0.85, 0.0, 3.8)
-	var bridge_mat: ShaderMaterial = entry["bridge_mat"]
-	bridge_mat.set_shader_parameter("u_color", col)
-	bridge_mat.set_shader_parameter("u_strength", strength)
-	bridge_mat.set_shader_parameter("u_flow_speed", speed)
+	# Resonanz-Wellenfeld skaliert quer mit Staerke
+	var field_width := 0.65 + strength * 0.95
+	res_root.transform = Transform3D(Basis(x_axis * field_width, dir * dist, z_axis * field_width), mid)
 
-	var helix_mats: Array = entry["helix_mats"]
-	for h in range(helix_mats.size()):
-		var hmat: ShaderMaterial = helix_mats[h]
-		var h_col := col.lerp(Color(0.72, 0.36, 1.0), 0.45 if h == 0 else 0.15)
-		hmat.set_shader_parameter("u_color", h_col)
-		hmat.set_shader_parameter("u_strength", strength)
-		hmat.set_shader_parameter("u_flow_speed", speed * (1.0 if h == 0 else 1.25))
-		hmat.set_shader_parameter("u_helix_radius", 0.09 + strength * 0.12)
+	# Resonanzfarbe: Violett-Magenta (dissonant) -> kuehles Violett-Cyan (harmonisch)
+	var res_col := Color(0.84, 0.24, 0.78).lerp(Color(0.36, 0.76, 1.0), harmony)
+	var res_mat: ShaderMaterial = entry["res_mat"]
+	res_mat.set_shader_parameter("u_color", res_col)
+	res_mat.set_shader_parameter("u_strength", strength)
+	res_mat.set_shader_parameter("u_harmony", harmony)
+
+	# Gerichtete Energiefluss-Schicht: warmes Gold-Tuerkis hebt sich sofort vom kuehlen Resonanzfeld ab!
+	var stream_basis := Basis(x_axis, dir * dist, z_axis)
+	for sm in entry["stream_meshes"]:
+		sm.transform = Transform3D(stream_basis, mid)
+
+	var flow_norm := clampf(flow_rate / 2.2, 0.15, 1.0)
+	var flow_col := Color(0.35, 0.96, 1.0).lerp(Color(1.0, 0.86, 0.45), 0.52)
+	var speed := 1.0 + clampf(flow_rate * 1.1, 0.0, 4.5)
+	for smat in entry["stream_mats"]:
+		smat.set_shader_parameter("u_color", flow_col)
+		smat.set_shader_parameter("u_flow_intensity", flow_norm)
+		smat.set_shader_parameter("u_flow_speed", speed)
 
 	var pulse_mat: StandardMaterial3D = entry["pulse_mat"]
-	pulse_mat.albedo_color = col.lightened(0.38)
+	pulse_mat.albedo_color = flow_col.lightened(0.28)
+
+
+func _apply_visibility(entry: Dictionary) -> void:
+	var res_root: Node3D = entry["res_root"]
+	var energy_root: Node3D = entry["energy_root"]
+	var pulse_inst: MultiMeshInstance3D = entry["pulse_mm_inst"]
+	var active_flow := (String(entry["flow_state"]) == "active" and float(entry["flow_rate"]) > 0.01)
+
+	res_root.visible = _show_resonance_layer
+	energy_root.visible = _show_energy_layer and active_flow
+	if pulse_inst != null:
+		pulse_inst.visible = energy_root.visible and (_lod_level != ManifestationVisualIdentitySystem.LodLevel.LOW)
 
 
 func _process(delta: float) -> void:
 	_anim_time += delta
+	if _lod_level == ManifestationVisualIdentitySystem.LodLevel.LOW:
+		return
+
 	for entry in _links.values():
-		var pulses: Array = entry["pulses"]
-		var flow_state: String = entry["flow_state"]
-		var flow_rate: float = entry["flow_rate"]
-		var show_pulses := (flow_state == "active" and flow_rate > 0.01)
+		var pulse_inst: MultiMeshInstance3D = entry["pulse_mm_inst"]
+		if pulse_inst == null or not pulse_inst.visible:
+			continue
 
 		var src_pos: Vector3 = entry["src_pos"]
 		var dst_pos: Vector3 = entry["dst_pos"]
 		var diff := dst_pos - src_pos
 		var dist := diff.length()
-		var dir := Vector3.RIGHT
-		var side := Vector3.UP
-		var ortho := Vector3.FORWARD
-		if dist > 0.05:
-			dir = diff / dist
-			var ref := Vector3.UP if absf(dir.dot(Vector3.UP)) < 0.95 else Vector3.RIGHT
-			side = dir.cross(ref).normalized()
-			ortho = dir.cross(side).normalized()
+		if dist < 0.05:
+			continue
 
-		var travel_speed := clampf(0.24 + flow_rate * 0.18, 0.20, 1.30)
-		var pulse_scale := clampf(0.65 + flow_rate * 0.24, 0.65, 1.45)
+		var dir := diff / dist
+		var ref := Vector3.UP if absf(dir.dot(Vector3.UP)) < 0.95 else Vector3.RIGHT
+		var side := dir.cross(ref).normalized()
+		var ortho := dir.cross(side).normalized()
 
-		for i in range(pulses.size()):
-			var p: MeshInstance3D = pulses[i]
-			p.visible = show_pulses
-			if not show_pulses:
-				continue
-			var t := fmod(_anim_time * travel_speed + float(i) / float(pulses.size()), 1.0)
-			var strand_sign := 1.0 if (i % 2 == 0) else -1.0
-			var arc := sin(t * PI) * (0.14 + float(i % 3) * 0.05)
-			var spiral_angle := t * TAU * 1.5 * strand_sign + float(i) * 0.9
-			var offset := (side * cos(spiral_angle) + ortho * sin(spiral_angle)) * arc
-			var pos := src_pos.lerp(dst_pos, t) + offset
+		var flow_rate: float = entry["flow_rate"]
+		var travel_speed := clampf(0.28 + flow_rate * 0.22, 0.22, 1.35)
+		var pulse_scale := clampf(0.70 + flow_rate * 0.24, 0.65, 1.40)
+		var mm: MultiMesh = entry["pulse_mm"]
+
+		for i in range(PULSES_PER_FLOW):
+			var t := fmod(_anim_time * travel_speed + float(i) / float(PULSES_PER_FLOW), 1.0)
+			var strand := 1.0 if (i % 2 == 0) else -1.0
+			var arc := sin(t * PI) * 0.11
+			var ang := t * TAU * 1.4 * strand + float(i) * 0.85
+			var pos := src_pos.lerp(dst_pos, t) + (side * cos(ang) + ortho * sin(ang)) * arc
 			var next_t := minf(1.0, t + 0.03)
-			var next_arc := sin(next_t * PI) * (0.14 + float(i % 3) * 0.05)
-			var next_angle := next_t * TAU * 1.5 * strand_sign + float(i) * 0.9
-			var next_pos := src_pos.lerp(dst_pos, next_t) + (side * cos(next_angle) + ortho * sin(next_angle)) * next_arc
+			var next_ang := next_t * TAU * 1.4 * strand + float(i) * 0.85
+			var next_pos := src_pos.lerp(dst_pos, next_t) + (side * cos(next_ang) + ortho * sin(next_ang)) * (sin(next_t * PI) * 0.11)
 
 			var tangent := (next_pos - pos).normalized()
-			if tangent.length_squared() > 0.001:
-				var t_ref := Vector3.UP if absf(tangent.dot(Vector3.UP)) < 0.95 else Vector3.RIGHT
-				var tx := t_ref.cross(tangent).normalized()
-				var tz := tangent.cross(tx).normalized()
-				var s_fade := maxf(0.22, sin(t * PI) * pulse_scale)
-				p.transform = Transform3D(Basis(tx * s_fade, tangent * s_fade * 1.2, tz * s_fade), pos)
-			else:
-				p.position = pos
+			if tangent.length_squared() < 0.001:
+				tangent = dir
+			var t_ref := Vector3.UP if absf(tangent.dot(Vector3.UP)) < 0.95 else Vector3.RIGHT
+			var tx := t_ref.cross(tangent).normalized()
+			var tz := tangent.cross(tx).normalized()
+			var s_fade := maxf(0.22, sin(t * PI) * pulse_scale)
+			mm.set_instance_transform(i, Transform3D(Basis(tx * s_fade, tangent * s_fade * 1.25, tz * s_fade), pos))

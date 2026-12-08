@@ -9,8 +9,9 @@
       "category_key": "MANIF_CAT_ENERGY_STRUCTURE",
       "description_key": "MANIF_RESONANCE_NODE_DESC",
       "visual_profile": {
-        "core_color": "#64e8ff",
-        "accent_color": "#b46bff",
+        "profile_id": "profile_resonance_structure",
+        "core_color": "#35e8ff",
+        "accent_color": "#9b5cff",
         "secondary_color": "#ff4da6",
         "base_radius": 0.95,
         "ring_count": 3
@@ -42,10 +43,11 @@
       "category_key": "MANIF_CAT_RESONANT_ECHO",
       "description_key": "MANIF_HARMONIC_ECHO_DESC",
       "visual_profile": {
-        "core_color": "#8c7aff",
-        "accent_color": "#45d9ff",
-        "secondary_color": "#e066ff",
-        "base_radius": 0.62,
+        "profile_id": "profile_origin_echo",
+        "core_color": "#7c6bff",
+        "accent_color": "#38e8ff",
+        "secondary_color": "#eb6bff",
+        "base_radius": 0.72,
         "ring_count": 2
       },
       "base_properties": {

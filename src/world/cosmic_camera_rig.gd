@@ -46,7 +46,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_handle_keyboard_pan(delta)
 
-	var t := clampf(delta * SMOOTH_SPEED, 0.0, 1.0)
+	# Bildratenunabhaengige exponentielle Daempfung fuer ruhige, hochwertige Kamerafuehrung (Aufgabe I)
+	var t := 1.0 - exp(-SMOOTH_SPEED * delta)
 	_current_pivot = _current_pivot.lerp(_target_pivot, t)
 	_current_yaw = lerpf(_current_yaw, _target_yaw, t)
 	_current_pitch = lerpf(_current_pitch, _target_pitch, t)

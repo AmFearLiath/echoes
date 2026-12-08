@@ -194,6 +194,11 @@ func _on_instance_analyzed(_instance_id: String) -> void:
 func _on_frequency_tune_requested(instance_id: String, target_frequency_hz: float) -> void:
 	var res := engine.tune_manifestation_frequency(instance_id, target_frequency_hz)
 	if res.ok:
+		var partner_id := String(res.get("partner_id", ""))
+		var before_s := float(res.get("before_strength", -1.0))
+		var after_s := float(res.get("after_strength", -1.0))
+		if partner_id != "" and world_view != null:
+			world_view.trigger_partner_reaction(partner_id, after_s >= before_s)
 		var outcome_text := UniverseInterpreter.describe_intervention_outcome(res, engine.state, definitions, localization)
 		if outcome_text != "":
 			hud.focus_panel.show_intervention_outcome(outcome_text)

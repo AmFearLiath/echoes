@@ -87,7 +87,10 @@ var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
 var _energy_flow_visual: EnergyFlowVisual
 var _stardust_pivot: Node3D
+var _nebula_depth_pivot: Node3D
 var _show_relationships: bool = true
+var _forced_lod: int = -1
+var _lod_update_accum: float = 0.0
 
 var _hovered_id: String = ""
 var _selected_id: String = ""
@@ -103,6 +106,7 @@ func _ready() -> void:
 	_setup_environment()
 	_setup_lighting()
 	_setup_starfield()
+	_setup_nebula_depth_layers()
 	_setup_near_stardust()
 
 	_energy_flow_visual = EnergyFlowVisual.new()
@@ -257,9 +261,98 @@ func _setup_near_stardust() -> void:
 	_stardust_pivot.add_child(dust_mm_inst)
 
 
+func _setup_nebula_depth_layers() -> void:
+	# Dezente 3D-Tiefen-Nebelschleier in groesserer Entfernung fuer echte Parallax-Raumtiefe (Aufgabe H)
+	_nebula_depth_pivot = Node3D.new()
+	_nebula_depth_pivot.name = "CosmicDepthLayers"
+	add_child(_nebula_depth_pivot)
+
+	var veil_shader := Shader.new()
+	veil_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+uniform vec3 u_tint : source_color = vec3(0.18, 0.09, 0.36);
+uniform float u_opacity : hint_range(0.0, 0.4) = 0.14;
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float r = length(uv);
+	float cloud = smoothstep(1.0, 0.08, r);
+	float wisp = 0.65 + 0.35 * sin(uv.x * 3.8 + sin(uv.y * 3.2) * 1.4);
+	ALBEDO = u_tint * wisp;
+	ALPHA = clamp(cloud * cloud * wisp * u_opacity, 0.0, 0.25);
+}
+"""
+	var layer_specs := [
+		[Vector3(-18.0, 6.0, -34.0), Vector2(36.0, 22.0), Color(0.18, 0.08, 0.40), 0.13, Vector3(8.0, 22.0, -10.0)],
+		[Vector3(24.0, -5.0, -40.0), Vector2(42.0, 24.0), Color(0.05, 0.22, 0.38), 0.12, Vector3(-6.0, -28.0, 12.0)],
+		[Vector3(4.0, 14.0, -52.0), Vector2(54.0, 30.0), Color(0.28, 0.08, 0.30), 0.10, Vector3(12.0, 4.0, 6.0)],
+		[Vector3(-26.0, -9.0, 26.0), Vector2(38.0, 22.0), Color(0.08, 0.18, 0.36), 0.10, Vector3(-8.0, 145.0, -8.0)],
+	]
+	for spec in layer_specs:
+		var mi := MeshInstance3D.new()
+		var plane := QuadMesh.new()
+		plane.size = spec[1]
+		mi.mesh = plane
+		mi.position = spec[0]
+		mi.rotation_degrees = spec[4]
+		var mat := ShaderMaterial.new()
+		mat.shader = veil_shader
+		mat.set_shader_parameter("u_tint", spec[2])
+		mat.set_shader_parameter("u_opacity", float(spec[3]))
+		mi.material_override = mat
+		_nebula_depth_pivot.add_child(mi)
+
+
 func _process(delta: float) -> void:
 	if _stardust_pivot != null:
-		_stardust_pivot.rotate_y(0.012 * delta)
+		_stardust_pivot.rotate_y(0.010 * delta)
+	if _nebula_depth_pivot != null:
+		_nebula_depth_pivot.rotate_y(0.0025 * delta)
+
+	# Gedrosselte LOD-Aktualisierung (4x/Sek statt pro Frame) fuer maximale Skalierbarkeit (Aufgabe L)
+	_lod_update_accum += delta
+	if _lod_update_accum >= 0.25:
+		_lod_update_accum = 0.0
+		update_all_lods()
+
+
+func set_forced_lod(lod: int) -> void:
+	_forced_lod = lod
+	update_all_lods()
+
+
+func update_all_lods() -> void:
+	if camera_rig == null or camera_rig.camera == null:
+		return
+	var cam_pos := camera_rig.camera.global_position
+	for vis in _visuals.values():
+		vis.update_lod(cam_pos, _forced_lod)
+	if _energy_flow_visual != null:
+		var flow_lod := _forced_lod
+		if flow_lod < 0:
+			var dist := camera_rig.get_distance()
+			flow_lod = ManifestationVisualIdentitySystem.LodLevel.LOW if dist >= ManifestationVisualIdentitySystem.LOD_LOW_DIST else ManifestationVisualIdentitySystem.LodLevel.HIGH
+		_energy_flow_visual.set_lod_level(flow_lod)
+
+
+func get_visual_diagnostics() -> Dictionary:
+	var total_particles := 0
+	var lod_counts := {0: 0, 1: 0, 2: 0}
+	var profiles: Array[String] = []
+	for vis in _visuals.values():
+		var m: Dictionary = vis.get_visual_metrics()
+		total_particles += int(m["particle_count"])
+		var lvl := int(m["lod_level"])
+		lod_counts[lvl] = int(lod_counts.get(lvl, 0)) + 1
+		var pid := String(m["profile_id"])
+		if not profiles.has(pid):
+			profiles.append(pid)
+	return {
+		"visual_count": _visuals.size(),
+		"distinct_profiles": profiles,
+		"total_mote_particles": total_particles,
+		"lod_counts": lod_counts,
+	}
 
 
 func set_pointer_over_ui(over_ui: bool) -> void:
@@ -276,6 +369,12 @@ func trigger_intervention_feedback(instance_id: String, delta_freq: float) -> vo
 	if _visuals.has(instance_id):
 		var vis: ManifestationVisual = _visuals[instance_id]
 		vis.trigger_frequency_ripple(delta_freq)
+
+
+func trigger_partner_reaction(partner_id: String, is_strengthened: bool) -> void:
+	if partner_id != "" and _visuals.has(partner_id):
+		var partner_vis: ManifestationVisual = _visuals[partner_id]
+		partner_vis.trigger_resonance_reaction_pulse(is_strengthened)
 
 
 func rebuild_from_state(engine: SimulationEngine) -> void:
