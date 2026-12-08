@@ -1,11 +1,11 @@
 class_name UniverseState
 extends RefCounted
 
-## Vollstaendiger, eigenstaendiger Simulationszustand eines Universums.
+## Vollstaendiger, eigenstaendiger Simulationszustand eines Universums (P1 Schema v2).
 ## Verwendet stabile IDs, versionierte Metadaten und keinerlei Szenen-Referenzen.
 
-const CURRENT_SCHEMA_VERSION := 1
-const MAX_HISTORY_ENTRIES := 120
+const CURRENT_SCHEMA_VERSION := 2
+const MAX_HISTORY_ENTRIES := 160
 
 var schema_version: int = CURRENT_SCHEMA_VERSION
 var universe_id: String = "univ_echoes_p0_001"
@@ -20,11 +20,14 @@ var selected_instance_id: String = ""
 
 # Mapping: instance_id (String) -> ManifestationInstance
 var instances: Dictionary = {}
-# Liste von Beziehungen: { relationship_id, source_id, target_id, relation_type, strength }
+# Liste von Beziehungen: { relationship_id, source_id, target_id, relation_type, strength, harmony, phase_sync, weak_ticks, pattern_state }
 var relationships: Array[Dictionary] = []
+# Liste aktiver/dokumentierter Energiefluesse (verwaltet von EnergyFlowSystem)
+var energy_flows: Array[Dictionary] = []
 # Nachvollziehbarer Aenderungsverlauf
 var history: Array[Dictionary] = []
 var _event_sequence: int = 0
+var _rel_sequence: int = 1
 
 
 func add_instance(instance: ManifestationInstance) -> void:
@@ -43,12 +46,21 @@ func get_sorted_instance_ids() -> Array[String]:
 	return ids
 
 
+func generate_next_relationship_id() -> String:
+	_rel_sequence += 1
+	return "rel_harmonic_%03d" % _rel_sequence
+
+
 func add_relationship(
 	relationship_id: String,
 	source_id: String,
 	target_id: String,
 	relation_type: String,
-	strength: float
+	strength: float,
+	harmony: float = 0.78,
+	phase_sync: float = 0.75,
+	pattern_state: String = "active",
+	weak_ticks: int = 0
 ) -> void:
 	relationships.append({
 		"relationship_id": relationship_id,
@@ -56,8 +68,31 @@ func add_relationship(
 		"target_id": target_id,
 		"relation_type": relation_type,
 		"strength": clampf(strength, 0.0, 1.0),
-		"harmony": 0.78,
+		"harmony": clampf(harmony, 0.0, 1.0),
+		"phase_sync": clampf(phase_sync, 0.0, 1.0),
+		"weak_ticks": maxi(0, weak_ticks),
+		"pattern_state": pattern_state,
+		"last_logged_strength": clampf(strength, 0.0, 1.0),
 	})
+	_sync_rel_sequence_for_id(relationship_id)
+
+
+func remove_relationship(relationship_id: String) -> Dictionary:
+	for i in range(relationships.size()):
+		if String(relationships[i].get("relationship_id", "")) == relationship_id:
+			var removed: Dictionary = relationships[i]
+			relationships.remove_at(i)
+			return removed
+	return {}
+
+
+func get_relationship_between(id_a: String, id_b: String) -> Dictionary:
+	for rel in relationships:
+		var s := String(rel.get("source_id", ""))
+		var t := String(rel.get("target_id", ""))
+		if (s == id_a and t == id_b) or (s == id_b and t == id_a):
+			return rel
+	return {}
 
 
 func append_history(
@@ -90,6 +125,15 @@ func sync_event_sequence_from_history() -> void:
 			if num > max_seq:
 				max_seq = num
 	_event_sequence = max_seq
+	for rel in relationships:
+		_sync_rel_sequence_for_id(String(rel.get("relationship_id", "")))
+
+
+func _sync_rel_sequence_for_id(rel_id: String) -> void:
+	if rel_id.begins_with("rel_harmonic_"):
+		var num := rel_id.substr(13).to_int()
+		if num > _rel_sequence:
+			_rel_sequence = num
 
 
 func get_relationships_for(instance_id: String) -> Array[Dictionary]:
@@ -100,7 +144,15 @@ func get_relationships_for(instance_id: String) -> Array[Dictionary]:
 	return out
 
 
-func get_history_for(instance_id: String, limit: int = 20) -> Array[Dictionary]:
+func get_energy_flows_for(instance_id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for flow in energy_flows:
+		if String(flow.get("source_id", "")) == instance_id or String(flow.get("target_id", "")) == instance_id:
+			out.append(flow.duplicate(true))
+	return out
+
+
+func get_history_for(instance_id: String, limit: int = 24) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in range(history.size() - 1, -1, -1):
 		var entry: Dictionary = history[i]
@@ -109,3 +161,10 @@ func get_history_for(instance_id: String, limit: int = 20) -> Array[Dictionary]:
 			if out.size() >= limit:
 				break
 	return out
+
+
+func get_total_energy_potential() -> float:
+	var total := 0.0
+	for inst in instances.values():
+		total += inst.energy_potential
+	return total

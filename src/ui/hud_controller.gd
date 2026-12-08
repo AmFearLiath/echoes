@@ -10,6 +10,7 @@ signal save_requested()
 signal load_requested()
 signal overlays_toggled(enabled: bool)
 signal investigate_requested(instance_id: String)
+signal frequency_tune_requested(instance_id: String, target_frequency_hz: float)
 signal focus_target_requested(instance_id: String)
 signal focus_panel_closed()
 signal language_toggled()
@@ -94,6 +95,7 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 		focus_panel_closed.emit()
 	)
 	focus_panel.investigate_requested.connect(func(id: String) -> void: investigate_requested.emit(id))
+	focus_panel.frequency_tune_requested.connect(func(id: String, hz: float) -> void: frequency_tune_requested.emit(id, hz))
 	focus_panel.relationship_target_clicked.connect(func(id: String) -> void: focus_target_requested.emit(id))
 	_root_control.add_child(focus_panel)
 
@@ -211,12 +213,19 @@ func _on_activity_selected(activity_id: String) -> void:
 		activity_bar.set_active_activity("observe")
 		left_rail.set_active_activity(activity_id)
 		focus_panel.set_inspection_expanded(false)
+		focus_panel.set_influence_open(false)
 	elif activity_id == "investigate":
 		activity_bar.set_active_activity("investigate")
 		left_rail.set_active_activity("investigate")
 		if _engine.state.selected_instance_id != "":
 			focus_panel.show_instance(_engine.state.selected_instance_id)
 			focus_panel.set_inspection_expanded(true)
+	elif activity_id == "influence":
+		activity_bar.set_active_activity("influence")
+		left_rail.set_active_activity("influence")
+		if _engine.state.selected_instance_id != "":
+			focus_panel.show_instance(_engine.state.selected_instance_id)
+			focus_panel.set_influence_open(true)
 
 
 func _toggle_chronicle() -> void:

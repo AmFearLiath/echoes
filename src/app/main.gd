@@ -73,6 +73,7 @@ func _connect_signals() -> void:
 	engine.tick_completed.connect(_on_sim_tick_completed)
 	engine.state_reloaded.connect(_on_state_reloaded)
 	engine.instance_analyzed.connect(_on_instance_analyzed)
+	engine.player_intervention_applied.connect(_on_player_intervention_applied)
 	engine.pause_changed.connect(func(_p: bool) -> void: hud.sync_from_engine())
 	engine.time_scale_changed.connect(func(_s: float) -> void: hud.sync_from_engine())
 	engine.perspective_changed.connect(_on_perspective_changed)
@@ -89,6 +90,7 @@ func _connect_signals() -> void:
 	hud.load_requested.connect(_on_load_requested)
 	hud.overlays_toggled.connect(func(e: bool) -> void: world_view.set_relationships_visible(e))
 	hud.investigate_requested.connect(_on_investigate_requested)
+	hud.frequency_tune_requested.connect(_on_frequency_tune_requested)
 	hud.focus_target_requested.connect(_on_focus_requested)
 	hud.focus_panel_closed.connect(_on_focus_panel_closed)
 	hud.language_toggled.connect(func() -> void: localization.toggle_locale())
@@ -182,6 +184,23 @@ func _on_investigate_requested(instance_id: String) -> void:
 
 func _on_instance_analyzed(_instance_id: String) -> void:
 	hud.sync_from_engine()
+
+
+func _on_frequency_tune_requested(instance_id: String, target_frequency_hz: float) -> void:
+	var res := engine.tune_manifestation_frequency(instance_id, target_frequency_hz)
+	if res.ok:
+		var hz_str := localization.format_decimal(float(res.new_frequency), 3)
+		hud.show_toast(localization.tr_key("TOAST_FREQ_TUNED", [hz_str]))
+
+
+func _on_player_intervention_applied(instance_id: String, event_entry: Dictionary) -> void:
+	var payload: Dictionary = event_entry.get("payload", {})
+	var delta_freq := float(payload.get("delta_frequency", 0.0))
+	if world_view != null:
+		world_view.trigger_intervention_feedback(instance_id, delta_freq)
+		world_view.sync_from_state(engine)
+	if hud != null:
+		hud.sync_from_engine()
 
 
 func _on_perspective_changed(perspective: String) -> void:

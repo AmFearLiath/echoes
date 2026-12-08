@@ -1,12 +1,13 @@
 class_name FocusPanel
 extends PanelContainer
 
-## Kontextbezogenes rechtes Focus Panel (Screen B & erweiterte Screen C Analyseansicht).
+## Kontextbezogenes rechtes Focus Panel (Screen B, Screen C Analyse & P1 Beeinflussen).
 ## Zeigt ausschliesslich reale Simulationsdaten und aktualisiert Werte flackerfrei in-place.
 
 signal close_requested()
 signal pin_toggled(is_pinned: bool)
 signal investigate_requested(instance_id: String)
+signal frequency_tune_requested(instance_id: String, target_frequency_hz: float)
 signal relationship_target_clicked(target_instance_id: String)
 signal inspection_mode_changed(active: bool)
 
@@ -17,6 +18,8 @@ var _current_instance_id: String = ""
 var _active_tab: String = "properties" # properties | relationships | history
 var _is_pinned: bool = false
 var _inspection_expanded: bool = false
+var _influence_open: bool = false
+var _updating_tune_slider: bool = false
 
 var _hdr_title: Label
 var _btn_pin: Button
@@ -37,12 +40,11 @@ var _props_container: VBoxContainer
 var _rels_container: VBoxContainer
 var _hist_container: VBoxContainer
 
-# Persistente Labels fuer flackerfreie In-Place-Updates im Eigenschaften-Tab.
 var _prop_key_labels: Dictionary = {}
 var _prop_val_labels: Dictionary = {}
 var _prop_trend_labels: Dictionary = {}
+var _flow_summary_label: Label
 
-# Persistente Buttons fuer Beziehungen (verhindert Klickverlust durch staendiges queue_free).
 var _rel_buttons: Dictionary = {}
 var _rel_signature: String = ""
 var _hist_signature: String = ""
@@ -53,19 +55,33 @@ var _insp_note: Label
 var _insp_details: Label
 var _btn_insp_return: Button
 
+# P1 Beeinflussen: kompakte, intuitive Frequenz-Abstimmung direkt im Focus Panel
+var _influence_box: PanelContainer
+var _inf_header: Label
+var _inf_hint: Label
+var _inf_slider: HSlider
+var _inf_value_label: Label
+var _inf_harmony_label: Label
+var _btn_inf_minus: Button
+var _btn_inf_plus: Button
+var _btn_inf_apply: Button
+var _btn_inf_cancel: Button
+
+var _actions_container: VBoxContainer
 var _actions_header: Label
 var _btn_investigate: Button
+var _btn_influence: Button
 var _locked_action_buttons: Array[Dictionary] = []
 
 
 func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	_loc = loc
 	_engine = engine
-	custom_minimum_size = Vector2(356, 0)
+	custom_minimum_size = Vector2(362, 0)
 	add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(12, UiThemeFactory.BORDER_SUBTLE, UiThemeFactory.BG_PANEL_ALT))
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 10)
+	root.add_theme_constant_override("separation", 9)
 	add_child(root)
 
 	# 1. Header (Fokus + Pin + Close)
@@ -148,10 +164,10 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	_btn_tab_hist.pressed.connect(func() -> void: _set_tab("history"))
 	tabs.add_child(_btn_tab_hist)
 
-	# 4. Scrollbarer Informationsbereich mit drei getrennten, persistenten Containern
+	# 4. Scrollbarer Informationsbereich
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 188)
+	scroll.custom_minimum_size = Vector2(0, 175)
 	root.add_child(scroll)
 
 	var content_stack := VBoxContainer.new()
@@ -160,7 +176,7 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 
 	_props_container = VBoxContainer.new()
 	_props_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_props_container.add_theme_constant_override("separation", 7)
+	_props_container.add_theme_constant_override("separation", 6)
 	content_stack.add_child(_props_container)
 	_build_persistent_property_rows()
 
@@ -176,7 +192,7 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	_hist_container.visible = false
 	content_stack.add_child(_hist_container)
 
-	# 5. Erweiterte Analyseansicht (Screen C – nur bei aktiver Untersuchung sichtbar)
+	# 5a. Erweiterte Analyseansicht (Screen C – nur bei aktiver Untersuchung sichtbar)
 	_inspection_box = PanelContainer.new()
 	_inspection_box.add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(8, UiThemeFactory.BORDER_VIOLET, Color(0.06, 0.05, 0.16, 0.92)))
 	_inspection_box.visible = false
@@ -206,20 +222,31 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	UiThemeFactory.style_button(_btn_insp_return, false, 5)
 	insp_v.add_child(_btn_insp_return)
 
+	# 5b. P1 Beeinflussen-Steuerung (Frequenz-Abstimmung)
+	_build_influence_drawer(root)
+
 	root.add_child(HSeparator.new())
 
-	# 6. Fester Aktionsbereich am Panel-Ende (gemaess PLAYER_INTERFACE_CONCEPT.md 21.2)
+	# 6. Fester Aktionsbereich am Panel-Ende (wird bei geoeffnetem Beeinflussen-Drawer sauber eingeklappt)
+	_actions_container = VBoxContainer.new()
+	_actions_container.add_theme_constant_override("separation", 5)
+	root.add_child(_actions_container)
+
 	_actions_header = Label.new()
 	_actions_header.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-	root.add_child(_actions_header)
+	_actions_container.add_child(_actions_header)
+
+	_btn_influence = Button.new()
+	_btn_influence.pressed.connect(_on_influence_button_pressed)
+	UiThemeFactory.style_button(_btn_influence, true, 6)
+	_actions_container.add_child(_btn_influence)
 
 	_btn_investigate = Button.new()
 	_btn_investigate.pressed.connect(_on_investigate_pressed)
-	UiThemeFactory.style_button(_btn_investigate, true, 6)
-	root.add_child(_btn_investigate)
+	UiThemeFactory.style_button(_btn_investigate, false, 6)
+	_actions_container.add_child(_btn_investigate)
 
 	for lock_key in [
-		"ACTION_INFLUENCE_RESONANCE",
 		"ACTION_STABILIZE",
 		"ACTION_EXPERIMENT",
 		"ACTION_ADJUST_CONDITIONS",
@@ -227,7 +254,7 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 		var b := Button.new()
 		b.disabled = true
 		UiThemeFactory.style_button(b, false, 6)
-		root.add_child(b)
+		_actions_container.add_child(b)
 		_locked_action_buttons.append({"button": b, "key": lock_key})
 
 	visible = false
@@ -269,19 +296,105 @@ func _build_persistent_property_rows() -> void:
 		_prop_val_labels[prop_id] = lbl_v
 		_prop_trend_labels[prop_id] = lbl_t
 
+	# Klare, verstaendliche Energiefluss-Zeile direkt unter dem Energiepotenzial.
+	_flow_summary_label = Label.new()
+	_flow_summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_flow_summary_label.add_theme_font_size_override("font_size", 11)
+	_flow_summary_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+	_props_container.add_child(_flow_summary_label)
+
+
+func _build_influence_drawer(parent: VBoxContainer) -> void:
+	_influence_box = PanelContainer.new()
+	_influence_box.add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(8, UiThemeFactory.BORDER_ACTIVE, Color(0.05, 0.08, 0.20, 0.95)))
+	_influence_box.visible = false
+	parent.add_child(_influence_box)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	_influence_box.add_child(v)
+
+	_inf_header = Label.new()
+	_inf_header.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+	v.add_child(_inf_header)
+
+	_inf_hint = Label.new()
+	_inf_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_inf_hint.add_theme_font_size_override("font_size", 11)
+	_inf_hint.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+	v.add_child(_inf_hint)
+
+	var ctrl_row := HBoxContainer.new()
+	ctrl_row.add_theme_constant_override("separation", 6)
+	v.add_child(ctrl_row)
+
+	_btn_inf_minus = Button.new()
+	_btn_inf_minus.text = "−"
+	_btn_inf_minus.custom_minimum_size = Vector2(28, 0)
+	_btn_inf_minus.pressed.connect(func() -> void: _nudge_tune_slider(-0.04))
+	UiThemeFactory.style_button(_btn_inf_minus, false, 5)
+	ctrl_row.add_child(_btn_inf_minus)
+
+	_inf_slider = HSlider.new()
+	_inf_slider.min_value = SimulationEngine.MIN_TUNABLE_FREQ_HZ
+	_inf_slider.max_value = SimulationEngine.MAX_TUNABLE_FREQ_HZ
+	_inf_slider.step = 0.005
+	_inf_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_inf_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_inf_slider.value_changed.connect(_on_tune_slider_changed)
+	ctrl_row.add_child(_inf_slider)
+
+	_btn_inf_plus = Button.new()
+	_btn_inf_plus.text = "+"
+	_btn_inf_plus.custom_minimum_size = Vector2(28, 0)
+	_btn_inf_plus.pressed.connect(func() -> void: _nudge_tune_slider(0.04))
+	UiThemeFactory.style_button(_btn_inf_plus, false, 5)
+	ctrl_row.add_child(_btn_inf_plus)
+
+	var readout_row := HBoxContainer.new()
+	v.add_child(readout_row)
+
+	_inf_value_label = Label.new()
+	_inf_value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_inf_value_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
+	readout_row.add_child(_inf_value_label)
+
+	_inf_harmony_label = Label.new()
+	_inf_harmony_label.add_theme_font_size_override("font_size", 12)
+	readout_row.add_child(_inf_harmony_label)
+
+	var btn_row := HBoxContainer.new()
+	btn_row.add_theme_constant_override("separation", 6)
+	v.add_child(btn_row)
+
+	_btn_inf_apply = Button.new()
+	_btn_inf_apply.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_btn_inf_apply.pressed.connect(_on_influence_apply_pressed)
+	UiThemeFactory.style_button(_btn_inf_apply, true, 5)
+	btn_row.add_child(_btn_inf_apply)
+
+	_btn_inf_cancel = Button.new()
+	_btn_inf_cancel.pressed.connect(func() -> void: set_influence_open(false))
+	UiThemeFactory.style_button(_btn_inf_cancel, false, 5)
+	btn_row.add_child(_btn_inf_cancel)
+
 
 func show_instance(instance_id: String) -> void:
-	if _current_instance_id != instance_id:
+	var changed := _current_instance_id != instance_id
+	if changed:
 		_rel_signature = ""
 		_hist_signature = ""
 	_current_instance_id = instance_id
 	visible = _current_instance_id != ""
+	if changed and _influence_open:
+		_sync_slider_to_instance()
 	refresh_content()
 
 
 func close_panel() -> void:
 	visible = false
 	set_inspection_expanded(false)
+	set_influence_open(false)
 
 
 func is_pinned() -> bool:
@@ -293,9 +406,91 @@ func set_inspection_expanded(expanded: bool) -> void:
 		return
 	_inspection_expanded = expanded
 	_inspection_box.visible = expanded
-	custom_minimum_size = Vector2(410 if expanded else 356, 0)
+	if expanded:
+		set_influence_open(false)
+	custom_minimum_size = Vector2(410 if expanded else 362, 0)
 	inspection_mode_changed.emit(expanded)
 	refresh_content()
+
+
+func set_influence_open(open_flag: bool) -> void:
+	if _influence_open == open_flag:
+		return
+	_influence_open = open_flag
+	_influence_box.visible = open_flag
+	if _actions_container != null:
+		_actions_container.visible = not open_flag
+	if open_flag:
+		set_inspection_expanded(false)
+		_sync_slider_to_instance()
+	refresh_content()
+
+
+func _sync_slider_to_instance() -> void:
+	if _engine == null or _current_instance_id == "":
+		return
+	var inst := _engine.state.get_instance(_current_instance_id)
+	if inst == null:
+		return
+	_updating_tune_slider = true
+	_inf_slider.value = clampf(inst.frequency_hz, SimulationEngine.MIN_TUNABLE_FREQ_HZ, SimulationEngine.MAX_TUNABLE_FREQ_HZ)
+	_updating_tune_slider = false
+	_update_influence_preview()
+
+
+func _nudge_tune_slider(delta_hz: float) -> void:
+	_inf_slider.value = clampf(_inf_slider.value + delta_hz, SimulationEngine.MIN_TUNABLE_FREQ_HZ, SimulationEngine.MAX_TUNABLE_FREQ_HZ)
+
+
+func _on_tune_slider_changed(_val: float) -> void:
+	if _updating_tune_slider:
+		return
+	_update_influence_preview()
+
+
+func _update_influence_preview() -> void:
+	if _loc == null or _engine == null or _current_instance_id == "":
+		return
+	var preview_freq := float(_inf_slider.value)
+	_inf_value_label.text = _loc.tr_key("UNIT_HZ", [_loc.format_decimal(preview_freq, 3)])
+
+	# Intuitives qualitatives Klangbild gegenueber dem naechsten/verbundenen Nachbarn berechnen.
+	var best_harmony := -1.0
+	var inst := _engine.state.get_instance(_current_instance_id)
+	if inst != null:
+		for other_id in _engine.state.instances.keys():
+			if other_id == _current_instance_id:
+				continue
+			var other: ManifestationInstance = _engine.state.instances[other_id]
+			if ResonanceSystem.compute_spatial_factor(inst.position, other.position) <= 0.0:
+				continue
+			var h := ResonanceSystem.compute_frequency_harmony(preview_freq, other.frequency_hz)
+			if h > best_harmony:
+				best_harmony = h
+
+	if best_harmony < 0.0:
+		_inf_harmony_label.text = ""
+	elif best_harmony >= 0.82:
+		_inf_harmony_label.text = _loc.tr_key("INFLUENCE_PREVIEW_HARMONY", [_loc.tr_key("HARMONY_STRONG")])
+		_inf_harmony_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+	elif best_harmony >= 0.48:
+		_inf_harmony_label.text = _loc.tr_key("INFLUENCE_PREVIEW_HARMONY", [_loc.tr_key("HARMONY_MODERATE")])
+		_inf_harmony_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_VIOLET)
+	else:
+		_inf_harmony_label.text = _loc.tr_key("INFLUENCE_PREVIEW_HARMONY", [_loc.tr_key("HARMONY_DISSONANT")])
+		_inf_harmony_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.72))
+
+
+func _on_influence_button_pressed() -> void:
+	if _current_instance_id == "":
+		return
+	set_influence_open(not _influence_open)
+
+
+func _on_influence_apply_pressed() -> void:
+	if _current_instance_id == "":
+		return
+	frequency_tune_requested.emit(_current_instance_id, float(_inf_slider.value))
 
 
 func _on_pin_pressed() -> void:
@@ -330,6 +525,12 @@ func refresh_texts() -> void:
 	_insp_header.text = _loc.tr_key("INSPECTION_HEADER")
 	_insp_note.text = _loc.tr_key("INSPECTION_READONLY_NOTE")
 	_btn_insp_return.text = _loc.tr_key("INSPECTION_RETURN")
+
+	_inf_header.text = "∿  " + _loc.tr_key("INFLUENCE_TITLE")
+	_inf_hint.text = _loc.tr_key("INFLUENCE_HINT")
+	_btn_inf_apply.text = _loc.tr_key("INFLUENCE_APPLY")
+	_btn_inf_cancel.text = _loc.tr_key("INFLUENCE_CANCEL")
+	_btn_influence.text = "∿  " + _loc.tr_key("ACTION_INFLUENCE_RESONANCE_P1")
 
 	for prop_id in _prop_key_labels.keys():
 		var info: Dictionary = _prop_key_labels[prop_id]
@@ -372,7 +573,8 @@ func refresh_content() -> void:
 
 	var analyzed := inst.knowledge_status == "KNOWLEDGE_ANALYZED"
 	_btn_investigate.text = "⌕  " + _loc.tr_key("ACTION_INVESTIGATE_DONE" if analyzed else "ACTION_INVESTIGATE_NOW")
-	UiThemeFactory.style_button(_btn_investigate, not analyzed, 6)
+	UiThemeFactory.style_button(_btn_investigate, not analyzed and not _influence_open, 6)
+	UiThemeFactory.style_button(_btn_influence, _influence_open, 6)
 
 	if _inspection_expanded:
 		var ap: Dictionary = def_data.get("autonomous_process", {})
@@ -381,6 +583,9 @@ func refresh_content() -> void:
 			_loc.tr_key("INSPECTION_PROCESS_LABEL", [String(ap.get("process_id", "-"))]),
 			_loc.tr_key("INSPECTION_SEED_LABEL", [str(_engine.state.seed)]),
 		]
+
+	if _influence_open:
+		_update_influence_preview()
 
 	_update_properties_in_place(inst)
 	_update_relationships_in_place(inst)
@@ -395,6 +600,34 @@ func _update_properties_in_place(inst: ManifestationInstance) -> void:
 	_set_prop_display("intensity", _loc.format_decimal(inst.intensity, 3), 0.0 if paused else inst.delta_intensity, 0.0001)
 	_set_prop_display("coherence", _loc.format_decimal(inst.coherence, 3), 0.0 if paused else inst.delta_coherence, 0.0001)
 	_set_prop_display("energy_potential", _loc.format_decimal(inst.energy_potential, 2), 0.0 if paused else inst.delta_energy_potential, 0.0005)
+	_update_flow_summary(inst)
+
+
+func _update_flow_summary(inst: ManifestationInstance) -> void:
+	var flows := _engine.state.get_energy_flows_for(inst.instance_id)
+	var lines: Array[String] = []
+	for f in flows:
+		var f_state := String(f.get("state", "dormant"))
+		var src_id := String(f.get("source_id", ""))
+		var dst_id := String(f.get("target_id", ""))
+		var rate := float(f.get("rate_per_sec", 0.0))
+		var partner_id := dst_id if src_id == inst.instance_id else src_id
+		var partner_name := _resolve_instance_name(partner_id)
+		if f_state == "active" and rate > 0.005:
+			var r_str := _loc.format_decimal(rate, 2)
+			if src_id == inst.instance_id:
+				lines.append("⚡ %s" % _loc.tr_key("FLOW_OUT_SHORT", [r_str, partner_name]))
+			else:
+				lines.append("⚡ %s" % _loc.tr_key("FLOW_IN_SHORT", [r_str, partner_name]))
+		elif f_state == "interrupted":
+			lines.append("⚡ %s: %s" % [_loc.tr_key("PROP_ENERGY_FLOW"), _loc.tr_key("FLOW_INTERRUPTED")])
+
+	if lines.is_empty():
+		_flow_summary_label.text = "⚡ %s: %s" % [_loc.tr_key("PROP_ENERGY_FLOW"), _loc.tr_key("FLOW_DORMANT")]
+		_flow_summary_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
+	else:
+		_flow_summary_label.text = "\n".join(lines)
+		_flow_summary_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
 
 
 func _set_prop_display(prop_id: String, formatted_val: String, delta_val: float, eps: float) -> void:
@@ -414,6 +647,10 @@ func _set_prop_display(prop_id: String, formatted_val: String, delta_val: float,
 
 func _update_relationships_in_place(inst: ManifestationInstance) -> void:
 	var rels := _engine.state.get_relationships_for(inst.instance_id)
+	var flows_by_rel: Dictionary = {}
+	for f in _engine.state.energy_flows:
+		flows_by_rel[String(f.get("relationship_id", ""))] = f
+
 	var sig_parts: Array[String] = [_loc.get_locale(), inst.instance_id]
 	for rel in rels:
 		sig_parts.append(String(rel.get("relationship_id", "")))
@@ -447,21 +684,47 @@ func _update_relationships_in_place(inst: ManifestationInstance) -> void:
 		if not _rel_buttons.has(rel_id):
 			continue
 		var other_id := String(rel["target_id"]) if String(rel["source_id"]) == inst.instance_id else String(rel["source_id"])
-		var other_inst := _engine.state.get_instance(other_id)
-		var other_name := other_id
-		if other_inst != null:
-			var def_d := _engine.definitions.get_definition(other_inst.definition_id)
-			other_name = _loc.tr_key(String(def_d.get("name_key", other_id)))
-		var rel_label := _loc.tr_key(String(rel.get("relation_type", "")))
+		var other_name := _resolve_instance_name(other_id)
+		var state_label := _loc.tr_key(_pattern_state_key(String(rel.get("pattern_state", "active"))))
 		var strength_str := _loc.format_decimal(float(rel.get("strength", 0.0)), 3)
-		var harmony_str := _loc.format_decimal(float(rel.get("harmony", 0.8)), 2)
+		var harmony_str := _loc.format_decimal(float(rel.get("harmony", 0.78)), 2)
 		var detail := _loc.tr_key("REL_COUPLING_DETAIL", [strength_str, harmony_str])
+
+		var flow_line := ""
+		if flows_by_rel.has(rel_id):
+			var f: Dictionary = flows_by_rel[rel_id]
+			var rate := float(f.get("rate_per_sec", 0.0))
+			if String(f.get("state", "")) == "active" and rate > 0.005:
+				var arrow := "→" if String(f.get("source_id", "")) == inst.instance_id else "←"
+				var total_str := _loc.format_decimal(float(f.get("total_transferred", 0.0)), 1)
+				flow_line = "\n   ⚡ %s %s/s (%s)" % [arrow, _loc.format_decimal(rate, 2), _loc.tr_key("FLOW_TOTAL_LABEL", [total_str])]
+
 		var btn: Button = _rel_buttons[rel_id]
-		btn.text = "↔ %s\n   %s · %s" % [other_name, rel_label, detail]
+		btn.text = "↔ %s · %s\n   %s%s" % [other_name, state_label, detail, flow_line]
+
+
+func _pattern_state_key(p_state: String) -> String:
+	match p_state:
+		"emerging":
+			return "REL_STATE_EMERGING"
+		"resonating":
+			return "REL_STATE_RESONATING"
+		"weakening":
+			return "REL_STATE_WEAKENING"
+		_:
+			return "REL_STATE_ACTIVE"
+
+
+func _resolve_instance_name(instance_id: String) -> String:
+	var other_inst := _engine.state.get_instance(instance_id)
+	if other_inst != null:
+		var def_d := _engine.definitions.get_definition(other_inst.definition_id)
+		return _loc.tr_key(String(def_d.get("name_key", instance_id)))
+	return instance_id
 
 
 func _update_history_if_changed(inst: ManifestationInstance) -> void:
-	var events := _engine.state.get_history_for(inst.instance_id, 18)
+	var events := _engine.state.get_history_for(inst.instance_id, 20)
 	var latest_id := String(events[0].get("event_id", "")) if not events.is_empty() else "none"
 	var sig := "%s|%s|%d|%s" % [_loc.get_locale(), inst.instance_id, events.size(), latest_id]
 	if sig == _hist_signature:
@@ -485,13 +748,22 @@ func _update_history_if_changed(inst: ManifestationInstance) -> void:
 		lbl.text = "[%s s] %s" % [t_str, summary]
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lbl.add_theme_font_size_override("font_size", 11)
-		lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+		var ev_type := String(ev.get("event_type", ""))
+		if ev_type == "player_intervention":
+			lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+		else:
+			lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
 		_hist_container.add_child(lbl)
 
 
 func _format_history_entry(ev: Dictionary) -> String:
 	var ev_type := String(ev.get("event_type", ""))
 	var payload: Dictionary = ev.get("payload", {})
+	if ev_type == "player_intervention" and payload.has("old_frequency") and payload.has("new_frequency"):
+		return _loc.tr_key("HIST_PLAYER_FREQ_TUNED", [
+			_loc.format_decimal(float(payload["old_frequency"]), 3),
+			_loc.format_decimal(float(payload["new_frequency"]), 3),
+		])
 	if ev_type == "resonance_shift" and payload.has("resonance") and payload.has("delta"):
 		var res_str := _loc.format_decimal(float(payload["resonance"]), 3)
 		var d_val := float(payload["delta"])
@@ -499,12 +771,16 @@ func _format_history_entry(ev: Dictionary) -> String:
 		var d_str := d_sign + _loc.format_decimal(d_val, 3)
 		return _loc.tr_key("HIST_RESONANCE_SHIFT_DETAIL", [res_str, d_str])
 	if ev_type == "state_transition" and payload.has("from") and payload.has("to"):
-		var from_str := _loc.tr_key(String(payload["from"]))
-		var to_str := _loc.tr_key(String(payload["to"]))
-		return _loc.tr_key("HIST_STATE_TRANSITION_DETAIL", [from_str, to_str])
+		return _loc.tr_key("HIST_STATE_TRANSITION_DETAIL", [
+			_loc.tr_key(String(payload["from"])),
+			_loc.tr_key(String(payload["to"])),
+		])
 	if ev_type == "coupling_surge" and payload.has("strength"):
-		var s_str := _loc.format_decimal(float(payload["strength"]), 3)
-		return _loc.tr_key("HIST_COUPLING_SURGE", [s_str])
+		return _loc.tr_key("HIST_COUPLING_SURGE", [_loc.format_decimal(float(payload["strength"]), 3)])
+	if ev_type in ["relationship_formed", "relationship_strengthened", "relationship_weakened"] and payload.has("strength"):
+		return _loc.tr_key(String(ev.get("summary_key", "")), [_loc.format_decimal(float(payload["strength"]), 3)])
+	if ev_type in ["energy_flow_started", "energy_flow_reversed"] and payload.has("rate_per_sec"):
+		return _loc.tr_key(String(ev.get("summary_key", "")), [_loc.format_decimal(float(payload["rate_per_sec"]), 2)])
 	return _loc.tr_key(String(ev.get("summary_key", "")))
 
 
@@ -514,4 +790,5 @@ func get_displayed_property_texts() -> Dictionary:
 	for prop_id in _prop_val_labels.keys():
 		var lbl: Label = _prop_val_labels[prop_id]
 		out[prop_id] = lbl.text
+	out["energy_flow_summary"] = _flow_summary_label.text
 	return out

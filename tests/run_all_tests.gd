@@ -16,12 +16,16 @@ func _process(_delta: float) -> bool:
 
 func _run_all() -> void:
 	print("============================================================")
-	print("ECHOES P0 – Automated Verification Suite (Godot %s)" % Engine.get_version_info().string)
+	print("ECHOES P0 + P1 – Automated Verification Suite (Godot %s)" % Engine.get_version_info().string)
 	print("============================================================")
 
 	var runner := TestRunner.new()
 	TestSimulationCore.run(runner)
 	TestResonanceAndUiSync.run_simulation_coupling_tests(runner)
+	TestResonanceSystem.run(runner)
+	TestEnergyFlowSystem.run(runner)
+	TestPlayerInfluence.run(runner)
+	TestWalkthroughRegressions.run(runner)
 	TestDefinitionsAndValidation.run(runner)
 	TestPersistenceSqlite.run(runner)
 	TestLocalizationAndUiContract.run(runner)
@@ -36,7 +40,7 @@ func _run_all() -> void:
 			printerr("  ", f)
 		quit(1)
 		return
-	print("ALL P0 CHECKS PASSED.")
+	print("ALL P0 + P1 CHECKS PASSED.")
 	quit(0)
 
 

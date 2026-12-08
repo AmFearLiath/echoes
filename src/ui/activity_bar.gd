@@ -10,7 +10,7 @@ const ACTIVITIES := [
 	{"id": "observe", "icon": "◉", "key": "ACTIVITY_OBSERVE", "enabled": true},
 	{"id": "investigate", "icon": "⌕", "key": "ACTIVITY_INVESTIGATE", "enabled": true},
 	{"id": "experiment", "icon": "⚗", "key": "ACTIVITY_EXPERIMENT", "enabled": false},
-	{"id": "influence", "icon": "∿", "key": "ACTIVITY_INFLUENCE", "enabled": false},
+	{"id": "influence", "icon": "∿", "key": "ACTIVITY_INFLUENCE", "enabled": true},
 	{"id": "shape", "icon": "❖", "key": "ACTIVITY_SHAPE", "enabled": false},
 	{"id": "sustain", "icon": "⛨", "key": "ACTIVITY_SUSTAIN", "enabled": false},
 	{"id": "expand", "icon": "⛶", "key": "ACTIVITY_EXPAND", "enabled": false},

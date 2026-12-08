@@ -9,6 +9,7 @@ var definition_id: String = ""
 var position: Vector3 = Vector3.ZERO
 
 var frequency_hz: float = 0.732
+var frequency_offset: float = 0.0
 var resonance: float = 0.82
 var stability: float = 0.78
 var intensity: float = 0.64
@@ -31,6 +32,14 @@ var delta_coherence: float = 0.0
 var delta_energy_potential: float = 0.0
 # Aktueller Netto-Resonanzeinfluss durch gekoppelte Nachbar-Manifestationen.
 var last_coupling_influence: float = 0.0
+# Aktuelle Netto-Energieflussrate in Einheiten pro Simulationssekunde (+ Zufluss, - Abfluss).
+var net_energy_flow_rate: float = 0.0
+# Fluechtige Per-Tick-Arbeitsfelder (nicht persistiert, vermeiden Hot-Path-Dictionary-Allokationen).
+var tick_pre_energy: float = 0.0
+var tick_coupling_res: float = 0.0
+var tick_coupling_freq: float = 0.0
+var tick_coupling_coh: float = 0.0
+var tick_coupling_stab: float = 0.0
 
 
 static func create_from_definition(
@@ -45,6 +54,7 @@ static func create_from_definition(
 	inst.position = p_position
 	var bp: Dictionary = definition.get("base_properties", {})
 	inst.frequency_hz = float(bp.get("frequency_hz", 0.5))
+	inst.frequency_offset = 0.0
 	inst.resonance = float(bp.get("resonance", 0.5))
 	inst.stability = float(bp.get("stability", 0.75))
 	inst.intensity = float(bp.get("intensity", 0.5))
@@ -66,6 +76,7 @@ func to_dict() -> Dictionary:
 		"pos_y": position.y,
 		"pos_z": position.z,
 		"frequency_hz": frequency_hz,
+		"frequency_offset": frequency_offset,
 		"resonance": resonance,
 		"stability": stability,
 		"intensity": intensity,
@@ -88,6 +99,7 @@ static func from_dict(data: Dictionary) -> ManifestationInstance:
 		float(data.get("pos_z", 0.0))
 	)
 	inst.frequency_hz = float(data.get("frequency_hz", 0.5))
+	inst.frequency_offset = float(data.get("frequency_offset", 0.0))
 	inst.resonance = float(data.get("resonance", 0.5))
 	inst.stability = float(data.get("stability", 0.75))
 	inst.intensity = float(data.get("intensity", 0.5))

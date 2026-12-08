@@ -1,8 +1,8 @@
 class_name SaveValidator
 extends RefCounted
 
-## Validiert Universums- und Manifestationsdaten vor dem Speichern und nach dem Laden.
-## Verhindert inkonsistente Zustaende und meldet Fehler klar und nachvollziehbar.
+## Validiert Universums-, Manifestations-, Beziehungs- und Energieflussdaten
+## vor dem Speichern und nach dem Laden.
 
 
 static func validate_universe_state(state: UniverseState, definitions: DefinitionRepository) -> Dictionary:
@@ -34,6 +34,10 @@ static func validate_universe_state(state: UniverseState, definitions: Definitio
 			errors.append("Instance '%s' references unknown definition_id '%s'." % [inst.instance_id, inst.definition_id])
 		if inst.frequency_hz <= 0.0:
 			errors.append("Instance '%s' has invalid frequency_hz <= 0." % inst.instance_id)
+		if is_nan(inst.frequency_offset) or absf(inst.frequency_offset) > 1.5:
+			errors.append("Instance '%s' has frequency_offset out of bounds: %s." % [inst.instance_id, str(inst.frequency_offset)])
+		if is_nan(inst.energy_potential) or inst.energy_potential < 0.0:
+			errors.append("Instance '%s' has negative energy_potential: %s." % [inst.instance_id, str(inst.energy_potential)])
 		for field_pair in [
 			["resonance", inst.resonance],
 			["stability", inst.stability],
@@ -55,5 +59,18 @@ static func validate_universe_state(state: UniverseState, definitions: Definitio
 			errors.append("Relationship has empty relationship_id.")
 		if not state.instances.has(src) or not state.instances.has(dst):
 			errors.append("Relationship '%s' references missing instance (%s -> %s)." % [rel_id, src, dst])
+
+	for flow in state.energy_flows:
+		var flow_id := String(flow.get("flow_id", ""))
+		var src := String(flow.get("source_id", ""))
+		var dst := String(flow.get("target_id", ""))
+		var rate := float(flow.get("rate_per_sec", 0.0))
+		var total := float(flow.get("total_transferred", 0.0))
+		if flow_id == "":
+			errors.append("EnergyFlow has empty flow_id.")
+		if not state.instances.has(src) or not state.instances.has(dst):
+			errors.append("EnergyFlow '%s' references missing instance (%s -> %s)." % [flow_id, src, dst])
+		if rate < 0.0 or total < 0.0:
+			errors.append("EnergyFlow '%s' has negative rate or total_transferred." % flow_id)
 
 	return {"ok": errors.is_empty(), "errors": errors}

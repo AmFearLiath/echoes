@@ -2,6 +2,7 @@ class_name WorldView
 extends Node3D
 
 ## Zentrale 3D-World-View fuer ECHOES (Cosmic Diorama & Living Universe).
+## Epische kosmische Nebel-Atmosphaere, leuchtende Resonanzbruecken und gerichtete Energiefluesse.
 ## Visualisiert ausschliesslich den Simulationszustand und leitet Auswahlereignisse weiter.
 
 signal instance_hovered(instance_id: String)
@@ -10,11 +11,62 @@ signal instance_focus_requested(instance_id: String)
 signal empty_space_clicked()
 signal camera_distance_changed(distance: float)
 
+const COSMIC_NEBULA_SKY_SHADER := """
+shader_type sky;
+
+float hash3(vec3 p) {
+	p = fract(p * 0.3183099 + 0.1);
+	p *= 17.0;
+	return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+
+float noise3(vec3 x) {
+	vec3 i = floor(x);
+	vec3 f = fract(x);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(mix(hash3(i + vec3(0,0,0)), hash3(i + vec3(1,0,0)), f.x),
+			mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+		mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x),
+			mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y),
+		f.z
+	);
+}
+
+float fbm(vec3 p) {
+	float v = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 4; i++) {
+		v += a * noise3(p);
+		p = p * 2.05 + vec3(1.7, 9.2, 4.3);
+		a *= 0.5;
+	}
+	return v;
+}
+
+void sky() {
+	vec3 dir = normalize(EYEDIR);
+	float n1 = fbm(dir * 2.6 + vec3(0.0, 0.25, 0.0));
+	float n2 = fbm(dir * 5.2 + vec3(n1 * 1.4));
+	float band = exp(-abs(dir.y * 1.8 + sin(dir.x * 2.4) * 0.35) * 2.2);
+
+	vec3 deep_space = vec3(0.010, 0.014, 0.038);
+	vec3 violet_cloud = vec3(0.11, 0.04, 0.24);
+	vec3 cyan_cloud = vec3(0.03, 0.14, 0.24);
+	vec3 magenta_wisp = vec3(0.20, 0.04, 0.18);
+
+	vec3 col = deep_space;
+	col += violet_cloud * smoothstep(0.32, 0.85, n1) * (0.45 + band * 0.75);
+	col += cyan_cloud * smoothstep(0.45, 0.90, n2) * band * 0.75;
+	col += magenta_wisp * smoothstep(0.58, 0.92, n1 * n2 * 1.8) * band * 0.65;
+
+	COLOR = col;
+}
+"""
+
 var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
-var _relationship_mesh_inst: MeshInstance3D
-var _relationship_mesh: ImmediateMesh
-var _relationship_mat: StandardMaterial3D
+var _energy_flow_visual: EnergyFlowVisual
 var _show_relationships: bool = true
 
 var _hovered_id: String = ""
@@ -31,7 +83,10 @@ func _ready() -> void:
 	_setup_environment()
 	_setup_lighting()
 	_setup_starfield()
-	_setup_relationship_layer()
+
+	_energy_flow_visual = EnergyFlowVisual.new()
+	_energy_flow_visual.name = "EnergyFlowVisual"
+	add_child(_energy_flow_visual)
 
 	camera_rig = CosmicCameraRig.new()
 	camera_rig.name = "CosmicCameraRig"
@@ -41,17 +96,24 @@ func _ready() -> void:
 
 func _setup_environment() -> void:
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.015, 0.022, 0.055)
+	var sky_shader := Shader.new()
+	sky_shader.code = COSMIC_NEBULA_SKY_SHADER
+	var sky_mat := ShaderMaterial.new()
+	sky_mat.shader = sky_shader
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.08, 0.10, 0.22)
-	env.ambient_light_energy = 0.45
+	env.ambient_light_color = Color(0.10, 0.12, 0.26)
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_strength = 0.75
-	env.glow_bloom = 0.18
-	env.glow_hdr_threshold = 1.05
+	env.glow_intensity = 0.68
+	env.glow_strength = 0.85
+	env.glow_bloom = 0.24
+	env.glow_hdr_threshold = 0.92
 
 	var world_env := WorldEnvironment.new()
 	world_env.name = "CosmicWorldEnvironment"
@@ -63,22 +125,22 @@ func _setup_lighting() -> void:
 	var cyan_rim := DirectionalLight3D.new()
 	cyan_rim.name = "CyanRimLight"
 	cyan_rim.light_color = Color(0.32, 0.88, 1.0)
-	cyan_rim.light_energy = 1.35
+	cyan_rim.light_energy = 1.45
 	cyan_rim.rotation_degrees = Vector3(-35.0, -45.0, 0.0)
 	add_child(cyan_rim)
 
 	var violet_fill := DirectionalLight3D.new()
 	violet_fill.name = "VioletFillLight"
 	violet_fill.light_color = Color(0.58, 0.28, 1.0)
-	violet_fill.light_energy = 0.85
+	violet_fill.light_energy = 0.95
 	violet_fill.rotation_degrees = Vector3(28.0, 135.0, 0.0)
 	add_child(violet_fill)
 
 	var magenta_accent := OmniLight3D.new()
 	magenta_accent.name = "MagentaAccentLight"
 	magenta_accent.light_color = Color(0.95, 0.22, 0.65)
-	magenta_accent.light_energy = 2.0
-	magenta_accent.omni_range = 24.0
+	magenta_accent.light_energy = 2.4
+	magenta_accent.omni_range = 28.0
 	magenta_accent.position = Vector3(-5.5, -3.0, -5.0)
 	add_child(magenta_accent)
 
@@ -95,30 +157,31 @@ func _setup_starfield() -> void:
 	star_sphere.radial_segments = 6
 	star_sphere.rings = 4
 	mm.mesh = star_sphere
-	mm.instance_count = 720
+	mm.instance_count = 860
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42019
 	var palette := [
-		Color(0.75, 0.88, 1.0),
-		Color(0.62, 0.58, 1.0),
-		Color(1.0, 0.82, 0.72),
-		Color(0.45, 0.92, 1.0),
+		Color(0.80, 0.92, 1.0),
+		Color(0.68, 0.56, 1.0),
+		Color(1.0, 0.82, 0.68),
+		Color(0.42, 0.95, 1.0),
+		Color(1.0, 0.55, 0.85),
 	]
 
 	for i in range(mm.instance_count):
 		var theta := rng.randf_range(0.0, TAU)
 		var phi := acos(rng.randf_range(-1.0, 1.0))
-		var dist := rng.randf_range(48.0, 160.0)
+		var dist := rng.randf_range(42.0, 165.0)
 		var pos := Vector3(
 			dist * sin(phi) * cos(theta),
 			dist * cos(phi),
 			dist * sin(phi) * sin(theta)
 		)
-		var s := rng.randf_range(0.35, 1.45)
+		var s := rng.randf_range(0.32, 1.55)
 		var xform := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), pos)
 		mm.set_instance_transform(i, xform)
-		var col: Color = palette[i % palette.size()] * rng.randf_range(0.45, 1.15)
+		var col: Color = palette[i % palette.size()] * rng.randf_range(0.55, 1.45)
 		mm.set_instance_color(i, col)
 
 	var mat := StandardMaterial3D.new()
@@ -129,27 +192,20 @@ func _setup_starfield() -> void:
 	add_child(multi_inst)
 
 
-func _setup_relationship_layer() -> void:
-	_relationship_mesh = ImmediateMesh.new()
-	_relationship_mesh_inst = MeshInstance3D.new()
-	_relationship_mesh_inst.name = "RelationshipOverlays"
-	_relationship_mesh_inst.mesh = _relationship_mesh
-	_relationship_mat = StandardMaterial3D.new()
-	_relationship_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_relationship_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_relationship_mat.albedo_color = Color(0.45, 0.78, 1.0, 0.58)
-	_relationship_mesh_inst.material_override = _relationship_mat
-	add_child(_relationship_mesh_inst)
-
-
 func set_pointer_over_ui(over_ui: bool) -> void:
 	_pointer_over_ui = over_ui
 
 
 func set_relationships_visible(visible_flag: bool) -> void:
 	_show_relationships = visible_flag
-	if _relationship_mesh_inst != null:
-		_relationship_mesh_inst.visible = visible_flag
+	if _energy_flow_visual != null:
+		_energy_flow_visual.visible = visible_flag
+
+
+func trigger_intervention_feedback(instance_id: String, delta_freq: float) -> void:
+	if _visuals.has(instance_id):
+		var vis: ManifestationVisual = _visuals[instance_id]
+		vis.trigger_frequency_ripple(delta_freq)
 
 
 func rebuild_from_state(engine: SimulationEngine) -> void:
@@ -180,32 +236,11 @@ func sync_from_state(engine: SimulationEngine) -> void:
 			visual.setup(inst, def_data)
 			_visuals[id] = visual
 
-	_update_relationship_lines(engine.state)
+	if _energy_flow_visual != null:
+		_energy_flow_visual.visible = _show_relationships
+		_energy_flow_visual.sync_from_state(engine.state)
+
 	_refresh_visual_indicators()
-
-
-func _update_relationship_lines(state: UniverseState) -> void:
-	_relationship_mesh.clear_surfaces()
-	if not _show_relationships or state.relationships.is_empty():
-		return
-
-	var avg_strength := 0.0
-	var drawn := 0
-	_relationship_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
-	for rel in state.relationships:
-		var src := state.get_instance(String(rel.get("source_id", "")))
-		var dst := state.get_instance(String(rel.get("target_id", "")))
-		if src == null or dst == null:
-			continue
-		_relationship_mesh.surface_add_vertex(src.position)
-		_relationship_mesh.surface_add_vertex(dst.position)
-		avg_strength += float(rel.get("strength", 0.5))
-		drawn += 1
-	_relationship_mesh.surface_end()
-	if drawn > 0 and _relationship_mat != null:
-		var s := clampf(avg_strength / float(drawn), 0.1, 1.0)
-		var col := Color(0.38, 0.62, 1.0).lerp(Color(0.55, 0.96, 1.0), s)
-		_relationship_mat.albedo_color = Color(col.r, col.g, col.b, 0.28 + s * 0.65)
 
 
 func set_selection_and_focus(selected_id: String, focused_id: String) -> void:

@@ -2,7 +2,7 @@ class_name SqlitePersistenceService
 extends RefCounted
 
 ## Lokaler SQLite-Persistenzdienst auf Basis von godot-sqlite (v4.9, GDExtension, MIT).
-## Speichert und laedt vollstaendige Universumszustaende transaktionssicher.
+## Speichert und laedt vollstaendige Universumszustaende (Schema v2) transaktionssicher.
 ## Keine stillschweigende Ruecksetzung bei Ladefehlern.
 
 const DEFAULT_DB_PATH := "user://echoes_saves.db"
@@ -62,7 +62,7 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
 		[
 			state.universe_id,
-			state.schema_version,
+			UniverseState.CURRENT_SCHEMA_VERSION,
 			state.name_key,
 			state.seed,
 			state.sim_time,
@@ -80,7 +80,7 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 		db.close_db()
 		return {"ok": false, "errors": [err]}
 
-	for table_name in ["manifestations", "relationships", "history_events"]:
+	for table_name in ["manifestations", "relationships", "energy_flows", "history_events"]:
 		if not db.query_with_bindings("DELETE FROM %s WHERE universe_id = ?;" % table_name, [state.universe_id]):
 			var err := "Failed to clear %s: %s" % [table_name, String(db.error_message)]
 			db.query("ROLLBACK;")
@@ -92,9 +92,9 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 		ok = db.query_with_bindings(
 			"""INSERT INTO manifestations (
 				instance_id, universe_id, definition_id, pos_x, pos_y, pos_z,
-				frequency_hz, resonance, stability, intensity, coherence,
+				frequency_hz, frequency_offset, resonance, stability, intensity, coherence,
 				energy_potential, phase, state_key, knowledge_status, updated_at_sim_time
-			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
 			[
 				inst.instance_id,
 				state.universe_id,
@@ -103,6 +103,7 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 				inst.position.y,
 				inst.position.z,
 				inst.frequency_hz,
+				inst.frequency_offset,
 				inst.resonance,
 				inst.stability,
 				inst.intensity,
@@ -123,19 +124,47 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 	for rel in state.relationships:
 		ok = db.query_with_bindings(
 			"""INSERT INTO relationships (
-				relationship_id, universe_id, source_id, target_id, relation_type, strength
-			) VALUES (?, ?, ?, ?, ?, ?);""",
+				relationship_id, universe_id, source_id, target_id, relation_type,
+				strength, harmony, phase_sync, weak_ticks, pattern_state
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
 			[
 				String(rel["relationship_id"]),
 				state.universe_id,
 				String(rel["source_id"]),
 				String(rel["target_id"]),
 				String(rel["relation_type"]),
-				float(rel["strength"]),
+				float(rel.get("strength", 0.5)),
+				float(rel.get("harmony", 0.78)),
+				float(rel.get("phase_sync", 0.75)),
+				int(rel.get("weak_ticks", 0)),
+				String(rel.get("pattern_state", "active")),
 			]
 		)
 		if not ok:
 			var err := "Failed to write relationship: %s" % String(db.error_message)
+			db.query("ROLLBACK;")
+			db.close_db()
+			return {"ok": false, "errors": [err]}
+
+	for flow in state.energy_flows:
+		ok = db.query_with_bindings(
+			"""INSERT INTO energy_flows (
+				flow_id, universe_id, relationship_id, source_id, target_id,
+				rate_per_sec, total_transferred, state
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?);""",
+			[
+				String(flow["flow_id"]),
+				state.universe_id,
+				String(flow["relationship_id"]),
+				String(flow["source_id"]),
+				String(flow["target_id"]),
+				float(flow.get("rate_per_sec", 0.0)),
+				float(flow.get("total_transferred", 0.0)),
+				String(flow.get("state", "dormant")),
+			]
+		)
+		if not ok:
+			var err := "Failed to write energy_flow: %s" % String(db.error_message)
 			db.query("ROLLBACK;")
 			db.close_db()
 			return {"ok": false, "errors": [err]}
@@ -203,7 +232,7 @@ func load_universe(universe_id: String, definitions: DefinitionRepository) -> Di
 	var u: Dictionary = u_rows[0]
 	var state := UniverseState.new()
 	state.universe_id = String(u.get("universe_id", ""))
-	state.schema_version = int(u.get("schema_version", 1))
+	state.schema_version = int(u.get("schema_version", UniverseState.CURRENT_SCHEMA_VERSION))
 	state.name_key = String(u.get("name_key", "APP_TITLE"))
 	state.seed = int(u.get("seed", 0))
 	state.sim_time = float(u.get("sim_time", 0.0))
@@ -233,8 +262,35 @@ func load_universe(universe_id: String, definitions: DefinitionRepository) -> Di
 			String(row.get("source_id", "")),
 			String(row.get("target_id", "")),
 			String(row.get("relation_type", "")),
-			float(row.get("strength", 0.5))
+			float(row.get("strength", 0.5)),
+			float(row.get("harmony", 0.78)),
+			float(row.get("phase_sync", 0.75)),
+			String(row.get("pattern_state", "active")),
+			int(row.get("weak_ticks", 0))
 		)
+
+	if not db.query_with_bindings("SELECT * FROM energy_flows WHERE universe_id = ? ORDER BY flow_id ASC;", [universe_id]):
+		var err := "Query error reading energy_flows: %s" % String(db.error_message)
+		db.close_db()
+		return {"ok": false, "found": true, "state": null, "errors": [err]}
+
+	for row in db.query_result:
+		var flow := {
+			"flow_id": String(row.get("flow_id", "")),
+			"relationship_id": String(row.get("relationship_id", "")),
+			"source_id": String(row.get("source_id", "")),
+			"target_id": String(row.get("target_id", "")),
+			"rate_per_sec": float(row.get("rate_per_sec", 0.0)),
+			"last_transferred": 0.0,
+			"total_transferred": float(row.get("total_transferred", 0.0)),
+			"state": String(row.get("state", "dormant")),
+		}
+		state.energy_flows.append(flow)
+		var src_inst := state.get_instance(flow["source_id"])
+		var dst_inst := state.get_instance(flow["target_id"])
+		if src_inst != null and dst_inst != null and flow["state"] == "active":
+			src_inst.net_energy_flow_rate -= float(flow["rate_per_sec"])
+			dst_inst.net_energy_flow_rate += float(flow["rate_per_sec"])
 
 	if not db.query_with_bindings("SELECT * FROM history_events WHERE universe_id = ? ORDER BY event_id ASC;", [universe_id]):
 		var err := "Query error reading history_events: %s" % String(db.error_message)

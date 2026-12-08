@@ -91,3 +91,31 @@ HIST_STATE_TRANSITION_DETAIL,Zustandsübergang: %s → %s,State transition: %s �
 HIST_COUPLING_SURGE,Resonanzkopplung verstärkt (%s),Resonance coupling surge (%s)
 REL_COUPLING_DETAIL,Stärke %s · Harmonie %s,Strength %s · Harmony %s
 TOAST_SQLITE_MISSING,SQLite-Erweiterung fehlt – bitte tools/install_godot_sqlite.ps1 ausführen.,SQLite extension missing – please run tools/install_godot_sqlite.ps1.
+ACTION_INFLUENCE_RESONANCE_P1,Frequenz beeinflussen,Tune Frequency
+INFLUENCE_TITLE,Frequenz abstimmen,Tune Frequency
+INFLUENCE_HINT,Verändere die Grundschwingung – das Universum reagiert eigenständig.,Adjust the fundamental oscillation – the universe responds autonomously.
+INFLUENCE_APPLY,Impuls anwenden,Apply Tuning
+INFLUENCE_CANCEL,Schließen,Close
+INFLUENCE_PREVIEW_HARMONY,Klangbild: %s,Harmonic feel: %s
+HARMONY_STRONG,Harmonisch,Harmonious
+HARMONY_MODERATE,Ausgewogen,Balanced
+HARMONY_DISSONANT,Dissonant,Dissonant
+PROP_ENERGY_FLOW,Energiefluss,Energy Flow
+FLOW_OUT_SHORT,Abfluss −%s/s → %s,Outflow −%s/s → %s
+FLOW_IN_SHORT,Zufluss +%s/s ← %s,Inflow +%s/s ← %s
+FLOW_DORMANT,Im Gleichgewicht,In equilibrium
+FLOW_INTERRUPTED,Unterbrochen,Interrupted
+FLOW_TOTAL_LABEL,Übertragen: %s,Transferred: %s
+REL_STATE_EMERGING,Entstehend,Emerging
+REL_STATE_ACTIVE,Aktiv,Active
+REL_STATE_RESONATING,Stark gekoppelt,Strongly Coupled
+REL_STATE_WEAKENING,Abschwächend,Weakening
+HIST_REL_FORMED,Neue Resonanzbeziehung entstanden (%s),New resonance relationship formed (%s)
+HIST_REL_STRENGTHENED,Resonanzbeziehung verstärkt (%s),Resonance relationship strengthened (%s)
+HIST_REL_WEAKENED,Resonanzbeziehung abgeschwächt (%s),Resonance relationship weakened (%s)
+HIST_REL_DISSOLVED,Resonanzbeziehung aufgelöst,Resonance relationship dissolved
+HIST_FLOW_STARTED,Energiefluss gestartet (%s/s),Energy flow started (%s/s)
+HIST_FLOW_REVERSED,Energiefluss umgekehrt (%s/s),Energy flow reversed (%s/s)
+HIST_FLOW_INTERRUPTED,Energiefluss unterbrochen,Energy flow interrupted
+HIST_PLAYER_FREQ_TUNED,Eingriff: Frequenz %s Hz → %s Hz,Intervention: Frequency %s Hz → %s Hz
+TOAST_FREQ_TUNED,Frequenz auf %s Hz abgestimmt.,Frequency tuned to %s Hz.

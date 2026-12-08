@@ -1,10 +1,10 @@
 class_name SchemaMigrations
 extends RefCounted
 
-## Versioniertes SQLite-Datenbankschema und kontrolliertes Migrationssystem.
+## Versioniertes SQLite-Datenbankschema (v2) und kontrolliertes Migrationssystem (v0 -> v1 -> v2).
 ## Schuetzt bestehende Spielstaende und lehnt inkompatible zukuenftige Schemata sauber ab.
 
-const CURRENT_DB_VERSION := 1
+const CURRENT_DB_VERSION := 2
 
 
 static func ensure_schema_and_migrate(db: Object) -> Dictionary:
@@ -26,18 +26,22 @@ static func ensure_schema_and_migrate(db: Object) -> Dictionary:
 		return result
 
 	if existing_version == -1:
-		# Frische Datenbank oder Legacy-v0-Datenbank pruefen.
 		if _has_table(db, "universes"):
-			var mig_res := _migrate_v0_to_v1(db)
-			if not mig_res.ok:
-				result.errors.append_array(mig_res.errors)
+			# Legacy-v0-Datenbank schrittweise auf v1 und v2 migrieren.
+			var m01 := _migrate_v0_to_v1(db)
+			if not m01.ok:
+				result.errors.append_array(m01.errors)
+				return result
+			var m12 := _migrate_v1_to_v2(db)
+			if not m12.ok:
+				result.errors.append_array(m12.errors)
 				return result
 			result.ok = true
 			result.migrated_from = 0
 			result.current_version = CURRENT_DB_VERSION
 			return result
 		else:
-			var create_res := _create_v1_schema(db)
+			var create_res := _create_v2_schema(db)
 			if not create_res.ok:
 				result.errors.append_array(create_res.errors)
 				return result
@@ -46,24 +50,28 @@ static func ensure_schema_and_migrate(db: Object) -> Dictionary:
 			result.current_version = CURRENT_DB_VERSION
 			return result
 
+	var original_version := existing_version
 	if existing_version == 0:
-		var mig_res := _migrate_v0_to_v1(db)
-		if not mig_res.ok:
-			result.errors.append_array(mig_res.errors)
+		var m01 := _migrate_v0_to_v1(db)
+		if not m01.ok:
+			result.errors.append_array(m01.errors)
 			return result
-		result.ok = true
-		result.migrated_from = 0
-		result.current_version = CURRENT_DB_VERSION
-		return result
+		existing_version = 1
 
-	# Schema bereits auf Version 1: Tabellen-Integritaet absichern.
-	var ensure_res := _create_v1_tables_only(db)
+	if existing_version == 1:
+		var m12 := _migrate_v1_to_v2(db)
+		if not m12.ok:
+			result.errors.append_array(m12.errors)
+			return result
+		existing_version = 2
+
+	var ensure_res := _create_v2_tables_only(db)
 	if not ensure_res.ok:
 		result.errors.append_array(ensure_res.errors)
 		return result
 
 	result.ok = true
-	result.migrated_from = existing_version
+	result.migrated_from = original_version
 	result.current_version = CURRENT_DB_VERSION
 	return result
 
@@ -98,8 +106,8 @@ static func _has_column(db: Object, table_name: String, col_name: String) -> boo
 	return false
 
 
-static func _create_v1_schema(db: Object) -> Dictionary:
-	var table_res := _create_v1_tables_only(db)
+static func _create_v2_schema(db: Object) -> Dictionary:
+	var table_res := _create_v2_tables_only(db)
 	if not table_res.ok:
 		return table_res
 	if not db.query_with_bindings(
@@ -110,7 +118,7 @@ static func _create_v1_schema(db: Object) -> Dictionary:
 	return {"ok": true, "errors": []}
 
 
-static func _create_v1_tables_only(db: Object) -> Dictionary:
+static func _create_v2_tables_only(db: Object) -> Dictionary:
 	var statements := [
 		"""CREATE TABLE IF NOT EXISTS universes (
 			universe_id TEXT PRIMARY KEY,
@@ -133,6 +141,7 @@ static func _create_v1_tables_only(db: Object) -> Dictionary:
 			pos_y REAL NOT NULL,
 			pos_z REAL NOT NULL,
 			frequency_hz REAL NOT NULL,
+			frequency_offset REAL NOT NULL DEFAULT 0.0,
 			resonance REAL NOT NULL,
 			stability REAL NOT NULL,
 			intensity REAL NOT NULL,
@@ -149,7 +158,21 @@ static func _create_v1_tables_only(db: Object) -> Dictionary:
 			source_id TEXT NOT NULL,
 			target_id TEXT NOT NULL,
 			relation_type TEXT NOT NULL,
-			strength REAL NOT NULL
+			strength REAL NOT NULL,
+			harmony REAL NOT NULL DEFAULT 0.78,
+			phase_sync REAL NOT NULL DEFAULT 0.75,
+			weak_ticks INTEGER NOT NULL DEFAULT 0,
+			pattern_state TEXT NOT NULL DEFAULT 'active'
+		);""",
+		"""CREATE TABLE IF NOT EXISTS energy_flows (
+			flow_id TEXT PRIMARY KEY,
+			universe_id TEXT NOT NULL,
+			relationship_id TEXT NOT NULL,
+			source_id TEXT NOT NULL,
+			target_id TEXT NOT NULL,
+			rate_per_sec REAL NOT NULL,
+			total_transferred REAL NOT NULL,
+			state TEXT NOT NULL
 		);""",
 		"""CREATE TABLE IF NOT EXISTS history_events (
 			event_id TEXT PRIMARY KEY,
@@ -170,7 +193,7 @@ static func _create_v1_tables_only(db: Object) -> Dictionary:
 ## Kontrollierte Migration von v0-Altschema auf v1 innerhalb einer Transaktion.
 static func _migrate_v0_to_v1(db: Object) -> Dictionary:
 	if not db.query("BEGIN TRANSACTION;"):
-		return {"ok": false, "errors": ["Failed to start migration transaction."]}
+		return {"ok": false, "errors": ["Failed to start migration v0->v1 transaction."]}
 
 	var alter_statements: Array[String] = []
 	if _has_table(db, "universes"):
@@ -196,24 +219,67 @@ static func _migrate_v0_to_v1(db: Object) -> Dictionary:
 			db.query("ROLLBACK;")
 			return {"ok": false, "errors": ["Migration v0->v1 failed: %s" % String(db.error_message)]}
 
-	var create_res := _create_v1_tables_only(db)
+	if not db.query("UPDATE universes SET schema_version = 1;"):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to update universe schema_version to 1."]}
+
+	if not db.query_with_bindings(
+		"INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', '1');",
+		[]
+	):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to set schema_version = 1."]}
+
+	if not db.query("COMMIT;"):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to commit migration v0->v1."]}
+
+	return {"ok": true, "errors": []}
+
+
+## Kontrollierte Migration von P0-Schema v1 auf P1-Schema v2 (frequency_offset, Beziehungen, energy_flows).
+static func _migrate_v1_to_v2(db: Object) -> Dictionary:
+	if not db.query("BEGIN TRANSACTION;"):
+		return {"ok": false, "errors": ["Failed to start migration v1->v2 transaction."]}
+
+	var alter_statements: Array[String] = []
+	if _has_table(db, "manifestations"):
+		if not _has_column(db, "manifestations", "frequency_offset"):
+			alter_statements.append("ALTER TABLE manifestations ADD COLUMN frequency_offset REAL NOT NULL DEFAULT 0.0;")
+
+	if _has_table(db, "relationships"):
+		if not _has_column(db, "relationships", "harmony"):
+			alter_statements.append("ALTER TABLE relationships ADD COLUMN harmony REAL NOT NULL DEFAULT 0.78;")
+		if not _has_column(db, "relationships", "phase_sync"):
+			alter_statements.append("ALTER TABLE relationships ADD COLUMN phase_sync REAL NOT NULL DEFAULT 0.75;")
+		if not _has_column(db, "relationships", "weak_ticks"):
+			alter_statements.append("ALTER TABLE relationships ADD COLUMN weak_ticks INTEGER NOT NULL DEFAULT 0;")
+		if not _has_column(db, "relationships", "pattern_state"):
+			alter_statements.append("ALTER TABLE relationships ADD COLUMN pattern_state TEXT NOT NULL DEFAULT 'active';")
+
+	for sql in alter_statements:
+		if not db.query(sql):
+			db.query("ROLLBACK;")
+			return {"ok": false, "errors": ["Migration v1->v2 failed: %s" % String(db.error_message)]}
+
+	var create_res := _create_v2_tables_only(db)
 	if not create_res.ok:
 		db.query("ROLLBACK;")
 		return create_res
 
-	if not db.query("UPDATE universes SET schema_version = 1;"):
+	if not db.query("UPDATE universes SET schema_version = 2;"):
 		db.query("ROLLBACK;")
-		return {"ok": false, "errors": ["Failed to update universe schema_version."]}
+		return {"ok": false, "errors": ["Failed to update universe schema_version to 2."]}
 
 	if not db.query_with_bindings(
 		"INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', ?);",
 		[str(CURRENT_DB_VERSION)]
 	):
 		db.query("ROLLBACK;")
-		return {"ok": false, "errors": ["Failed to set migrated schema_version."]}
+		return {"ok": false, "errors": ["Failed to set migrated schema_version 2."]}
 
 	if not db.query("COMMIT;"):
 		db.query("ROLLBACK;")
-		return {"ok": false, "errors": ["Failed to commit migration v0->v1."]}
+		return {"ok": false, "errors": ["Failed to commit migration v1->v2."]}
 
 	return {"ok": true, "errors": []}

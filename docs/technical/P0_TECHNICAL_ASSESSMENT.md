@@ -96,7 +96,9 @@ Ausführung: `_engine\Godot_v4.7.2-stable_win64_console.exe --headless --path F:
 - `tools/install_godot_sqlite.ps1` deckt Windows x86_64 direkt ab (Linux/macOS über `-AllPlatforms` oder manuelles Entpacken des v4.9-Releases).
 - Fünf Activity-Bereiche (`Experimentieren`, `Beeinflussen`, `Gestalten`, `Erhalten`, `Erweitern`) sind gemäß P0-Freigabe sichtbar, aber bewusst gesperrt.
 
-### Empfehlung für nächste Phase (P1 – noch nicht gestartet)
-1. Ausgliederung dedizierter Fachsysteme `ResonanceSystem` und `EnergyFlowSystem` (strikte Energiebilanz gemäß `ENERGY_FLOW_SYSTEM.md`).
-2. Erste gezielte Spieler-Einflussnahme im Bereich **Beeinflussen** (kontrollierte Frequenz-/Kopplungsanpassung mit kausaler Rückmeldung).
-3. Automatisierung der ersten beiden Fach-Walkthroughs (`SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md`, `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`) als Regressionstests.
+### Empfehlung für nächste Phase (P1 – abgeschlossen, siehe P1-Dokumentation)
+1. Ausgliederung dedizierter Fachsysteme `ResonanceSystem` und `EnergyFlowSystem` (strikte Energiebilanz gemäß `ENERGY_FLOW_SYSTEM.md`). → **Umgesetzt in P1**
+2. Erste gezielte Spieler-Einflussnahme im Bereich **Beeinflussen** (kontrollierte Frequenz-/Kopplungsanpassung mit kausaler Rückmeldung). → **Umgesetzt in P1**
+3. Automatisierung der ersten beiden Fach-Walkthroughs (`SIMULATION_WALKTHROUGH_FIRST_RESONANCE.md`, `SIMULATION_WALKTHROUGH_AUTONOMOUS_SYSTEM.md`) als Regressionstests. → **Umgesetzt in P1**
+
+> **Hinweis:** Details zur P1-Architektur, den neuen Systemen, Schema `v2` und den 200 automatisierten Tests sind in [P1_TECHNICAL_ARCHITECTURE.md](P1_TECHNICAL_ARCHITECTURE.md) dokumentiert.

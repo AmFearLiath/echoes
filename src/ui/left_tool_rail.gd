@@ -11,7 +11,7 @@ const RAIL_ITEMS := [
 	{"id": "observe", "symbol": "◉", "key": "ACTIVITY_OBSERVE", "enabled": true},
 	{"id": "investigate", "symbol": "⌕", "key": "ACTIVITY_INVESTIGATE", "enabled": true},
 	{"id": "experiment", "symbol": "⚗", "key": "ACTIVITY_EXPERIMENT", "enabled": false},
-	{"id": "influence", "symbol": "∿", "key": "ACTIVITY_INFLUENCE", "enabled": false},
+	{"id": "influence", "symbol": "∿", "key": "ACTIVITY_INFLUENCE", "enabled": true},
 	{"id": "shape", "symbol": "❖", "key": "ACTIVITY_SHAPE", "enabled": false},
 	{"id": "sustain", "symbol": "⛨", "key": "ACTIVITY_SUSTAIN", "enabled": false},
 	{"id": "expand", "symbol": "⛶", "key": "ACTIVITY_EXPAND", "enabled": false},

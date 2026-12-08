@@ -198,3 +198,24 @@ static func run_ui_sync_tests(t: TestRunner, main_node: EchoesMain) -> void:
 	)
 	main_node.hud.focus_panel._set_tab("history")
 	main_node.hud.focus_panel._set_tab("properties")
+
+	# P1 UI-Interaktion: "Beeinflussen" (Frequenzanpassung ueber FocusPanel)
+	main_node._select_instance("manif_resonance_node_001", true)
+	t.assert_true(
+		after_ui.has("energy_flow_summary") and String(after_ui["energy_flow_summary"]) != "",
+		"FocusPanel displays live energy_flow_summary row"
+	)
+	main_node.hud.focus_panel.set_influence_open(true)
+	t.assert_true(main_node.hud.focus_panel._influence_box.visible, "Opening Influence drawer makes frequency tuner visible")
+	main_node.hud.focus_panel._inf_slider.value = 0.625
+	main_node.hud.focus_panel._on_influence_apply_pressed()
+
+	var tuned_inst := main_node.engine.state.get_instance("manif_resonance_node_001")
+	t.assert_near(tuned_inst.frequency_hz, 0.625, 1e-5, "FocusPanel Influence apply button updates SimulationEngine frequency")
+	var tuned_ui := main_node.hud.focus_panel.get_displayed_property_texts()
+	var expected_tuned_freq := main_node.localization.tr_key(
+		"UNIT_HZ",
+		[main_node.localization.format_decimal(0.625, 3)]
+	)
+	t.assert_eq(tuned_ui["frequency_hz"], expected_tuned_freq, "FocusPanel immediately reflects tuned frequency in UI")
+	main_node.hud.focus_panel.set_influence_open(false)

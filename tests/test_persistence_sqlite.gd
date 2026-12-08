@@ -114,7 +114,34 @@ static func run(t: TestRunner) -> void:
 	t.assert_eq(int(mig_load.migration.get("migrated_from", -1)), 0, "Migration reports source version 0")
 	t.assert_eq(mig_load.state.active_perspective, "cosmic_diorama", "Migrated universe receives default active_perspective")
 	t.assert_eq(mig_load.state.get_instance("manif_legacy_1").knowledge_status, "KNOWLEDGE_OBSERVED", "Migrated instance receives default knowledge_status")
+	t.assert_near(mig_load.state.get_instance("manif_legacy_1").frequency_offset, 0.0, 1e-6, "Migrated v0->v2 instance receives default frequency_offset 0.0")
 	_remove_file_if_exists(mig_db_path)
+
+	# 3b. P0-Schema v1 -> P1-Schema v2 Migration pruefen
+	var mig_v1_path := "user://test_echoes_migration_v1.db"
+	_remove_file_if_exists(mig_v1_path)
+	var v1_db: Object = ClassDB.instantiate(&"SQLite")
+	v1_db.path = mig_v1_path
+	v1_db.open_db()
+	v1_db.query("CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);")
+	v1_db.query("INSERT INTO schema_meta VALUES ('schema_version', '1');")
+	v1_db.query("CREATE TABLE universes (universe_id TEXT PRIMARY KEY, schema_version INTEGER NOT NULL, name_key TEXT NOT NULL, seed INTEGER NOT NULL, sim_time REAL NOT NULL, tick_count INTEGER NOT NULL, time_scale REAL NOT NULL, is_paused INTEGER NOT NULL, active_perspective TEXT NOT NULL, selected_instance_id TEXT NOT NULL, updated_at TEXT NOT NULL);")
+	v1_db.query("CREATE TABLE manifestations (instance_id TEXT PRIMARY KEY, universe_id TEXT NOT NULL, definition_id TEXT NOT NULL, pos_x REAL NOT NULL, pos_y REAL NOT NULL, pos_z REAL NOT NULL, frequency_hz REAL NOT NULL, resonance REAL NOT NULL, stability REAL NOT NULL, intensity REAL NOT NULL, coherence REAL NOT NULL, energy_potential REAL NOT NULL, phase REAL NOT NULL, state_key TEXT NOT NULL, knowledge_status TEXT NOT NULL, updated_at_sim_time REAL NOT NULL);")
+	v1_db.query("CREATE TABLE relationships (relationship_id TEXT PRIMARY KEY, universe_id TEXT NOT NULL, source_id TEXT NOT NULL, target_id TEXT NOT NULL, relation_type TEXT NOT NULL, strength REAL NOT NULL);")
+	v1_db.query("CREATE TABLE history_events (event_id TEXT PRIMARY KEY, universe_id TEXT NOT NULL, instance_id TEXT NOT NULL, sim_time REAL NOT NULL, event_type TEXT NOT NULL, summary_key TEXT NOT NULL, payload_json TEXT NOT NULL);")
+	v1_db.query("INSERT INTO universes VALUES ('univ_p0', 1, 'APP_TITLE', 5678, 5.0, 50, 1.0, 0, 'cosmic_diorama', '', '2026-12-07T00:00:00');")
+	v1_db.query("INSERT INTO manifestations VALUES ('manif_p0_1', 'univ_p0', 'fixture_resonance_node', 0, 0, 0, 0.73, 0.85, 0.79, 0.65, 0.90, 120.0, 0.5, 'STATE_STABLE_ACTIVE', 'KNOWLEDGE_ANALYZED', 5.0);")
+	v1_db.query("INSERT INTO manifestations VALUES ('manif_p0_2', 'univ_p0', 'fixture_harmonic_echo', 4, 0, 0, 0.62, 0.72, 0.82, 0.55, 0.80, 74.0, 1.2, 'STATE_STABLE_ACTIVE', 'KNOWLEDGE_OBSERVED', 5.0);")
+	v1_db.query("INSERT INTO relationships VALUES ('rel_p0_1', 'univ_p0', 'manif_p0_1', 'manif_p0_2', 'REL_TYPE_HARMONIC_COUPLING', 0.81);")
+	v1_db.close_db()
+
+	var mig_v1_svc := SqlitePersistenceService.new(mig_v1_path)
+	var mig_v1_load := mig_v1_svc.load_universe("univ_p0", defs)
+	t.assert_true(mig_v1_load.ok, "P0 v1 SQLite database migrates cleanly to P1 v2")
+	t.assert_eq(int(mig_v1_load.migration.get("migrated_from", -1)), 1, "Migration reports source version 1")
+	t.assert_eq(int(mig_v1_load.migration.get("current_version", -1)), 2, "Migration upgrades to version 2")
+	t.assert_eq(mig_v1_load.state.relationships.size(), 1, "Migrated v1->v2 preserves existing relationships")
+	_remove_file_if_exists(mig_v1_path)
 
 	# 4. Zukuenftige Schemaversion (v99) wird kontrolliert abgelehnt
 	var future_db_path := "user://test_echoes_future_v99.db"
