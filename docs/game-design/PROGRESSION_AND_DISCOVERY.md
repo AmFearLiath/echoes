@@ -58,3 +58,18 @@ Das `ResearchQuestionSystem` formuliert aus dem realen Zustand des Universums op
 - Sie erzwingen keine Reihenfolge und lassen sich ignorieren.
 - Jede Frage beantwortet sich ausschließlich durch reale Simulations- oder Erkenntnisfortschritte.
 - Situative Fragen erscheinen dynamisch – etwa wenn eine Manifestation instabil wird oder ein neuer Sektor entdeckt wurde.
+
+---
+
+## 4. Dynamische Spielziele (`GoalSystem`), Werkzeug-Freischaltung & Gesamtfortschritt
+
+Ergänzend zu den optionalen Forschungsfragen steuert `GoalSystem` (`src/gameplay/goal_system.gd`) die kompakte Zielanzeige oben links (`Aktuelles Ziel`) sowie die zusammenhängende **erste Spielphase (10 Schritte über 5 aufeinander aufbauende Ziele)**:
+
+1. **Die Resonanz erforschen** *(Scannen → Resonanzimpuls → Reaktion beobachten)* → schaltet *Verbindungsgenerator* & *Experimentieren* frei.
+2. **Kosmische Verbindungen knüpfen** *(Verbindung prüfen/knüpfen → Experiment abschließen → 4 Erkenntnisse)* → schaltet *Stabilisator*, *Manipulator* & *Gestalten* frei.
+3. **Bewahren oder Wandeln** *(Bewusste Entscheidung: Stabilisieren vs. Modulieren → Energie über Brücke kanalisieren → Konsequenz erleben)* → schaltet *Erweitern* & *Sektor-Sonde* frei.
+4. **Jenseits des Ursprungs** *(Äußeren Sektor sondieren → neue Phänomenfamilie scannen → zwei verschiedene Familien verbinden)*.
+5. **Die Symphonie der Schöpfung** *(Alle 3 äußeren Sektoren entdecken → Struktur aus Energie kondensieren → ≥ 9 Erkenntnisse sammeln)*.
+
+Alle Zielschritte werden ausschließlich aus realen Simulations- und Spielzuständen ausgewertet (keine statischen Fake-Checklisten). Die kombinierte **Fortschrittsanzeige** unten rechts (`0–100 %`) gewichtet reale erledigte Zielschritte (`35 %`), Erkenntnisse (`30 %`), freigeschaltete Werkzeuge (`15 %`), Aktivitätsbereiche (`10 %`) und erschlossene Sektoren (`10 %`).
+

@@ -62,6 +62,7 @@ func _ready() -> void:
 	hud.name = "HudController"
 	add_child(hud)
 	hud.setup(localization, engine, settings)
+	hud.world_overlay.bind_world_view(world_view)
 
 	soundscape = CosmicSoundscape.new()
 	soundscape.name = "CosmicSoundscape"
@@ -97,6 +98,7 @@ func _connect_signals() -> void:
 	engine.sector_expanded.connect(_on_sector_expanded)
 	engine.manifestation_stabilized.connect(_on_manifestation_stabilized)
 	engine.manifestation_shaped.connect(_on_manifestation_shaped)
+	engine.goal_completed.connect(_on_goal_completed)
 	engine.onboarding_changed.connect(func() -> void: hud.sync_from_engine())
 	engine.pause_changed.connect(func(p: bool) -> void:
 		if world_view != null:
@@ -108,10 +110,15 @@ func _connect_signals() -> void:
 	engine.time_scale_changed.connect(func(_s: float) -> void: hud.sync_from_engine())
 	engine.perspective_changed.connect(_on_perspective_changed)
 
-	world_view.instance_selected.connect(func(id: String) -> void: _select_instance(id, true))
+	world_view.instance_selected.connect(_on_world_instance_clicked)
 	world_view.instance_focus_requested.connect(_on_focus_requested)
 	world_view.empty_space_clicked.connect(_on_empty_space_clicked)
 	world_view.camera_distance_changed.connect(func(d: float) -> void: hud.update_camera_scale(d))
+
+	hud.tool_selected.connect(_on_tool_selected)
+	hud.context_action_triggered.connect(_on_direct_action_triggered)
+	hud.direct_interaction_requested.connect(_on_direct_action_triggered)
+	hud.relationship_badge_clicked.connect(_on_relationship_badge_clicked)
 
 	hud.perspective_requested.connect(func(p: String) -> void: engine.set_active_perspective(p))
 	hud.pause_toggle_requested.connect(func() -> void: engine.toggle_paused())
@@ -196,8 +203,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				engine.toggle_paused()
 		elif k.keycode == KEY_ESCAPE:
-			if hud.is_intro_active():
+			if hud.world_overlay.get_linking_source() != "":
+				hud.world_overlay.set_linking_source("")
+			elif hud.is_intro_active():
 				hud.finish_intro_sequence()
+			elif hud.nav_views.visible:
+				hud.nav_views.close_view()
 			elif hud.save_slots_panel.visible:
 				hud.save_slots_panel.visible = false
 			elif hud.settings_panel.visible:
@@ -220,6 +231,7 @@ func _select_instance(instance_id: String, open_panel: bool) -> void:
 	_focused_id = instance_id if open_panel else ""
 	engine.set_selected_instance_id(instance_id)
 	world_view.set_selection_and_focus(_selected_id, _focused_id)
+	hud.world_overlay.set_selected_instance(_selected_id)
 	hud.hide_activity_info()
 	if open_panel:
 		hud.focus_panel.show_instance(instance_id)
@@ -227,6 +239,191 @@ func _select_instance(instance_id: String, open_panel: bool) -> void:
 		var inst := engine.state.get_instance(instance_id)
 		var def_d := definitions.get_definition(inst.definition_id)
 		soundscape.set_focused_profile(VisualProfileRegistry.resolve_profile_id(def_d))
+	hud.sync_from_engine()
+
+
+func _on_world_instance_clicked(instance_id: String) -> void:
+	# 1. Wenn Verbindungsmodus aktiv ist, knuepfe sofort die Resonanzverbindung zum Ziel!
+	var link_src := hud.world_overlay.get_linking_source()
+	if link_src != "":
+		hud.world_overlay.set_linking_source("")
+		if link_src != instance_id:
+			_execute_link_generator(link_src, instance_id)
+			return
+	# 2. Wenn bereits ausgewaehlt, wende das ausgeruestete Werkzeug direkt an (reaktionsschnelles Spielgefuehl)
+	if _selected_id == instance_id:
+		var equipped := hud.tool_bar.get_active_tool()
+		if equipped == "link_generator":
+			_begin_linking_mode(instance_id)
+			return
+		elif equipped in ["scanner", "impulse", "stabilizer", "manipulator"]:
+			_apply_equipped_tool(equipped, instance_id)
+			return
+	_select_instance(instance_id, true)
+
+
+func _on_tool_selected(tool_id: String) -> void:
+	hud.world_overlay.set_linking_source("")
+	if tool_id == "sector_probe":
+		_on_expand_sector_requested()
+		return
+	if tool_id == "creation_catalyst":
+		var donor := _selected_id if _selected_id != "" else (engine.state.get_sorted_instance_ids()[0] if not engine.state.instances.is_empty() else "")
+		if donor != "":
+			_on_shape_condense_requested(donor)
+		return
+	if _selected_id != "" and engine.state.instances.has(_selected_id):
+		if tool_id == "link_generator":
+			_begin_linking_mode(_selected_id)
+		else:
+			var spec := ToolSystem.get_tool_spec(tool_id)
+			hud.show_toast(localization.tr_key("TOOL_EQUIPPED_HINT", [localization.tr_key(String(spec.get("name_key", "")))]), 2.4)
+	else:
+		var spec := ToolSystem.get_tool_spec(tool_id)
+		hud.show_toast(localization.tr_key("TOOL_EQUIPPED_HINT", [localization.tr_key(String(spec.get("name_key", "")))]), 2.6)
+
+
+func _on_direct_action_triggered(action_id: String, instance_id: String) -> void:
+	if instance_id == "" or not engine.state.instances.has(instance_id):
+		return
+	hud.world_overlay.set_linking_source("")
+	match action_id:
+		"investigate":
+			_on_investigate_requested(instance_id)
+			hud.focus_panel.set_inspection_expanded(true)
+			if world_view != null:
+				world_view.trigger_tool_visual_feedback("scanner", instance_id)
+		"scan":
+			_apply_equipped_tool("scanner", instance_id)
+		"impulse":
+			_apply_equipped_tool("impulse", instance_id)
+		"connect":
+			if engine.state.instances.size() == 2:
+				# Bei exakt 2 Manifestationen direkt mit dem Partner verbinden/staerken
+				var partner := ""
+				for id in engine.state.get_sorted_instance_ids():
+					if id != instance_id:
+						partner = id
+						break
+				if partner != "":
+					_execute_link_generator(instance_id, partner)
+			else:
+				_begin_linking_mode(instance_id)
+		"feed_energy":
+			var res := engine.apply_feed_energy_action(instance_id)
+			if bool(res.get("ok", false)):
+				var donor_id := String(res.get("donor_id", ""))
+				if world_view != null:
+					world_view.sync_from_state(engine)
+					world_view.trigger_tool_visual_feedback("feed_energy", instance_id, donor_id, true)
+				if soundscape != null:
+					soundscape.trigger_impulse_sound(0.76, true)
+				var donor_n := UniverseInterpreter.get_instance_display_name(engine.state, definitions, localization, donor_id)
+				var tgt_n := UniverseInterpreter.get_instance_display_name(engine.state, definitions, localization, instance_id)
+				var msg := localization.tr_key("TOAST_ENERGY_FED", [donor_n, tgt_n])
+				hud.focus_panel.show_intervention_outcome(msg)
+				hud.show_toast(msg, 3.4)
+				hud.sync_from_engine()
+			else:
+				hud.show_toast(localization.tr_key("TOAST_NO_ENERGY_PARTNER"), 2.8)
+		"stabilize":
+			_apply_equipped_tool("stabilizer", instance_id)
+		"modulate":
+			_apply_equipped_tool("manipulator", instance_id)
+		_:
+			pass
+
+
+func _apply_equipped_tool(tool_id: String, instance_id: String) -> void:
+	match tool_id:
+		"scanner":
+			var res := engine.apply_scanner_tool(instance_id)
+			if bool(res.get("ok", false)):
+				if world_view != null:
+					world_view.sync_from_state(engine)
+					world_view.trigger_tool_visual_feedback("scanner", instance_id)
+				if soundscape != null:
+					soundscape.trigger_insight_chime()
+				hud.show_toast(localization.tr_key("TOAST_SCAN_DONE"), 3.0)
+				hud.sync_from_engine()
+		"impulse":
+			var res := engine.apply_impulse_tool(instance_id)
+			if bool(res.get("ok", false)):
+				var partner_id := String(res.get("partner_id", ""))
+				if world_view != null:
+					world_view.sync_from_state(engine)
+					world_view.trigger_tool_visual_feedback("impulse", instance_id, partner_id, true)
+				if soundscape != null:
+					soundscape.trigger_impulse_sound(float(res.get("new_frequency", 0.72)), true)
+				var react_txt := localization.tr_key(String(res.get("reaction_key", "IMPULSE_REACT_CRYSTAL")))
+				hud.focus_panel.show_intervention_outcome(react_txt)
+				hud.show_toast(react_txt, 3.6)
+				hud.sync_from_engine()
+		"stabilizer":
+			var res := engine.apply_stabilizer_tool(instance_id)
+			if bool(res.get("ok", false)):
+				var pid := String(res.get("partner_id", ""))
+				if world_view != null:
+					world_view.sync_from_state(engine)
+					world_view.trigger_tool_visual_feedback("stabilizer", instance_id, pid, true)
+				if soundscape != null:
+					soundscape.trigger_stabilize_cue()
+				hud.focus_panel.show_intervention_outcome(localization.tr_key("TOAST_STABILIZED"))
+				hud.show_toast(localization.tr_key("TOAST_STABILIZED"), 3.2)
+				hud.sync_from_engine()
+		"manipulator":
+			var res := engine.apply_manipulator_tool(instance_id, "modulate")
+			if bool(res.get("ok", false)):
+				var pid := String(res.get("partner_id", ""))
+				if world_view != null:
+					world_view.sync_from_state(engine)
+					world_view.trigger_tool_visual_feedback("manipulator", instance_id, pid, true)
+				if soundscape != null:
+					soundscape.trigger_impulse_sound(float(res.get("new_frequency", 0.75)), true)
+				var inst_n := UniverseInterpreter.get_instance_display_name(engine.state, definitions, localization, instance_id)
+				var msg := localization.tr_key("TOAST_MODULATED", [inst_n])
+				hud.focus_panel.show_intervention_outcome(msg)
+				hud.show_toast(msg, 3.2)
+				hud.sync_from_engine()
+
+
+func _begin_linking_mode(source_id: String) -> void:
+	hud.world_overlay.set_linking_source(source_id)
+	hud.show_toast(localization.tr_key("TOOL_LINK_PROMPT"), 3.8)
+
+
+func _execute_link_generator(source_id: String, target_id: String) -> void:
+	var res := engine.apply_link_generator_tool(source_id, target_id)
+	if bool(res.get("ok", false)):
+		if world_view != null:
+			world_view.sync_from_state(engine)
+			world_view.trigger_tool_visual_feedback("link_generator", source_id, target_id, true)
+		if soundscape != null:
+			soundscape.trigger_activity_unlock_cue()
+		var n_a := UniverseInterpreter.get_instance_display_name(engine.state, definitions, localization, source_id)
+		var n_b := UniverseInterpreter.get_instance_display_name(engine.state, definitions, localization, target_id)
+		var key := "TOAST_LINK_CREATED" if String(res.get("mode", "")) == "created" else "TOAST_LINK_STRENGTHENED"
+		var msg := localization.tr_key(key, [n_a, n_b])
+		hud.focus_panel.show_intervention_outcome(msg)
+		hud.show_toast(msg, 3.6, true)
+		hud.sync_from_engine()
+
+
+func _on_relationship_badge_clicked(source_id: String, _target_id: String) -> void:
+	if source_id != "" and engine.state.instances.has(source_id):
+		_select_instance(source_id, true)
+		hud.focus_panel._set_tab("relationships")
+
+
+func _on_goal_completed(goal_id: String) -> void:
+	var title_key := "GOAL_1_TITLE"
+	for g in GoalSystem.GOALS:
+		if String(g["id"]) == goal_id:
+			title_key = String(g["title_key"])
+			break
+	hud.show_toast(localization.tr_key("TOAST_GOAL_DONE", [localization.tr_key(title_key)]), 4.4, true)
+	if soundscape != null:
+		soundscape.trigger_activity_unlock_cue()
 	hud.sync_from_engine()
 
 
@@ -251,6 +448,8 @@ func _clear_selection() -> void:
 	_focused_id = ""
 	engine.set_selected_instance_id("")
 	world_view.set_selection_and_focus("", "")
+	hud.world_overlay.set_selected_instance("")
+	hud.world_overlay.set_linking_source("")
 	hud.focus_panel.close_panel()
 	if soundscape != null:
 		soundscape.set_focused_profile("")

@@ -1,267 +1,203 @@
 class_name TopBar
 extends PanelContainer
 
-## Obere Navigations- und Zeitsteuerungsleiste (Variante "Balanced" gemaess UI-Reference.png).
+## Neue kompakte obere Hauptnavigation gemaess der verbindlichen Referenzgrafik:
+## Links: ECHOES Logo + "The Symphony of Creation"
+## Mitte: Kosmische Reise | Entdeckungen | Archiv | Ziele (reale Ansichts-Navigation)
+## Rechts: Hilfe (?) | Einstellungen (⚙) | Spielstaende / Sync (☁)
 
-signal perspective_selected(perspective: String)
-signal pause_toggled()
-signal time_scale_changed(new_scale: float)
+signal nav_section_selected(section_id: String)
+signal help_toggle_requested()
+signal settings_toggle_requested()
+signal save_slots_toggle_requested()
+
+# Kompatibilitaetssignale (fuer Tastenkuerzel / interne Aufrufer / bestehende Tests)
+signal perspective_requested(perspective: String)
+signal pause_toggle_requested()
+signal time_scale_requested(scale_value: float)
 signal save_requested()
 signal load_requested()
-signal save_slots_toggled()
-signal settings_toggled()
-signal journal_toggled()
 signal overlays_toggled(enabled: bool)
 signal audio_toggled(enabled: bool)
-signal chronicle_toggled()
+signal chronicle_toggle_requested()
+signal insights_toggle_requested()
 signal language_toggled()
 
+const NAV_ITEMS := [
+	{"id": "journey", "icon": "journey_star", "key": "NAV_JOURNEY"},
+	{"id": "discoveries", "icon": "book_discoveries", "key": "NAV_DISCOVERIES"},
+	{"id": "archive", "icon": "archive_scroll", "key": "NAV_ARCHIVE"},
+	{"id": "goals", "icon": "goals_nodes", "key": "NAV_GOALS"},
+]
+
 var _loc: LocalizationService
-var _title_label: Label
-var _btn_diorama: Button
-var _btn_living: Button
+var _active_nav: String = "journey"
+var _nav_buttons: Dictionary = {}
+var _nav_icons: Dictionary = {}
+var _nav_labels: Dictionary = {}
 
-var _btn_slower: Button
-var _btn_pause: Button
-var _btn_faster: Button
-var _time_flow_label: Label
-var _speed_slider: HSlider
-var _speed_readout: Label
-var _sim_time_label: Label
-
-var _btn_save: Button
-var _btn_load: Button
-var _btn_slots: Button
-var _btn_overlays: Button
-var _btn_audio: Button
-var _btn_chronicle: Button
-var _btn_journal: Button
+var _btn_help: Button
 var _btn_settings: Button
-var _btn_lang: Button
-
-var _active_perspective: String = "cosmic_diorama"
-var _is_paused: bool = false
-var _time_scale: float = 1.0
-var _sim_time: float = 0.0
+var _btn_saves: Button
 var _overlays_enabled: bool = true
 var _audio_enabled: bool = true
-var _updating_slider: bool = false
 
 
 func setup(loc: LocalizationService) -> void:
 	_loc = loc
-	add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(0, UiThemeFactory.BORDER_SUBTLE, Color(0.03, 0.042, 0.10, 0.88)))
-	custom_minimum_size = Vector2(0, 50)
+	var bar_style := StyleBoxFlat.new()
+	bar_style.bg_color = Color(0.024, 0.032, 0.088, 0.78)
+	bar_style.border_color = Color(0.32, 0.44, 0.78, 0.35)
+	bar_style.border_width_bottom = 1
+	bar_style.content_margin_left = 18
+	bar_style.content_margin_right = 18
+	bar_style.content_margin_top = 6
+	bar_style.content_margin_bottom = 6
+	add_theme_stylebox_override("panel", bar_style)
 
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 12)
+	hbox.add_theme_constant_override("separation", 14)
 	add_child(hbox)
 
-	# Links: Logo & Darstellungsmodus (Cosmic Diorama / Living Universe)
-	var left_box := HBoxContainer.new()
-	left_box.add_theme_constant_override("separation", 8)
-	hbox.add_child(left_box)
+	# 1. Brand-Block links: Kosmisches Spiral-Emblem + ECHOES / The Symphony of Creation
+	var brand_box := HBoxContainer.new()
+	brand_box.add_theme_constant_override("separation", 10)
+	hbox.add_child(brand_box)
 
-	_title_label = Label.new()
-	_title_label.add_theme_font_size_override("font_size", 18)
-	_title_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
-	left_box.add_child(_title_label)
+	var logo_icon := CosmicIcon.new("echoes_logo", Vector2(30, 30), UiThemeFactory.TEXT_CYAN)
+	logo_icon.stroke_width = 1.9
+	brand_box.add_child(logo_icon)
 
-	var sep1 := VSeparator.new()
-	left_box.add_child(sep1)
+	var title_v := VBoxContainer.new()
+	title_v.add_theme_constant_override("separation", 0)
+	brand_box.add_child(title_v)
 
-	_btn_diorama = Button.new()
-	_btn_diorama.pressed.connect(func() -> void: perspective_selected.emit("cosmic_diorama"))
-	left_box.add_child(_btn_diorama)
+	var title_lbl := Label.new()
+	title_lbl.text = "E C H O E S"
+	title_lbl.add_theme_font_size_override("font_size", 16)
+	title_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
+	title_v.add_child(title_lbl)
 
-	_btn_living = Button.new()
-	_btn_living.pressed.connect(func() -> void: perspective_selected.emit("living_universe"))
-	left_box.add_child(_btn_living)
+	var sub_lbl := Label.new()
+	sub_lbl.text = "The Symphony of Creation"
+	sub_lbl.add_theme_font_size_override("font_size", 10)
+	sub_lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+	title_v.add_child(sub_lbl)
 
-	var spacer_l := Control.new()
-	spacer_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hbox.add_child(spacer_l)
+	var left_spacer := Control.new()
+	left_spacer.custom_minimum_size = Vector2(28, 1)
+	hbox.add_child(left_spacer)
 
-	# Mitte: Zeitfluss-Steuerung
-	var time_panel := PanelContainer.new()
-	time_panel.add_theme_stylebox_override("panel", UiThemeFactory.create_panel_style(8, UiThemeFactory.BORDER_SUBTLE, Color(0.05, 0.07, 0.16, 0.90)))
-	hbox.add_child(time_panel)
+	# 2. Zentrale Hauptnavigation (4 echte Ansichten)
+	var nav_row := HBoxContainer.new()
+	nav_row.add_theme_constant_override("separation", 10)
+	hbox.add_child(nav_row)
 
-	var time_box := HBoxContainer.new()
-	time_box.add_theme_constant_override("separation", 6)
-	time_panel.add_child(time_box)
+	for item in NAV_ITEMS:
+		var nav_id := String(item["id"])
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(148, 36)
+		btn.pressed.connect(func() -> void: _on_nav_clicked(nav_id))
+		nav_row.add_child(btn)
 
-	_btn_slower = Button.new()
-	_btn_slower.text = "<<"
-	_btn_slower.pressed.connect(_on_slower_pressed)
-	UiThemeFactory.style_button(_btn_slower, false, 5)
-	time_box.add_child(_btn_slower)
+		var inner := HBoxContainer.new()
+		inner.set_anchors_preset(Control.PRESET_FULL_RECT)
+		inner.alignment = BoxContainer.ALIGNMENT_CENTER
+		inner.add_theme_constant_override("separation", 7)
+		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn.add_child(inner)
 
-	_btn_pause = Button.new()
-	_btn_pause.text = "||"
-	_btn_pause.custom_minimum_size = Vector2(36, 0)
-	_btn_pause.pressed.connect(func() -> void: pause_toggled.emit())
-	time_box.add_child(_btn_pause)
+		var ic := CosmicIcon.new(String(item["icon"]), Vector2(17, 17), UiThemeFactory.TEXT_CYAN)
+		inner.add_child(ic)
 
-	_btn_faster = Button.new()
-	_btn_faster.text = ">>"
-	_btn_faster.pressed.connect(_on_faster_pressed)
-	UiThemeFactory.style_button(_btn_faster, false, 5)
-	time_box.add_child(_btn_faster)
+		var lbl := Label.new()
+		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(lbl)
 
-	_time_flow_label = Label.new()
-	_time_flow_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-	time_box.add_child(_time_flow_label)
+		_nav_buttons[nav_id] = btn
+		_nav_icons[nav_id] = ic
+		_nav_labels[nav_id] = lbl
 
-	_speed_slider = HSlider.new()
-	_speed_slider.min_value = SimulationClock.MIN_TIME_SCALE
-	_speed_slider.max_value = SimulationClock.MAX_TIME_SCALE
-	_speed_slider.step = 0.25
-	_speed_slider.value = 1.0
-	_speed_slider.custom_minimum_size = Vector2(96, 18)
-	_speed_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_speed_slider.value_changed.connect(_on_slider_changed)
-	time_box.add_child(_speed_slider)
+	var expand_spacer := Control.new()
+	expand_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hbox.add_child(expand_spacer)
 
-	_speed_readout = Label.new()
-	_speed_readout.custom_minimum_size = Vector2(44, 0)
-	_speed_readout.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
-	time_box.add_child(_speed_readout)
+	# 3. Rechte Utility-Icons: Hilfe (?), Einstellungen (⚙), Spielstaende / Sync (☁)
+	var util_row := HBoxContainer.new()
+	util_row.add_theme_constant_override("separation", 8)
+	hbox.add_child(util_row)
 
-	_sim_time_label = Label.new()
-	_sim_time_label.custom_minimum_size = Vector2(115, 0)
-	_sim_time_label.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-	time_box.add_child(_sim_time_label)
+	_btn_help = _make_icon_button("help_question", func() -> void: help_toggle_requested.emit())
+	util_row.add_child(_btn_help)
 
-	var spacer_r := Control.new()
-	spacer_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hbox.add_child(spacer_r)
+	_btn_settings = _make_icon_button("settings_gear", func() -> void: settings_toggle_requested.emit())
+	util_row.add_child(_btn_settings)
 
-	# Rechts: Globale Werkzeuge (Speichern, Laden, Overlays, Chronik, Sprache DE/EN)
-	var right_box := HBoxContainer.new()
-	right_box.add_theme_constant_override("separation", 6)
-	hbox.add_child(right_box)
+	_btn_saves = _make_icon_button("cloud_save", func() -> void: save_slots_toggle_requested.emit())
+	util_row.add_child(_btn_saves)
 
-	_btn_save = Button.new()
-	_btn_save.pressed.connect(func() -> void: save_requested.emit())
-	UiThemeFactory.style_button(_btn_save, false, 6)
-	right_box.add_child(_btn_save)
-
-	_btn_load = Button.new()
-	_btn_load.pressed.connect(func() -> void: load_requested.emit())
-	UiThemeFactory.style_button(_btn_load, false, 6)
-	right_box.add_child(_btn_load)
-
-	_btn_slots = Button.new()
-	_btn_slots.pressed.connect(func() -> void: save_slots_toggled.emit())
-	UiThemeFactory.style_button(_btn_slots, false, 6)
-	right_box.add_child(_btn_slots)
-
-	_btn_overlays = Button.new()
-	_btn_overlays.pressed.connect(_on_overlays_pressed)
-	right_box.add_child(_btn_overlays)
-
-	_btn_audio = Button.new()
-	_btn_audio.pressed.connect(_on_audio_pressed)
-	right_box.add_child(_btn_audio)
-
-	_btn_chronicle = Button.new()
-	_btn_chronicle.pressed.connect(func() -> void: chronicle_toggled.emit())
-	UiThemeFactory.style_button(_btn_chronicle, false, 6)
-	right_box.add_child(_btn_chronicle)
-
-	_btn_journal = Button.new()
-	_btn_journal.pressed.connect(func() -> void: journal_toggled.emit())
-	UiThemeFactory.style_button(_btn_journal, false, 6)
-	right_box.add_child(_btn_journal)
-
-	_btn_settings = Button.new()
-	_btn_settings.pressed.connect(func() -> void: settings_toggled.emit())
-	UiThemeFactory.style_button(_btn_settings, false, 6)
-	right_box.add_child(_btn_settings)
-
-	_btn_lang = Button.new()
-	_btn_lang.pressed.connect(func() -> void: language_toggled.emit())
-	UiThemeFactory.style_button(_btn_lang, false, 6)
-	right_box.add_child(_btn_lang)
-
+	set_active_nav("journey")
 	refresh_texts()
-	update_state(_active_perspective, _is_paused, _time_scale, _sim_time)
 
 
-func _on_slower_pressed() -> void:
-	time_scale_changed.emit(maxf(SimulationClock.MIN_TIME_SCALE, _time_scale - 0.25))
+func _make_icon_button(icon_id: String, cb: Callable) -> Button:
+	var btn := Button.new()
+	btn.custom_minimum_size = Vector2(36, 36)
+	btn.pressed.connect(cb)
+	UiThemeFactory.style_button(btn, false, 18)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(center)
+
+	var ic := CosmicIcon.new(icon_id, Vector2(18, 18), UiThemeFactory.TEXT_PRIMARY)
+	center.add_child(ic)
+	return btn
 
 
-func _on_faster_pressed() -> void:
-	time_scale_changed.emit(minf(SimulationClock.MAX_TIME_SCALE, _time_scale + 0.25))
+func _on_nav_clicked(section_id: String) -> void:
+	set_active_nav(section_id)
+	nav_section_selected.emit(section_id)
 
 
-func _on_slider_changed(val: float) -> void:
-	if _updating_slider:
-		return
-	time_scale_changed.emit(val)
+func set_active_nav(section_id: String) -> void:
+	_active_nav = section_id
+	for item in NAV_ITEMS:
+		var nid := String(item["id"])
+		var is_act := (nid == _active_nav)
+		var btn: Button = _nav_buttons[nid]
+		var ic: CosmicIcon = _nav_icons[nid]
+		var lbl: Label = _nav_labels[nid]
+		UiThemeFactory.style_nav_pill(btn, is_act)
+		ic.set_icon(String(item["icon"]), UiThemeFactory.TEXT_CYAN if is_act else UiThemeFactory.TEXT_SECONDARY)
+		lbl.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY if is_act else UiThemeFactory.TEXT_SECONDARY)
 
 
-func _on_overlays_pressed() -> void:
-	_overlays_enabled = not _overlays_enabled
-	UiThemeFactory.style_button(_btn_overlays, _overlays_enabled, 6)
-	overlays_toggled.emit(_overlays_enabled)
-
-
-func _on_audio_pressed() -> void:
-	_audio_enabled = not _audio_enabled
-	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
-	refresh_texts()
-	audio_toggled.emit(_audio_enabled)
+func get_active_nav() -> String:
+	return _active_nav
 
 
 func set_audio_button_state(enabled: bool) -> void:
 	_audio_enabled = enabled
-	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
-	refresh_texts()
 
 
-func update_state(perspective: String, paused: bool, time_scale: float, sim_time: float) -> void:
-	_active_perspective = perspective
-	_is_paused = paused
-	_time_scale = time_scale
-	_sim_time = sim_time
-
-	UiThemeFactory.style_button(_btn_diorama, perspective == "cosmic_diorama", 6)
-	UiThemeFactory.style_button(_btn_living, perspective == "living_universe", 6)
-	UiThemeFactory.style_button(_btn_pause, not paused, 5)
-	UiThemeFactory.style_button(_btn_overlays, _overlays_enabled, 6)
-	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
-
-	_btn_pause.text = "▶" if paused else "||"
-	_updating_slider = true
-	_speed_slider.value = time_scale
-	_updating_slider = false
-
-	_speed_readout.text = _loc.tr_key("TIME_SPEED_FORMAT", [_loc.format_decimal(time_scale, 2)])
-	_sim_time_label.text = _loc.tr_key("TIME_SIM_LABEL", [_loc.format_decimal(sim_time, 1)])
+func update_state(_perspective: String, _is_paused: bool, _time_scale: float, _sim_time: float) -> void:
+	# Zeitsteuerung liegt jetzt kompakt links unten gemaess Referenzgrafik
+	pass
 
 
 func refresh_texts() -> void:
-	_title_label.text = _loc.tr_key("APP_TITLE")
-	_btn_diorama.text = _loc.tr_key("MODE_COSMIC_DIORAMA")
-	_btn_living.text = _loc.tr_key("MODE_LIVING_UNIVERSE")
-	_time_flow_label.text = _loc.tr_key("TIME_FLOW")
-	_btn_save.text = "◈ " + _loc.tr_key("UTIL_SAVE")
-	_btn_load.text = "↺ " + _loc.tr_key("UTIL_LOAD")
-	_btn_slots.text = "◈"
-	_btn_slots.tooltip_text = _loc.tr_key("UTIL_SAVES")
-	_btn_overlays.text = "◎"
-	_btn_overlays.tooltip_text = _loc.tr_key("UTIL_OVERLAYS")
-	_btn_audio.text = "♪" if _audio_enabled else "✕♪"
-	_btn_audio.tooltip_text = _loc.tr_key("UTIL_AUDIO_ON" if _audio_enabled else "UTIL_AUDIO_OFF")
-	_btn_chronicle.text = "☰"
-	_btn_chronicle.tooltip_text = _loc.tr_key("UTIL_ARCHIVE")
-	_btn_journal.text = "✦"
-	_btn_journal.tooltip_text = _loc.tr_key("UTIL_JOURNAL")
-	_btn_settings.text = "⚙"
-	_btn_settings.tooltip_text = _loc.tr_key("UTIL_SETTINGS")
-	_btn_lang.text = _loc.get_locale().to_upper()
-	_btn_lang.tooltip_text = _loc.tr_key("UTIL_LANGUAGE")
-	update_state(_active_perspective, _is_paused, _time_scale, _sim_time)
+	if _loc == null:
+		return
+	for item in NAV_ITEMS:
+		var nid := String(item["id"])
+		if _nav_labels.has(nid):
+			(_nav_labels[nid] as Label).text = _loc.tr_key(String(item["key"]))
+	if _btn_help != null:
+		_btn_help.tooltip_text = _loc.tr_key("NAV_HELP_TIP")
+	if _btn_settings != null:
+		_btn_settings.tooltip_text = _loc.tr_key("BTN_SETTINGS_TIP")
+	if _btn_saves != null:
+		_btn_saves.tooltip_text = _loc.tr_key("NAV_SAVES_TIP")

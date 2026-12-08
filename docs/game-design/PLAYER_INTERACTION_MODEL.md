@@ -698,6 +698,24 @@ Die Bedienung soll mit wenigen verständlichen Prinzipien viele unterschiedliche
 
 > **Der Spieler soll nicht lernen müssen, wie man eine komplexe Simulation verwaltet. Er soll entdecken können, wie man mit einem lebendigen Universum in Beziehung tritt.**
 
+## 18. Implementiertes Werkzeug- und Direktinteraktionsmodell
+
+In der aktuellen Godot-4.7.2-Implementierung (`src/gameplay/tool_system.gd`, `src/simulation/simulation_engine.gd`, `src/ui/world_overlay_layer.gd`) greift der Spieler über klar definierte Gameplay-Schnittstellen mit der Simulation ineinander – niemals durch unkontrollierte Rohwert-Manipulation aus der UI:
+
+1. **Resonanzscanner (`apply_scanner_tool`):** Deckt verborgene innere Eigenschaften auf, setzt den Wissensstatus auf `KNOWLEDGE_ANALYZED`, prüft gekoppelte Beziehungen, löst eine cyanfarbene räumliche Scan-Reaktion aus und schaltet erste Erkenntnisse sowie den *Verbindungsgenerator* frei.
+2. **Energieimpuls (`apply_impulse_tool`):** Sendet einen gerichteten Impuls mit **manifestationstyp-spezifischer Reaktion**:
+   - *Resonanzknoten (`profile_resonance_structure`):* schärft Kohärenz & Resonanz und strahlt klare Filamente aus.
+   - *Harmonisches Echo (`profile_origin_echo`):* reflektiert die Schwingung verstärkt und verschiebt die Phase.
+   - *Materie-Keim (`profile_matter_formation`):* verdichtet sich und gewinnt Stabilität.
+   - *Sternenglut (`profile_stellar_phenomenon`):* flammt auf und steigert die Strahlungsintensität.
+   - *Leere-Anomalie (`profile_unknown_anomaly`):* absorbiert den Impuls und kippt unruhig in der Phase.
+3. **Verbindungsgenerator (`apply_link_generator_tool`):** Knüpft per Direktaktion oder 2-Klick-Verbindungsstrahl reale `ResonanceSystem`-Beziehungen zwischen zwei beliebigen Manifestationen, verstärkt bestehende Kopplungen oder löst sie gezielt auf.
+4. **Stabilisator (`apply_stabilizer_tool`):** Dämpft instabile Frequenzspannungen, stärkt Kohärenz und Stabilität und bewahrt gefährdete Strukturen (besonders relevant für schwankende Zustände und *Leere-Anomalien*).
+5. **Manipulator (`apply_manipulator_tool`) & Energie zuführen (`apply_feed_energy_action`):** Moduliert Struktur und Schwingungsmodus, kondensiert aus realem Energieüberschuss neue Strukturen oder leitet Energie gezielt von einem energiereichen Partner zum Ziel – stets unter **strikter Nullsummen-Energieerhaltung**.
+6. **Erweiterungs-Werkzeuge (`Sektor-Sonde`, `Katalysator`):** Werden im Spielverlauf organisch freigeschaltet und erschließen äußere kosmische Sektoren bzw. kondensierte Schöpfungsstrukturen direkt aus der Werkzeugleiste.
+
+Jedes Werkzeug steigt durch echte Nutzung von **Stufe 1** auf **Stufe 2** auf. Das radiale Kontextmenü direkt an der ausgewählten Manifestation passt seine 5 Direktaktionen dynamisch an Typ, Stabilitätszustand und Fortschritt an (z. B. *Stabilisieren* statt *Modulieren* bei instabilen Manifestationen oder *Leere-Anomalien*).
+
 ---
 
 *Ende des Konzepts Player Interaction Model & World Manipulation.*

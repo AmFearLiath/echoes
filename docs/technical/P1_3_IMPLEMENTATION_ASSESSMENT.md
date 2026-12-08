@@ -125,3 +125,19 @@ Alle 15 in P1.3 Abschnitt 21 geforderten Spielzustände wurden im echten Vulkan-
   1. **Menschlicher Erstspieler-Test (5–15-Minuten-Durchlauf):** Echtes unangeleitetes Spielgefühl, Lesbarkeit im Spielfluss und Pacing durch den Auftraggeber/Testspieler.
   2. **Menschliche Hörprüfung der Klanglandschaft:** Lautstärkebalance zwischen kosmischem Klangteppich und den neuen Ereignis-Cues auf realen Lautsprechern/Kopfhörern.
   3. **P1.4 / P2-Erweiterungen:** Freie 3D-Raumpositionierung per Drag-and-Drop beim Kondensieren, Fusion/Fragmentierung über längere kosmische Epochen als bespielbare Kettenereignisse, zusätzliche Phänomenfamilien (*Proto-Leben*, *Bewusstseins-Keim*) sowie gezielte Audio-Stems/Hallräume.
+
+---
+
+## 7. Nachtrag: Gameplay-Revolution & Neue Spieleroberfläche
+
+Im Anschluss an den P1.3-Vertical-Slice wurde die Benutzeroberfläche und Interaktionsarchitektur gemäß der neuen verbindlichen visuellen Referenz umfassend vom Simulations-Dashboard hin zu einem **immersiven, spielerorientierten kosmischen Interface** umgebaut:
+
+### 7.1 Neue Systeme & UI-Komponenten
+- **Gameplay:** `GoalSystem` (`src/gameplay/goal_system.gd`), `ToolSystem` (`src/gameplay/tool_system.gd`), typabhängige Werkzeug- & Kontextaktionen auf `SimulationEngine` (`apply_scanner_tool`, `apply_impulse_tool`, `apply_link_generator_tool`, `apply_stabilizer_tool`, `apply_manipulator_tool`, `apply_feed_energy_action` mit strikter Nullsummen-Erhaltung).
+- **UI & Vektor-Iconographie:** `CosmicIcon` (`src/ui/cosmic_icon.gd`), `ManifestationPortraitBanner` (`src/ui/manifestation_portrait_banner.gd`), `GoalTrackerPanel` (`src/ui/goal_tracker_panel.gd`), `WorldOverlayLayer` (`src/ui/world_overlay_layer.gd` mit 3D-projiziertem 5-Aktionen-Radialmenü, schwebenden `Resonanzverbindung`-Plaketten, interaktivem Verbindungsstrahl & Steuerungslegende inkl. `Shift`-Schnellflug), `ToolBar` (`src/ui/tool_bar.gd`), `NavigationViewsPanel` (`src/ui/navigation_views_panel.gd` für *Entdeckungen*, *Archiv*, *Ziele*, *Hilfe*), sowie grundlegend neu gestaltete `TopBar`, `FocusPanel`, `ActivityBar`, `StatusStrip` und `UiThemeFactory`.
+
+### 7.2 Verifizierte Tests, Performance & Visuelle QA
+- **Automatisierte Headless-Testsuite (`tests/run_all_tests.gd` inkl. `TestGameplayRevolution`):** **`479 PASSED | 0 FAILED`** (Exit Code `0`), `0` Script-Fehler, `0` unbeabsichtigte Lokalisierungs-Warnungen.
+- **Live Vulkan 1.4.312 Forward+ Performance (`tests/capture_ui_revolution_qa.gd`, RTX 3060 Laptop GPU):** **`88,6–91,7 FPS`** (`10,90–11,28 ms/Frame`) bei gleichzeitig 5 aktiven Phänomenfamilien, schwebenden Welt-Plaketten, Radialmenü und vollständiger neuer Glas-HUD.
+- **Grafische QA (8 neue Vulkan-Screenshots manuell inspiziert):** Hauptansicht (`1600×900`), Impuls & Zielfortschritt, *Entdeckungen*, *Archiv*, *Ziele*, *Hilfe*, *Experimentieren* + Expertenansicht sowie Responsive-Test bei **`1280×720`** (überlappungsfrei verifiziert).
+

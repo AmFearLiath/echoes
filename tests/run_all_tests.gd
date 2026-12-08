@@ -27,6 +27,7 @@ func _run_all() -> void:
 	TestPlayerInfluence.run(runner)
 	TestPlayerExperience.run(runner)
 	TestP13Gameplay.run(runner)
+	TestGameplayRevolution.run(runner)
 	TestWalkthroughRegressions.run(runner)
 	TestDefinitionsAndValidation.run(runner)
 	TestPersistenceSqlite.run(runner)
@@ -92,6 +93,7 @@ func _run_scene_boot_and_camera_test(t: TestRunner) -> void:
 	TestResonanceAndUiSync.run_ui_sync_tests(t, main_node)
 	TestPlayerExperience.run_ui_experience_tests(t, main_node)
 	TestP13Gameplay.run_ui_vertical_slice_tests(t, main_node)
+	TestGameplayRevolution.run_ui_revolution_tests(t, main_node)
 	TestVisualIdentity.run(t, root)
 
 	main_node.queue_free()

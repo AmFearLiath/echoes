@@ -789,6 +789,21 @@ Die Übersicht umfasst:
 Die Benachrichtigungen informieren über relevante Veränderungen, ohne den Spieler ständig aus der Beobachtung des Universums herauszureißen.
 
 
+## 23. Umgesetzte spielerorientierte UI-Architektur (Gameplay-Revolution)
+
+Aufbauend auf dem Grundkonzept wurde die Benutzeroberfläche in Godot 4.7.2 gemäß der neuen verbindlichen Referenzgrafik grundlegend vom Simulations-Dashboard hin zu einer **immersiven, spielerorientierten kosmischen Oberfläche** umgebaut:
+
+| Bereich | Implementierung | Funktionale Aufgabe |
+| --- | --- | --- |
+| **Obere Hauptnavigation (`TopBar`)** | `src/ui/top_bar.gd`, `src/ui/navigation_views_panel.gd` | ECHOES-Emblem + *The Symphony of Creation*; reale Ansichtsumschaltung zwischen **Kosmische Reise** (3D-Welt), **Entdeckungen** (Phänomen-Atlas & 12 Erkenntnisse), **Archiv** (filterbare kausale Chronik) und **Ziele** (Spielziele, Forschungsfragen & 6-Phasen-Reise) sowie Hilfemenü (`?`), Einstellungen (`⚙`) und Multi-Slot-Spielstandmenü (`☁`). |
+| **Zielanzeige oben links (`GoalTrackerPanel`)** | `src/ui/goal_tracker_panel.gd`, `src/gameplay/goal_system.gd` | Zeigt das aktive reale Spielziel (Einstieg: *Die Resonanz erforschen*) mit Live-Checkliste, Erledigungsstatus und Freischaltvorschau; aktualisiert sich automatisch aus `UniverseState`. |
+| **Direkte 3D-Welt-Overlays (`WorldOverlayLayer`)** | `src/ui/world_overlay_layer.gd` | **Radiales Kontextmenü** (leuchtender 2-Ton-Ring + 5 kreisförmige Direktaktionen direkt um die gewählte Manifestation: *Untersuchen*, *Scannen*, *Verbinden*, *Impuls*, *Modulieren* / *Stabilisieren*), schwebende **`Resonanzverbindung`-Plaketten** mit Live-Stärkeprozent im 3D-Raum, interaktiver Verbindungsstrahl und kompakte Steuerungslegende unten links (inkl. `Shift` Schnellflug). |
+| **Rechtes Kontextpanel (`FocusPanel`)** | `src/ui/focus_panel.gd`, `src/ui/manifestation_portrait_banner.gd` | Prozedurales kosmisches Portrait-Banner, qualitative Zustands-Pills (`[Harmonisch]`, `[Stabil]`, `[Reaktiv]` statt Zahlenwand), verständliche Zustandsbeschreibung, direkte **Interaktionen**-Karten (*Resonanzimpuls senden*, *Verbinden*, *Energie zuführen*, *Struktur modulieren* / *Zustand stabilisieren*), 3-stufiger **Beobachtung**-Entwicklungsstreifen (*Keim › Resonant › Entfaltet*) sowie optionale **Expertenansicht** (`⚙`) für technische Rohwerte. |
+| **Werkzeugleiste (`ToolBar`)** | `src/ui/tool_bar.gd`, `src/gameplay/tool_system.gd` | 5 kosmische Kernwerkzeuge (*Resonanzscanner*, *Energieimpuls*, *Verbindungsgenerator*, *Stabilisator*, *Manipulator*) + 2 freischaltbare Plätze (*Sektor-Sonde*, *Katalysator* mit Schloss-Symbol und klarer Freischaltbedingung). |
+| **Untere Aktivitätsnavigation (`ActivityBar`)** | `src/ui/activity_bar.gd` | Alle 7 verbindlichen Aktivitätsbereiche (*Beobachten, Untersuchen, Experimentieren, Beeinflussen, Gestalten, Erhalten, Erweitern*) mit einheitlichen prozeduralen Vektor-Icons (`CosmicIcon`). |
+| **Zeitsteuerung & Fortschritt (`StatusStrip`)** | `src/ui/status_strip.gd` | Unten links: runde Pause/Play- & Geschwindigkeitssteuerung (`||`, `>>`, `x1,0`); unten rechts: kombinierte **Fortschritt**-Anzeige (`0–100 %`). |
+| **Responsives Layout** | `src/ui/hud_controller.gd` | Stabil verifiziert bei `1600×900` und `1280×720` (automatische Anpassung der `FocusPanel`-Unterkante oberhalb der `ToolBar` bei Viewport-Breite `< 1420 px`). |
+
 ---
 
 **Verwandte Dokumente:**
