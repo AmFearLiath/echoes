@@ -16,7 +16,7 @@ func _process(_delta: float) -> bool:
 
 func _run_all() -> void:
 	print("============================================================")
-	print("ECHOES P0 + P1 – Automated Verification Suite (Godot %s)" % Engine.get_version_info().string)
+	print("ECHOES P0 + P1 + P1.1 – Automated Verification Suite (Godot %s)" % Engine.get_version_info().string)
 	print("============================================================")
 
 	var runner := TestRunner.new()
@@ -25,6 +25,7 @@ func _run_all() -> void:
 	TestResonanceSystem.run(runner)
 	TestEnergyFlowSystem.run(runner)
 	TestPlayerInfluence.run(runner)
+	TestPlayerExperience.run(runner)
 	TestWalkthroughRegressions.run(runner)
 	TestDefinitionsAndValidation.run(runner)
 	TestPersistenceSqlite.run(runner)
@@ -40,7 +41,7 @@ func _run_all() -> void:
 			printerr("  ", f)
 		quit(1)
 		return
-	print("ALL P0 + P1 CHECKS PASSED.")
+	print("ALL P0 + P1 + P1.1 CHECKS PASSED.")
 	quit(0)
 
 
@@ -88,5 +89,6 @@ func _run_scene_boot_and_camera_test(t: TestRunner) -> void:
 
 	# Live FocusPanel-Synchronisation & Tab-Pruefung auf echter Einstiegsszene
 	TestResonanceAndUiSync.run_ui_sync_tests(t, main_node)
+	TestPlayerExperience.run_ui_experience_tests(t, main_node)
 
 	main_node.queue_free()

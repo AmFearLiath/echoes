@@ -2,18 +2,22 @@ class_name StatusStrip
 extends PanelContainer
 
 ## Untere Statusleiste gemaess UI-Reference.png:
-## Zeigt ausschliesslich reale Kennzahlen aus dem Simulations- und Wissenszustand.
+## Zeigt reale Kennzahlen aus dem Simulations- und Erkenntniszustand.
+## Ein Klick auf Entdeckungen/Erkenntnis oeffnet die Erkenntnis-Uebersicht (P1.1).
+
+signal insights_toggle_requested()
 
 var _loc: LocalizationService
-var _lbl_discoveries: Label
+var _btn_discoveries: Button
 var _lbl_phenomena: Label
 var _lbl_resonances: Label
-var _lbl_knowledge: Label
+var _btn_knowledge: Button
 var _knowledge_bar: ProgressBar
 var _lbl_percent: Label
 
 var _last_metrics: Dictionary = {
 	"discoveries": 0,
+	"total_insights": 6,
 	"phenomena": 0,
 	"resonances": 0,
 	"knowledge_percent": 0,
@@ -26,11 +30,14 @@ func setup(loc: LocalizationService) -> void:
 	custom_minimum_size = Vector2(0, 34)
 
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 20)
+	hbox.add_theme_constant_override("separation", 18)
 	add_child(hbox)
 
-	_lbl_discoveries = Label.new()
-	hbox.add_child(_lbl_discoveries)
+	_btn_discoveries = Button.new()
+	_btn_discoveries.flat = true
+	_btn_discoveries.pressed.connect(func() -> void: insights_toggle_requested.emit())
+	_btn_discoveries.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+	hbox.add_child(_btn_discoveries)
 
 	_lbl_phenomena = Label.new()
 	hbox.add_child(_lbl_phenomena)
@@ -42,9 +49,11 @@ func setup(loc: LocalizationService) -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_child(spacer)
 
-	_lbl_knowledge = Label.new()
-	_lbl_knowledge.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
-	hbox.add_child(_lbl_knowledge)
+	_btn_knowledge = Button.new()
+	_btn_knowledge.flat = true
+	_btn_knowledge.pressed.connect(func() -> void: insights_toggle_requested.emit())
+	_btn_knowledge.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+	hbox.add_child(_btn_knowledge)
 
 	_knowledge_bar = ProgressBar.new()
 	_knowledge_bar.min_value = 0
@@ -68,10 +77,14 @@ func update_metrics(metrics: Dictionary) -> void:
 
 
 func refresh_texts() -> void:
-	_lbl_discoveries.text = "☆  %s  %d" % [_loc.tr_key("STATUS_DISCOVERIES"), int(_last_metrics.get("discoveries", 0))]
+	var disc := int(_last_metrics.get("discoveries", 0))
+	var total_ins := int(_last_metrics.get("total_insights", 6))
+	_btn_discoveries.text = "☆  %s  %d/%d" % [_loc.tr_key("STATUS_DISCOVERIES"), disc, total_ins]
+	_btn_discoveries.tooltip_text = _loc.tr_key("INSIGHTS_STATUS_HINT")
 	_lbl_phenomena.text = "◎  %s  %d" % [_loc.tr_key("STATUS_PHENOMENA"), int(_last_metrics.get("phenomena", 0))]
 	_lbl_resonances.text = "∿  %s  %d" % [_loc.tr_key("STATUS_RESONANCES"), int(_last_metrics.get("resonances", 0))]
-	_lbl_knowledge.text = _loc.tr_key("STATUS_KNOWLEDGE")
+	_btn_knowledge.text = _loc.tr_key("STATUS_KNOWLEDGE")
+	_btn_knowledge.tooltip_text = _loc.tr_key("INSIGHTS_STATUS_HINT")
 	var pct := int(_last_metrics.get("knowledge_percent", 0))
 	_knowledge_bar.value = pct
 	_lbl_percent.text = "%d %%" % pct

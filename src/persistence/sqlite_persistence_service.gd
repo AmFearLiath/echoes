@@ -55,11 +55,13 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 		return {"ok": false, "errors": ["Failed to begin SQLite transaction."]}
 
 	var now_iso := Time.get_datetime_string_from_system(true)
+	var onboarding_steps_str := JSON.stringify(state.onboarding_steps)
 	var ok: bool = db.query_with_bindings(
 		"""INSERT OR REPLACE INTO universes (
 			universe_id, schema_version, name_key, seed, sim_time, tick_count,
-			time_scale, is_paused, active_perspective, selected_instance_id, updated_at
-		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
+			time_scale, is_paused, active_perspective, selected_instance_id,
+			onboarding_dismissed, onboarding_steps_json, updated_at
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
 		[
 			state.universe_id,
 			UniverseState.CURRENT_SCHEMA_VERSION,
@@ -71,6 +73,8 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 			1 if state.is_paused else 0,
 			state.active_perspective,
 			state.selected_instance_id,
+			1 if state.onboarding_dismissed else 0,
+			onboarding_steps_str,
 			now_iso,
 		]
 	)
@@ -80,7 +84,7 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 		db.close_db()
 		return {"ok": false, "errors": [err]}
 
-	for table_name in ["manifestations", "relationships", "energy_flows", "history_events"]:
+	for table_name in ["manifestations", "relationships", "energy_flows", "insights", "history_events"]:
 		if not db.query_with_bindings("DELETE FROM %s WHERE universe_id = ?;" % table_name, [state.universe_id]):
 			var err := "Failed to clear %s: %s" % [table_name, String(db.error_message)]
 			db.query("ROLLBACK;")
@@ -169,6 +173,27 @@ func save_universe(state: UniverseState, definitions: DefinitionRepository) -> D
 			db.close_db()
 			return {"ok": false, "errors": [err]}
 
+	for ins in state.get_sorted_insights():
+		ok = db.query_with_bindings(
+			"""INSERT INTO insights (
+				universe_id, insight_id, unlocked_at_sim_time, trigger_event_id,
+				trigger_instance_id, trigger_summary_key
+			) VALUES (?, ?, ?, ?, ?, ?);""",
+			[
+				state.universe_id,
+				String(ins["insight_id"]),
+				float(ins.get("unlocked_at_sim_time", 0.0)),
+				String(ins.get("trigger_event_id", "")),
+				String(ins.get("trigger_instance_id", "")),
+				String(ins.get("trigger_summary_key", "")),
+			]
+		)
+		if not ok:
+			var err := "Failed to write insight: %s" % String(db.error_message)
+			db.query("ROLLBACK;")
+			db.close_db()
+			return {"ok": false, "errors": [err]}
+
 	for ev in state.history:
 		var payload_str := JSON.stringify(ev.get("payload", {}))
 		ok = db.query_with_bindings(
@@ -241,6 +266,11 @@ func load_universe(universe_id: String, definitions: DefinitionRepository) -> Di
 	state.is_paused = int(u.get("is_paused", 0)) != 0
 	state.active_perspective = String(u.get("active_perspective", "cosmic_diorama"))
 	state.selected_instance_id = String(u.get("selected_instance_id", ""))
+	state.onboarding_dismissed = int(u.get("onboarding_dismissed", 0)) != 0
+	var parsed_steps: Variant = JSON.parse_string(String(u.get("onboarding_steps_json", "[]")))
+	if typeof(parsed_steps) == TYPE_ARRAY:
+		for step_v in parsed_steps:
+			state.mark_onboarding_step(String(step_v))
 
 	if not db.query_with_bindings("SELECT * FROM manifestations WHERE universe_id = ? ORDER BY instance_id ASC;", [universe_id]):
 		var err := "Query error reading manifestations: %s" % String(db.error_message)
@@ -291,6 +321,22 @@ func load_universe(universe_id: String, definitions: DefinitionRepository) -> Di
 		if src_inst != null and dst_inst != null and flow["state"] == "active":
 			src_inst.net_energy_flow_rate -= float(flow["rate_per_sec"])
 			dst_inst.net_energy_flow_rate += float(flow["rate_per_sec"])
+
+	if not db.query_with_bindings("SELECT * FROM insights WHERE universe_id = ? ORDER BY unlocked_at_sim_time ASC;", [universe_id]):
+		var err := "Query error reading insights: %s" % String(db.error_message)
+		db.close_db()
+		return {"ok": false, "found": true, "state": null, "errors": [err]}
+
+	for row in db.query_result:
+		var ins_id := String(row.get("insight_id", ""))
+		if ins_id != "":
+			state.insights[ins_id] = {
+				"insight_id": ins_id,
+				"unlocked_at_sim_time": float(row.get("unlocked_at_sim_time", 0.0)),
+				"trigger_event_id": String(row.get("trigger_event_id", "")),
+				"trigger_instance_id": String(row.get("trigger_instance_id", "")),
+				"trigger_summary_key": String(row.get("trigger_summary_key", "")),
+			}
 
 	if not db.query_with_bindings("SELECT * FROM history_events WHERE universe_id = ? ORDER BY event_id ASC;", [universe_id]):
 		var err := "Query error reading history_events: %s" % String(db.error_message)

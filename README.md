@@ -10,14 +10,15 @@ ECHOES ist kein gewöhnliches Idle-Spiel, kein Städtebau-, Fabrik- oder Tycoon-
 
 ## Projektstatus
 
-**Aktuelle Phase:** P1 – Interaktives Resonanz- & Energiefluss-Universum implementiert, automatisiert getestet (`200/200` Tests, Exit Code `0`) und visuell (Vulkan Forward+) überprüft  
-**Implementierung:** Godot 4.7.2, kosmische 3D-World-View mit prozeduralen Plasma-/Korona-Shadern, Nebel-Skybox und animierten Energiefluss-Brücken, verbindliche UI (DE/EN, 7 Activity-Bereiche), dediziertes `ResonanceSystem` & `EnergyFlowSystem` (strikte Nullsummen-Erhaltung), erste echte Spielerinteraktion unter **Beeinflussen** (Frequenzabstimmung), Walkthrough-Regressionstests (Walkthrough 1 & 2), JSON-Definitionen & SQLite-Persistenz Schema `v2` (`godot-sqlite` v4.9 via `tools/install_godot_sqlite.ps1`, Migration `v0 → v1 → v2`)  
-**Noch offen:** Manuelle Spielgefühl-Abnahme durch den Auftraggeber; P2-Systeme (materielle Emergenz, weitere Activity-Bereiche, Multi-Slot-Speicherverwaltung)  
+**Aktuelle Phase:** P1.1 – Verständliches & episches Spielerlebnis implementiert, automatisiert getestet (`254/254` Tests, Exit Code `0`) und visuell (8 Vulkan-Forward+-Live-Aufnahmen) überprüft  
+**Implementierung:** Godot 4.7.2, epische kosmische 3D-Visualisierung (Domain-Warped Sternfeuer-Plasmakern, Aurora-Hülle, Akkretionsscheibe, Titan-Astrolab-Ringe mit Kristallknoten, verflochtene GPU-Helix-Energiebrücken), spielerorientiertes `FocusPanel` mit sauberer Trennung von Spieleransicht und optionalen Technischen Details, subtiler überspringbarer Einstieg, erklärende Integration aller 7 Activity-Bereiche, ereignisgebundenes `InsightSystem` (6 Erkenntnisse), semantische Ereignishistorie (DE/EN), dediziertes `ResonanceSystem` & `EnergyFlowSystem` (Nullsummen-Erhaltung), SQLite-Persistenz Schema `v3` (`godot-sqlite` v4.9 via `tools/install_godot_sqlite.ps1`, Migration `v0 → v1 → v2 → v3`)  
+**Noch offen:** Echter Fünf-Minuten-Praxistest durch einen neuen menschlichen Spieler; P2-Systeme (materielle Emergenz, weitere Activity-Bereiche, Multi-Slot-Speicherverwaltung, Audio)  
 **Design-Grundlage:** [Game-Design-Fundament](docs/game-design/FOUNDATION.md)  
 **Implementierungsstart:** [IMPLEMENTATION_START_GUIDE.md](docs/IMPLEMENTATION_START_GUIDE.md)  
 **Konzeptabgleich und Dokumentationsübersicht:** [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md)  
 **Technische Auswertung (P0):** [P0_TECHNICAL_ASSESSMENT.md](docs/technical/P0_TECHNICAL_ASSESSMENT.md)  
-**Technische Architektur & Abnahme (P1):** [P1_TECHNICAL_ARCHITECTURE.md](docs/technical/P1_TECHNICAL_ARCHITECTURE.md)
+**Technische Architektur (P1):** [P1_TECHNICAL_ARCHITECTURE.md](docs/technical/P1_TECHNICAL_ARCHITECTURE.md)  
+**Spielerlebnis & Abnahme (P1.1):** [P1_1_PLAYER_EXPERIENCE.md](docs/technical/P1_1_PLAYER_EXPERIENCE.md)
 
 Das Fundament dokumentiert die gemeinsam festgelegten Designentscheidungen, Leitprinzipien, das angestrebte Spielerlebnis und die Grenzen des Projekts. Die Zuständigkeiten der Fachkonzepte, verbindliche gemeinsame Regeln und der Umgang mit Überschneidungen sind in [DESIGN_COHERENCE.md](docs/DESIGN_COHERENCE.md) zusammengeführt. Der [Implementierungsstart-Leitfaden](docs/IMPLEMENTATION_START_GUIDE.md) grenzt den freigegebenen ersten Prototyp von späteren, noch auszuarbeitenden Systemen ab.
 

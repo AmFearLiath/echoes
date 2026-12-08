@@ -74,6 +74,8 @@ func _connect_signals() -> void:
 	engine.state_reloaded.connect(_on_state_reloaded)
 	engine.instance_analyzed.connect(_on_instance_analyzed)
 	engine.player_intervention_applied.connect(_on_player_intervention_applied)
+	engine.insight_unlocked.connect(_on_insight_unlocked)
+	engine.onboarding_changed.connect(func() -> void: hud.sync_from_engine())
 	engine.pause_changed.connect(func(_p: bool) -> void: hud.sync_from_engine())
 	engine.time_scale_changed.connect(func(_s: float) -> void: hud.sync_from_engine())
 	engine.perspective_changed.connect(_on_perspective_changed)
@@ -92,7 +94,9 @@ func _connect_signals() -> void:
 	hud.investigate_requested.connect(_on_investigate_requested)
 	hud.frequency_tune_requested.connect(_on_frequency_tune_requested)
 	hud.focus_target_requested.connect(_on_focus_requested)
+	hud.relationships_tab_opened.connect(_on_relationships_tab_opened)
 	hud.focus_panel_closed.connect(_on_focus_panel_closed)
+	hud.onboarding_dismiss_requested.connect(func() -> void: engine.set_onboarding_dismissed(true))
 	hud.language_toggled.connect(func() -> void: localization.toggle_locale())
 
 
@@ -126,6 +130,7 @@ func _select_instance(instance_id: String, open_panel: bool) -> void:
 	_focused_id = instance_id if open_panel else ""
 	engine.set_selected_instance_id(instance_id)
 	world_view.set_selection_and_focus(_selected_id, _focused_id)
+	hud.hide_activity_info()
 	if open_panel:
 		hud.focus_panel.show_instance(instance_id)
 	hud.sync_from_engine()
@@ -189,8 +194,28 @@ func _on_instance_analyzed(_instance_id: String) -> void:
 func _on_frequency_tune_requested(instance_id: String, target_frequency_hz: float) -> void:
 	var res := engine.tune_manifestation_frequency(instance_id, target_frequency_hz)
 	if res.ok:
-		var hz_str := localization.format_decimal(float(res.new_frequency), 3)
-		hud.show_toast(localization.tr_key("TOAST_FREQ_TUNED", [hz_str]))
+		var outcome_text := UniverseInterpreter.describe_intervention_outcome(res, engine.state, definitions, localization)
+		if outcome_text != "":
+			hud.focus_panel.show_intervention_outcome(outcome_text)
+			if Array(res.get("unlocked_insights", [])).is_empty():
+				hud.show_toast(outcome_text, 3.8)
+		else:
+			var hz_str := localization.format_decimal(float(res.new_frequency), 3)
+			hud.show_toast(localization.tr_key("TOAST_FREQ_TUNED", [hz_str]))
+
+
+func _on_relationships_tab_opened(instance_id: String) -> void:
+	engine.notify_relationship_examined(instance_id)
+	hud.sync_from_engine()
+
+
+func _on_insight_unlocked(insight_entry: Dictionary) -> void:
+	var ins_id := String(insight_entry.get("insight_id", ""))
+	var def_entry := InsightSystem.get_definition(ins_id)
+	if not def_entry.is_empty():
+		var title := localization.tr_key(String(def_entry["title_key"]))
+		hud.show_toast(localization.tr_key("INSIGHTS_TOAST_NEW", [title]), 4.4, true)
+	hud.sync_from_engine()
 
 
 func _on_player_intervention_applied(instance_id: String, event_entry: Dictionary) -> void:

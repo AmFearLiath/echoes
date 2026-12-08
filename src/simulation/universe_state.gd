@@ -1,10 +1,10 @@
 class_name UniverseState
 extends RefCounted
 
-## Vollstaendiger, eigenstaendiger Simulationszustand eines Universums (P1 Schema v2).
+## Vollstaendiger, eigenstaendiger Simulationszustand eines Universums (P1.1 Schema v3).
 ## Verwendet stabile IDs, versionierte Metadaten und keinerlei Szenen-Referenzen.
 
-const CURRENT_SCHEMA_VERSION := 2
+const CURRENT_SCHEMA_VERSION := 3
 const MAX_HISTORY_ENTRIES := 160
 
 var schema_version: int = CURRENT_SCHEMA_VERSION
@@ -24,6 +24,11 @@ var instances: Dictionary = {}
 var relationships: Array[Dictionary] = []
 # Liste aktiver/dokumentierter Energiefluesse (verwaltet von EnergyFlowSystem)
 var energy_flows: Array[Dictionary] = []
+# Freigeschaltete echte Erkenntnisse: insight_id -> { insight_id, unlocked_at_sim_time, trigger_event_id, trigger_instance_id, trigger_summary_key }
+var insights: Dictionary = {}
+# Sanfte Einstiegs-Orientierung (persistierbar & ueberspringbar)
+var onboarding_dismissed: bool = false
+var onboarding_steps: Array[String] = []
 # Nachvollziehbarer Aenderungsverlauf
 var history: Array[Dictionary] = []
 var _event_sequence: int = 0
@@ -168,3 +173,57 @@ func get_total_energy_potential() -> float:
 	for inst in instances.values():
 		total += inst.energy_potential
 	return total
+
+
+func has_insight(insight_id: String) -> bool:
+	return insights.has(insight_id)
+
+
+func unlock_insight(
+	insight_id: String,
+	trigger_event_id: String = "",
+	trigger_instance_id: String = "",
+	trigger_summary_key: String = ""
+) -> Dictionary:
+	if insight_id == "" or insights.has(insight_id):
+		return {}
+	var entry := {
+		"insight_id": insight_id,
+		"unlocked_at_sim_time": snappedf(sim_time, 0.01),
+		"trigger_event_id": trigger_event_id,
+		"trigger_instance_id": trigger_instance_id,
+		"trigger_summary_key": trigger_summary_key,
+	}
+	insights[insight_id] = entry
+	append_history(
+		trigger_instance_id,
+		"insight_unlocked",
+		"HIST_INSIGHT_UNLOCKED",
+		{"insight_id": insight_id, "trigger_summary_key": trigger_summary_key}
+	)
+	return entry.duplicate(true)
+
+
+func get_sorted_insights() -> Array[Dictionary]:
+	var list: Array[Dictionary] = []
+	for key in insights.keys():
+		list.append(insights[key].duplicate(true))
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ta := float(a.get("unlocked_at_sim_time", 0.0))
+		var tb := float(b.get("unlocked_at_sim_time", 0.0))
+		if is_equal_approx(ta, tb):
+			return String(a.get("insight_id", "")) < String(b.get("insight_id", ""))
+		return ta < tb
+	)
+	return list
+
+
+func has_onboarding_step(step_id: String) -> bool:
+	return onboarding_steps.has(step_id)
+
+
+func mark_onboarding_step(step_id: String) -> bool:
+	if step_id == "" or onboarding_steps.has(step_id):
+		return false
+	onboarding_steps.append(step_id)
+	return true

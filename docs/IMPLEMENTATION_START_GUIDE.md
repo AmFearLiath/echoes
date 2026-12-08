@@ -286,4 +286,14 @@ Der Entwicklungsagent darf auf Basis dieses Dokuments mit P0.0 beginnen und ansc
 
 ---
 
+### Fortschrittsverweis (P0 → P1 → P1.1)
+
+Die verbindlichen Leitplanken dieses Start-Leitfadens wurden schrittweise umgesetzt und sind in den technischen Abnahmedokumenten festgehalten:
+
+- **P0 (Technischer Prototyp & Abnahme):** [P0_TECHNICAL_ASSESSMENT.md](technical/P0_TECHNICAL_ASSESSMENT.md)
+- **P1 (ResonanceSystem, EnergyFlowSystem & Beeinflussen):** [P1_TECHNICAL_ARCHITECTURE.md](technical/P1_TECHNICAL_ARCHITECTURE.md)
+- **P1.1 (Verständliches Spielerlebnis, Erkenntnissystem & epische 3D-Visualisierung):** [P1_1_PLAYER_EXPERIENCE.md](technical/P1_1_PLAYER_EXPERIENCE.md)
+
+---
+
 *Ende des Implementierungsstart-Leitfadens.*

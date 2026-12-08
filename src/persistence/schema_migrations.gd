@@ -1,10 +1,10 @@
 class_name SchemaMigrations
 extends RefCounted
 
-## Versioniertes SQLite-Datenbankschema (v2) und kontrolliertes Migrationssystem (v0 -> v1 -> v2).
+## Versioniertes SQLite-Datenbankschema (v3) und kontrolliertes Migrationssystem (v0 -> v1 -> v2 -> v3).
 ## Schuetzt bestehende Spielstaende und lehnt inkompatible zukuenftige Schemata sauber ab.
 
-const CURRENT_DB_VERSION := 2
+const CURRENT_DB_VERSION := 3
 
 
 static func ensure_schema_and_migrate(db: Object) -> Dictionary:
@@ -27,7 +27,7 @@ static func ensure_schema_and_migrate(db: Object) -> Dictionary:
 
 	if existing_version == -1:
 		if _has_table(db, "universes"):
-			# Legacy-v0-Datenbank schrittweise auf v1 und v2 migrieren.
+			# Legacy-v0-Datenbank schrittweise auf v1, v2 und v3 migrieren.
 			var m01 := _migrate_v0_to_v1(db)
 			if not m01.ok:
 				result.errors.append_array(m01.errors)
@@ -36,12 +36,16 @@ static func ensure_schema_and_migrate(db: Object) -> Dictionary:
 			if not m12.ok:
 				result.errors.append_array(m12.errors)
 				return result
+			var m23 := _migrate_v2_to_v3(db)
+			if not m23.ok:
+				result.errors.append_array(m23.errors)
+				return result
 			result.ok = true
 			result.migrated_from = 0
 			result.current_version = CURRENT_DB_VERSION
 			return result
 		else:
-			var create_res := _create_v2_schema(db)
+			var create_res := _create_v3_schema(db)
 			if not create_res.ok:
 				result.errors.append_array(create_res.errors)
 				return result
@@ -65,7 +69,14 @@ static func ensure_schema_and_migrate(db: Object) -> Dictionary:
 			return result
 		existing_version = 2
 
-	var ensure_res := _create_v2_tables_only(db)
+	if existing_version == 2:
+		var m23 := _migrate_v2_to_v3(db)
+		if not m23.ok:
+			result.errors.append_array(m23.errors)
+			return result
+		existing_version = 3
+
+	var ensure_res := _create_v3_tables_only(db)
 	if not ensure_res.ok:
 		result.errors.append_array(ensure_res.errors)
 		return result
@@ -106,8 +117,8 @@ static func _has_column(db: Object, table_name: String, col_name: String) -> boo
 	return false
 
 
-static func _create_v2_schema(db: Object) -> Dictionary:
-	var table_res := _create_v2_tables_only(db)
+static func _create_v3_schema(db: Object) -> Dictionary:
+	var table_res := _create_v3_tables_only(db)
 	if not table_res.ok:
 		return table_res
 	if not db.query_with_bindings(
@@ -118,7 +129,7 @@ static func _create_v2_schema(db: Object) -> Dictionary:
 	return {"ok": true, "errors": []}
 
 
-static func _create_v2_tables_only(db: Object) -> Dictionary:
+static func _create_v3_tables_only(db: Object) -> Dictionary:
 	var statements := [
 		"""CREATE TABLE IF NOT EXISTS universes (
 			universe_id TEXT PRIMARY KEY,
@@ -131,6 +142,8 @@ static func _create_v2_tables_only(db: Object) -> Dictionary:
 			is_paused INTEGER NOT NULL,
 			active_perspective TEXT NOT NULL,
 			selected_instance_id TEXT NOT NULL,
+			onboarding_dismissed INTEGER NOT NULL DEFAULT 0,
+			onboarding_steps_json TEXT NOT NULL DEFAULT '[]',
 			updated_at TEXT NOT NULL
 		);""",
 		"""CREATE TABLE IF NOT EXISTS manifestations (
@@ -173,6 +186,15 @@ static func _create_v2_tables_only(db: Object) -> Dictionary:
 			rate_per_sec REAL NOT NULL,
 			total_transferred REAL NOT NULL,
 			state TEXT NOT NULL
+		);""",
+		"""CREATE TABLE IF NOT EXISTS insights (
+			universe_id TEXT NOT NULL,
+			insight_id TEXT NOT NULL,
+			unlocked_at_sim_time REAL NOT NULL,
+			trigger_event_id TEXT NOT NULL,
+			trigger_instance_id TEXT NOT NULL,
+			trigger_summary_key TEXT NOT NULL,
+			PRIMARY KEY (universe_id, insight_id)
 		);""",
 		"""CREATE TABLE IF NOT EXISTS history_events (
 			event_id TEXT PRIMARY KEY,
@@ -262,7 +284,7 @@ static func _migrate_v1_to_v2(db: Object) -> Dictionary:
 			db.query("ROLLBACK;")
 			return {"ok": false, "errors": ["Migration v1->v2 failed: %s" % String(db.error_message)]}
 
-	var create_res := _create_v2_tables_only(db)
+	var create_res := _create_v3_tables_only(db)
 	if not create_res.ok:
 		db.query("ROLLBACK;")
 		return create_res
@@ -272,8 +294,8 @@ static func _migrate_v1_to_v2(db: Object) -> Dictionary:
 		return {"ok": false, "errors": ["Failed to update universe schema_version to 2."]}
 
 	if not db.query_with_bindings(
-		"INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', ?);",
-		[str(CURRENT_DB_VERSION)]
+		"INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', '2');",
+		[]
 	):
 		db.query("ROLLBACK;")
 		return {"ok": false, "errors": ["Failed to set migrated schema_version 2."]}
@@ -281,5 +303,45 @@ static func _migrate_v1_to_v2(db: Object) -> Dictionary:
 	if not db.query("COMMIT;"):
 		db.query("ROLLBACK;")
 		return {"ok": false, "errors": ["Failed to commit migration v1->v2."]}
+
+	return {"ok": true, "errors": []}
+
+
+## Kontrollierte Migration von P1-Schema v2 auf P1.1-Schema v3 (Erkenntnisse & Einstiegsorientierung).
+static func _migrate_v2_to_v3(db: Object) -> Dictionary:
+	if not db.query("BEGIN TRANSACTION;"):
+		return {"ok": false, "errors": ["Failed to start migration v2->v3 transaction."]}
+
+	var alter_statements: Array[String] = []
+	if _has_table(db, "universes"):
+		if not _has_column(db, "universes", "onboarding_dismissed"):
+			alter_statements.append("ALTER TABLE universes ADD COLUMN onboarding_dismissed INTEGER NOT NULL DEFAULT 0;")
+		if not _has_column(db, "universes", "onboarding_steps_json"):
+			alter_statements.append("ALTER TABLE universes ADD COLUMN onboarding_steps_json TEXT NOT NULL DEFAULT '[]';")
+
+	for sql in alter_statements:
+		if not db.query(sql):
+			db.query("ROLLBACK;")
+			return {"ok": false, "errors": ["Migration v2->v3 failed: %s" % String(db.error_message)]}
+
+	var create_res := _create_v3_tables_only(db)
+	if not create_res.ok:
+		db.query("ROLLBACK;")
+		return create_res
+
+	if not db.query("UPDATE universes SET schema_version = 3;"):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to update universe schema_version to 3."]}
+
+	if not db.query_with_bindings(
+		"INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', ?);",
+		[str(CURRENT_DB_VERSION)]
+	):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to set migrated schema_version 3."]}
+
+	if not db.query("COMMIT;"):
+		db.query("ROLLBACK;")
+		return {"ok": false, "errors": ["Failed to commit migration v2->v3."]}
 
 	return {"ok": true, "errors": []}

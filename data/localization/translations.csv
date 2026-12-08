@@ -49,11 +49,11 @@ KNOWLEDGE_HYPOTHESIS,Hypothese,Hypothesis
 KNOWLEDGE_UNKNOWN,Unbekannt,Unknown
 ACTION_INVESTIGATE_NOW,Manifestation untersuchen,Investigate Manifestation
 ACTION_INVESTIGATE_DONE,Untersuchung abgeschlossen,Investigation Complete
-ACTION_INFLUENCE_RESONANCE,Resonanz beeinflussen (P0 gesperrt),Influence Resonance (Locked in P0)
-ACTION_STABILIZE,Stabilisieren (P0 gesperrt),Stabilize (Locked in P0)
-ACTION_EXPERIMENT,Experimentieren (P0 gesperrt),Experiment (Locked in P0)
-ACTION_ADJUST_CONDITIONS,Bedingungen anpassen (P0 gesperrt),Adjust Conditions (Locked in P0)
-INSPECTION_HEADER,Aktive Untersuchung (Ansicht C),Active Investigation (View C)
+ACTION_INFLUENCE_RESONANCE,Resonanz beeinflussen (Später verfügbar),Influence Resonance (Available later)
+ACTION_STABILIZE,Stabilisieren (Später verfügbar),Stabilize (Available later)
+ACTION_EXPERIMENT,Experimentieren (Später verfügbar),Experiment (Available later)
+ACTION_ADJUST_CONDITIONS,Bedingungen anpassen (Später verfügbar),Adjust Conditions (Available later)
+INSPECTION_HEADER,Tiefere Untersuchung,Deep Investigation
 INSPECTION_READONLY_NOTE,Reine Beobachtung und Analyse – verändert den Simulationszustand nicht.,Pure observation and analysis – does not alter simulation state.
 INSPECTION_RETURN,Zur Fokusansicht zurück,Return to Focus View
 INSPECTION_PROCESS_LABEL,Autonomer Prozess: %s,Autonomous Process: %s
@@ -62,19 +62,19 @@ INSPECTION_SEED_LABEL,Universums-Seed: %s,Universe Seed: %s
 UTIL_SAVE,Speichern,Save
 UTIL_LOAD,Laden,Load
 UTIL_OVERLAYS,Beziehungslinien umschalten,Toggle relationship overlays
-UTIL_ARCHIVE,Simulationsprotokoll,Simulation chronicle
+UTIL_ARCHIVE,Chronik des Universums,Universe Chronicle
 UTIL_LANGUAGE,Sprache: DE / EN,Language: DE / EN
-TOAST_SAVE_OK,Universumszustand in SQLite gespeichert.,Universe state saved to SQLite.
+TOAST_SAVE_OK,Universumszustand gespeichert.,Universe state saved.
 TOAST_SAVE_FAIL,Speichern fehlgeschlagen: %s,Save failed: %s
 TOAST_LOAD_OK,Gespeicherter Zustand wiederhergestellt.,Saved state restored.
 TOAST_LOAD_EMPTY,Kein gespeicherter Spielstand vorhanden.,No saved state found.
 TOAST_LOAD_FAIL,Laden fehlgeschlagen (Daten bleiben unverändert): %s,Load failed (state preserved): %s
-TOAST_INVESTIGATED,Analyse abgeschlossen – neue Erkenntnisse dokumentiert.,Analysis complete – new findings recorded.
+TOAST_INVESTIGATED,Untersuchung abgeschlossen – neue Erkenntnisse dokumentiert.,Investigation complete – new insights recorded.
 TOAST_MODE_DIORAMA,Ansicht: Cosmic Diorama,View: Cosmic Diorama
 TOAST_MODE_LIVING,Ansicht: Living Universe,View: Living Universe
 TOAST_LANG_SWITCHED,Sprache auf Deutsch umgestellt.,Language switched to English.
 REL_TYPE_HARMONIC_COUPLING,Harmonische Kopplung,Harmonic Coupling
-HIST_INITIALIZED,Testmanifestation im Universum initialisiert.,Test manifestation initialized in universe.
+HIST_INITIALIZED,Manifestation im Universum entstanden.,Manifestation emerged in the universe.
 HIST_RESONANCE_SHIFT,Autonome Resonanzverschiebung registriert.,Autonomous resonance shift recorded.
 HIST_STATE_TRANSITION,Zustandsübergang durch autonomen Prozess.,State transition via autonomous process.
 HIST_ANALYZED,Beobachtung als analysiert dokumentiert.,Observation recorded as analyzed.
@@ -119,3 +119,135 @@ HIST_FLOW_REVERSED,Energiefluss umgekehrt (%s/s),Energy flow reversed (%s/s)
 HIST_FLOW_INTERRUPTED,Energiefluss unterbrochen,Energy flow interrupted
 HIST_PLAYER_FREQ_TUNED,Eingriff: Frequenz %s Hz → %s Hz,Intervention: Frequency %s Hz → %s Hz
 TOAST_FREQ_TUNED,Frequenz auf %s Hz abgestimmt.,Frequency tuned to %s Hz.
+MANIF_UNKNOWN_NAME,Unbekannte Manifestation,Unknown Manifestation
+TECH_DETAILS_SHOW,Technische Details,Technical Details
+TECH_DETAILS_HIDE,Spieleransicht,Player View
+TECH_ID_LABEL,Interne ID: %s,Internal ID: %s
+TECH_DEBUG_BADGE,Entwicklungs-Datensatz,Development Dataset
+INTERP_FREQ_LOW,"Tiefe, ruhige Schwingung","Deep, calm oscillation"
+INTERP_FREQ_BALANCED,Ausgewogene Schwingung,Balanced oscillation
+INTERP_FREQ_HIGH,"Hohe, schnelle Schwingung","High, rapid oscillation"
+INTERP_RES_PEAK,Starker Resonanzhöhepunkt,Strong resonance peak
+INTERP_RES_STRONG,Ausgeprägte Resonanzaktivität,Pronounced resonance activity
+INTERP_RES_MODERATE,Spürbare Resonanz,Noticeable resonance
+INTERP_RES_WEAK,Geringe Resonanz,Low resonance
+INTERP_STAB_STEADY,Relativ stabiler Zustand,Relatively stable state
+INTERP_STAB_WAVERING,Leicht schwankend,Slightly fluctuating
+INTERP_STAB_UNREST,Unruhig im Wandel,Restless and shifting
+INTERP_INT_RADIANT,Kraftvolle Ausstrahlung,Powerful radiance
+INTERP_INT_VIVID,Lebendige Ausstrahlung,Vivid radiance
+INTERP_INT_GENTLE,Sanfte Leuchtkraft,Gentle glow
+INTERP_COH_HIGH,Hohe innere Ordnung,High inner order
+INTERP_COH_ORDERED,Geordnete Struktur,Ordered structure
+INTERP_COH_LOOSE,Aufgelockertes Muster,Loosened pattern
+INTERP_ENERGY_HIGH,Hohes Energiepotenzial,High energy potential
+INTERP_ENERGY_MEDIUM,Mittleres Energiepotenzial,Moderate energy potential
+INTERP_ENERGY_LOW,Geringe Energiereserve,Low energy reserve
+SUMMARY_STAB_STEADY,Relativ stabil,Relatively stable
+SUMMARY_STAB_WAVERING,Leicht schwankend,Slightly fluctuating
+SUMMARY_RES_STRONG,mit ausgeprägter Resonanz,with pronounced resonance
+SUMMARY_RES_CALM,mit ruhiger Schwingung,with calm oscillation
+SUMMARY_OVERVIEW_SOLO,%s %s – entwickelt sich eigenständig im Raum.,%s %s – evolving autonomously in space.
+SUMMARY_OVERVIEW_LINKED,%s %s – verbunden mit %s.,%s %s – connected with %s.
+FLOW_HUMAN_OUT,Energie fließt hinüber zu %s,Energy flows toward %s
+FLOW_HUMAN_IN,Empfängt Energie von %s,Receiving energy from %s
+FLOW_HUMAN_DORMANT,Energie im Gleichgewicht,Energy in equilibrium
+FLOW_HUMAN_INTERRUPTED,Energiefluss unterbrochen,Energy flow interrupted
+REL_QUALITY_HARMONIC,Starker Gleichklang,Strong Harmony
+REL_QUALITY_BALANCED,Ausgewogene Verbindung,Balanced Connection
+REL_QUALITY_STRAINED,Gespannte Verbindung,Strained Connection
+REL_QUALITY_WEAKENING,Verbindung schwächt sich ab,Connection Weakening
+REL_EXPLAIN_HARMONIC,Beide Schwingungen verstärken einander und lassen Energie leicht fließen.,Both oscillations reinforce each other and let energy flow easily.
+REL_EXPLAIN_BALANCED,Beide Manifestationen stehen in stabilem Austausch miteinander.,Both manifestations maintain a steady mutual exchange.
+REL_EXPLAIN_STRAINED,Die Schwingungen passen kaum zusammen – die Verbindung verliert an Kraft.,The oscillations barely align – the connection is losing strength.
+REL_EXPLAIN_WEAKENING,Die Resonanz ist zu schwach – ohne Abstimmung löst sich die Verbindung.,Resonance is too weak – without tuning the connection will dissolve.
+REL_FOCUS_HINT,Klicken zum Fokussieren,Click to focus
+INFLUENCE_SCALE_LOW,Tief,Low
+INFLUENCE_SCALE_HIGH,Hoch,High
+INFLUENCE_EXPECT_SOLO,"Erwartete Tendenz: Verändert die Eigenschwingung dieser Manifestation.","Expected tendency: Shifts this manifestation's intrinsic oscillation."
+INFLUENCE_EXPECT_STRENGTHEN,"Erwartete Tendenz: Gleichklang mit %s dürfte sich verstärken und den Energiefluss fördern.","Expected tendency: Alignment with %s should strengthen and boost energy flow."
+INFLUENCE_EXPECT_FORM,"Erwartete Tendenz: Hoher Gleichklang mit %s – eine neue Resonanzverbindung kann entstehen.","Expected tendency: Strong alignment with %s – a new resonance link may emerge."
+INFLUENCE_EXPECT_MODERATE_UP,"Erwartete Tendenz: Nähert sich %s an und stabilisiert die Verbindung.","Expected tendency: Moves closer to %s and stabilizes the connection."
+INFLUENCE_EXPECT_MODERATE,"Erwartete Tendenz: Ausgewogene Schwingung mit moderater Wirkung auf %s.","Expected tendency: Balanced oscillation with moderate effect on %s."
+INFLUENCE_EXPECT_WEAKEN,"Erwartete Tendenz: Starke Abweichung – die Verbindung zu %s könnte sich abschwächen oder lösen.","Expected tendency: Strong mismatch – the link to %s may weaken or dissolve."
+INFLUENCE_EXPECT_DISSONANT,"Erwartete Tendenz: Kaum Gleichklang mit %s – geringe gegenseitige Resonanz.","Expected tendency: Little alignment with %s – weak mutual resonance."
+OUTCOME_STRENGTHENED,"Wirkung: Dein Impuls hat die Verbindung zu %s spürbar verstärkt.","Effect: Your impulse noticeably strengthened the connection to %s."
+OUTCOME_WEAKENED,"Wirkung: Dein Impuls hat den Gleichklang gestört – die Verbindung zu %s schwächt sich ab.","Effect: Your impulse disrupted alignment – the connection to %s is weakening."
+OUTCOME_SHIFTED_LINKED,"Wirkung: Die Grundschwingung wurde verändert – %s reagiert nun eigenständig.","Effect: Fundamental oscillation shifted – %s is now responding autonomously."
+OUTCOME_HARMONY_ALIGNED,"Wirkung: Hoher Gleichklang mit %s hergestellt – beobachte, ob eine neue Verbindung entsteht.","Effect: Strong alignment with %s achieved – watch whether a new link emerges."
+OUTCOME_FREQ_ADJUSTED,"Wirkung: Die Grundschwingung wurde angepasst – beobachte die Reaktion des Universums.","Effect: Fundamental oscillation adjusted – observe how the universe responds."
+HIST_INSIGHT_UNLOCKED,Neue Erkenntnis gewonnen.,New insight gained.
+SEM_HIST_PLAYER_TUNED,Du hast die Grundschwingung von %s verändert.,You adjusted the oscillation of %s.
+SEM_HIST_INSIGHT,Neue Erkenntnis: %s,New insight: %s
+SEM_HIST_ANALYZED,%s wurde eingehend untersucht.,%s has been closely investigated.
+SEM_HIST_REL_FORMED,Eine neue Resonanzverbindung entstand zwischen %s und %s.,A new resonance connection formed between %s and %s.
+SEM_HIST_REL_STRENGTHENED,Die Verbindung zwischen %s und %s hat sich verstärkt.,The connection between %s and %s strengthened.
+SEM_HIST_REL_WEAKENED,Die Verbindung zwischen %s und %s hat sich abgeschwächt.,The connection between %s and %s weakened.
+SEM_HIST_REL_DISSOLVED,Die Verbindung zwischen %s und %s hat sich aufgelöst.,The connection between %s and %s dissolved.
+SEM_HIST_FLOW_STARTED,Energie fließt nun von %s zu %s.,Energy is now flowing from %s to %s.
+SEM_HIST_FLOW_REVERSED,Der Energiefluss zwischen %s und %s hat seine Richtung umgekehrt.,The energy flow between %s and %s reversed direction.
+SEM_HIST_FLOW_INTERRUPTED,Der Energiefluss zwischen %s und %s wurde unterbrochen.,The energy flow between %s and %s was interrupted.
+SEM_HIST_STATE_CHANGE,%s ging in einen neuen Zustand über: %s.,%s transitioned to a new state: %s.
+SEM_HIST_RES_UP,Die Resonanzaktivität von %s ist merklich gestiegen.,The resonance activity of %s rose noticeably.
+SEM_HIST_RES_DOWN,Die Resonanzaktivität von %s ist merklich gesunken.,The resonance activity of %s subsided noticeably.
+SEM_HIST_INITIALIZED,%s ist im Universum erschienen.,%s appeared in the universe.
+HIST_CAT_PLAYER,Impuls,Impulse
+HIST_CAT_INSIGHT,Erkenntnis,Insight
+HIST_CAT_RESONANCE,Resonanz,Resonance
+HIST_CAT_ENERGY,Energie,Energy
+HIST_CAT_AUTONOMOUS,Autonom,Autonomous
+HIST_FILTER_IMPORTANT,Wichtiges,Key Events
+HIST_FILTER_ALL,Alle,All
+INSIGHTS_PANEL_TITLE,Erkenntnisse über das Universum,Insights Into the Universe
+INSIGHTS_PANEL_SUBTITLE,Jede Erkenntnis entsteht aus realen Beobachtungen und Vorgängen im Universum.,Every insight emerges from real observations and events in the universe.
+INSIGHTS_LOCKED_TITLE,Unentdecktes Prinzip,Undiscovered Principle
+INSIGHTS_LOCKED_DESC,"Beobachte, untersuche und beeinflusse das Universum, um dieses Prinzip zu entdecken.","Observe, investigate, and influence the universe to uncover this principle."
+INSIGHTS_TRIGGER_LABEL,Entdeckt durch: %s,Discovered via: %s
+INSIGHTS_TOAST_NEW,✦ Neue Erkenntnis: %s,✦ New Insight: %s
+INSIGHTS_STATUS_HINT,Klicken für Erkenntnis-Übersicht,Click to open Insights overview
+INSIGHT_FIRST_OBS_TITLE,Das innere Wesen,The Inner Nature
+INSIGHT_FIRST_OBS_DESC,"Jede Manifestation besitzt eine eigene, lebendige Grundschwingung und entwickelt sich eigenständig.","Every manifestation possesses its own living oscillation and evolves autonomously."
+INSIGHT_FIRST_OBS_TRIGGER,Untersuchung einer Manifestation,Investigating a manifestation
+INSIGHT_FIRST_RES_TITLE,Kosmischer Gleichklang,Cosmic Resonance
+INSIGHT_FIRST_RES_DESC,"Manifestationen mit ähnlicher Schwingung bilden Resonanzverbindungen und verstärken einander über den Raum hinweg.","Manifestations with compatible oscillations form resonance links and amplify each other across space."
+INSIGHT_FIRST_RES_TRIGGER,Erkunden einer aktiven Resonanzverbindung,Examining an active resonance link
+INSIGHT_ENERGY_FLOW_TITLE,Strom des Potenzials,Flow of Potential
+INSIGHT_ENERGY_FLOW_DESC,"Energie strömt stets vom höheren zum niedrigeren Potenzial – und Resonanz öffnet den Kanal, ohne Energie aus dem Nichts zu erschaffen.","Energy always flows from higher to lower potential – and resonance opens the channel without creating energy from nothing."
+INSIGHT_ENERGY_FLOW_TRIGGER,Beobachtung eines gerichteten Energieflusses,Observing a directed energy flow
+INSIGHT_FIRST_INT_TITLE,Der erste Impuls,The First Impulse
+INSIGHT_FIRST_INT_DESC,"Du erzwingst keine Ergebnisse – doch eine bewusste Veränderung der Grundschwingung setzt eine echte Kettenreaktion in Gang.","You do not force outcomes – yet deliberately shifting a fundamental oscillation starts a real chain reaction."
+INSIGHT_FIRST_INT_TRIGGER,Anwendung einer eigenen Frequenzabstimmung,Applying a frequency adjustment
+INSIGHT_HARMONIC_AMP_TITLE,Verstärkter Gleichklang,Amplified Harmony
+INSIGHT_HARMONIC_AMP_DESC,"Durch harmonische Abstimmung wurde eine Verbindung spürbar gestärkt und der Energieaustausch vertieft.","Through harmonic tuning a connection grew noticeably stronger and energy exchange deepened."
+INSIGHT_HARMONIC_AMP_TRIGGER,Spürbare Verstärkung einer Verbindung nach deinem Impuls,Noticeable strengthening of a connection after your impulse
+INSIGHT_RES_BOUNDARY_TITLE,Grenze der Resonanz,Boundary of Resonance
+INSIGHT_RES_BOUNDARY_DESC,"Wird der Gleichklang zu stark gestört, verliert die Verbindung an Kraft oder löst sich ganz auf – doch neue Harmonie kann sie wieder entstehen lassen.","When alignment is disrupted too far, the connection weakens or dissolves – yet renewed harmony can reform it."
+INSIGHT_RES_BOUNDARY_TRIGGER,Abschwächung oder Auflösung einer Verbindung nach Dissonanz,Weakening or dissolution of a connection after dissonance
+ONBOARD_SELECT_TITLE,Ein lebendiges Universum,A Living Universe
+ONBOARD_SELECT_TEXT,"Vor dir schwingen zwei verbundene Manifestationen. Klicke eine an, um ihr Wesen zu entdecken.","Before you, two connected manifestations oscillate in space. Click one to explore its nature."
+ONBOARD_INVESTIGATE_TITLE,Verstehe was geschieht,Understand What Unfolds
+ONBOARD_INVESTIGATE_TEXT,"Lies die Eigenschaften rechts und klicke ‚Manifestation untersuchen‘, um deine erste Erkenntnis zu gewinnen.","Read its qualities on the right and click 'Investigate Manifestation' to gain your first insight."
+ONBOARD_RELATIONSHIP_TITLE,Verbindungen erkunden,Explore Connections
+ONBOARD_RELATIONSHIP_TEXT,"Öffne im Fokus-Panel den Reiter ‚Beziehungen‘, um Resonanz und Energiefluss zwischen beiden Manifestationen zu erkennen.","Open the 'Relationships' tab in the Focus Panel to see how resonance and energy flow connect them."
+ONBOARD_INFLUENCE_TITLE,Einen Impuls setzen,Set an Impulse
+ONBOARD_INFLUENCE_TEXT,"Klicke ‚Frequenz beeinflussen‘, verändere die Grundschwingung und erlebe, wie das Universum eigenständig reagiert.","Click 'Tune Frequency', shift the fundamental oscillation, and see how the universe responds on its own."
+ONBOARD_OBSERVE_TITLE,Reaktion verfolgen,Watch the Reaction
+ONBOARD_OBSERVE_TEXT,"Beobachte im Fokus-Panel und im Raum, wie sich Verbindung und Energiefluss nach deinem Impuls verändern.","Watch in the Focus Panel and in space how the connection and energy flow respond to your impulse."
+ONBOARD_SKIP,Ausblenden,Dismiss
+ACT_STATUS_ACTIVE,Aktiv verfügbar,Currently active
+ACT_STATUS_FUTURE,Teil des wachsenden Universums (folgt später),Part of the growing universe (coming later)
+ACT_SELECT_FIRST,Wähle zuerst eine Manifestation im Raum aus.,Select a manifestation in space first.
+ACT_DESC_OBSERVE,"Das Universum frei aus der Ferne und Nähe wahrnehmen, Bewegungen, Verbindungen und Veränderungen verfolgen.","Freely observe the universe from afar and up close, tracking motion, links, and emerging shifts."
+ACT_HINT_OBSERVE,"Klicke eine Manifestation an oder bewege die Kamera frei mit rechter Maustaste und Mausrad.","Click any manifestation or move the camera freely with right-click drag and scroll wheel."
+ACT_DESC_INVESTIGATE,"Einzelne Manifestationen, ihre Eigenschaften, Resonanzbeziehungen und ihren Verlauf tiefgehend verstehen.","Closely examine manifestations, their qualities, resonance links, and evolving history."
+ACT_HINT_INVESTIGATE,"Wähle eine Manifestation aus, um im Fokus-Panel Eigenschaften, Beziehungen und Verlauf zu erforschen.","Select a manifestation to explore its qualities, relationships, and history in the Focus Panel."
+ACT_DESC_EXPERIMENT,"Gezielte Versuche durchführen, Hypothesen prüfen und unbekannte Wechselwirkungen im Universum entdecken.","Run deliberate trials, test hypotheses, and uncover unknown interactions across the universe."
+ACT_HINT_EXPERIMENT,"Dieser Bereich eröffnet sich in einer späteren Phase, sobald vergleichende Experimente verfügbar sind.","This domain opens in a later phase once comparative cosmic experiments become available."
+ACT_DESC_INFLUENCE,"Bedingungen gezielt verändern – etwa die Grundschwingung einer Manifestation – und die eigenständige Reaktion beobachten.","Deliberately alter conditions – such as a manifestation's oscillation – and watch the autonomous response."
+ACT_HINT_INFLUENCE,"Wähle eine Manifestation aus und passe im Fokus-Panel ihre Frequenz harmonisch oder dissonant an.","Select a manifestation and tune its frequency toward harmony or dissonance in the Focus Panel."
+ACT_DESC_SHAPE,"Neue Strukturen formen, Phänomene gezielt anordnen und Bedingungen für emergente Formen schaffen.","Shape new structures, arrange phenomena, and establish conditions where emergent forms arise."
+ACT_HINT_SHAPE,"Dieser Bereich gehört zum schöpferischen Wachstum von ECHOES und wird in späteren Phasen freigeschaltet.","This domain belongs to ECHOES' creative expansion and unlocks in later phases."
+ACT_DESC_SUSTAIN,"Empfindliche Gleichgewichte bewahren, Energieflüsse stabilisieren und bestehende Systeme schützen.","Preserve delicate balances, stabilize energy flows, and sustain evolving cosmic systems."
+ACT_HINT_SUSTAIN,"Sobald komplexere Systeme entstehen, ermöglicht dieser Bereich deren langfristige Bewahrung.","Once more complex systems emerge, this domain will allow you to sustain them over time."
+ACT_DESC_EXPAND,"Das Universum über seine bisherigen Grenzen hinaus erweitern und neue Maßstäbe der Schöpfung erschließen.","Expand the universe beyond its current horizon and unlock new scales of creation."
+ACT_HINT_EXPAND,"Dieser Bereich öffnet sich später, wenn dein Universum über das erste Mikrosystem hinauswächst.","This domain opens later as your universe grows beyond its initial microsystem."

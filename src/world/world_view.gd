@@ -46,19 +46,38 @@ float fbm(vec3 p) {
 
 void sky() {
 	vec3 dir = normalize(EYEDIR);
-	float n1 = fbm(dir * 2.6 + vec3(0.0, 0.25, 0.0));
-	float n2 = fbm(dir * 5.2 + vec3(n1 * 1.4));
-	float band = exp(-abs(dir.y * 1.8 + sin(dir.x * 2.4) * 0.35) * 2.2);
+	float n1 = fbm(dir * 2.5 + vec3(0.0, 0.25, 0.0));
+	float n2 = fbm(dir * 5.4 + vec3(n1 * 1.6));
+	float dust_lane = fbm(dir * 8.5 + vec3(n2 * 1.2));
+	float band = exp(-abs(dir.y * 1.9 + sin(dir.x * 2.2 + dir.z * 1.4) * 0.36) * 2.3);
 
-	vec3 deep_space = vec3(0.010, 0.014, 0.038);
-	vec3 violet_cloud = vec3(0.11, 0.04, 0.24);
-	vec3 cyan_cloud = vec3(0.03, 0.14, 0.24);
-	vec3 magenta_wisp = vec3(0.20, 0.04, 0.18);
+	vec3 deep_space = vec3(0.007, 0.010, 0.030);
+	vec3 violet_cloud = vec3(0.12, 0.045, 0.28);
+	vec3 cyan_cloud = vec3(0.025, 0.16, 0.28);
+	vec3 magenta_wisp = vec3(0.24, 0.045, 0.21);
+	vec3 gold_core = vec3(0.24, 0.16, 0.10);
 
 	vec3 col = deep_space;
-	col += violet_cloud * smoothstep(0.32, 0.85, n1) * (0.45 + band * 0.75);
-	col += cyan_cloud * smoothstep(0.45, 0.90, n2) * band * 0.75;
-	col += magenta_wisp * smoothstep(0.58, 0.92, n1 * n2 * 1.8) * band * 0.65;
+	col += violet_cloud * smoothstep(0.30, 0.86, n1) * (0.42 + band * 0.85);
+	col += cyan_cloud * smoothstep(0.42, 0.88, n2) * (0.25 + band * 0.85);
+	col += magenta_wisp * smoothstep(0.56, 0.90, n1 * n2 * 1.9) * band * 0.72;
+	col += gold_core * smoothstep(0.68, 0.94, n2) * band * 0.45;
+	// Feine dunkle kosmische Staubbaender fuer galaktische Tiefe
+	col *= 1.0 - smoothstep(0.58, 0.85, dust_lane) * band * 0.48;
+
+	// Feine runde funkelnde Hintergrund-Mikrosterne ohne Block-Artefakte
+	vec3 sp = dir * 160.0;
+	vec3 star_cell = floor(sp);
+	vec3 star_f = fract(sp) - 0.5;
+	float star_rnd = hash3(star_cell);
+	if (star_rnd > 0.965) {
+		vec3 jitter = vec3(hash3(star_cell + 11.3), hash3(star_cell + 27.1), hash3(star_cell + 43.7)) - 0.5;
+		float d = length(star_f - jitter * 0.45);
+		float pinpoint = smoothstep(0.14, 0.015, d);
+		float twinkle = 0.72 + 0.28 * sin(TIME * (1.6 + fract(star_rnd * 97.0) * 3.2) + star_rnd * 60.0);
+		vec3 star_tint = mix(vec3(0.70, 0.88, 1.0), vec3(1.0, 0.84, 0.68), fract(star_rnd * 31.0));
+		col += star_tint * pinpoint * pinpoint * 1.15 * twinkle;
+	}
 
 	COLOR = col;
 }
@@ -67,6 +86,7 @@ void sky() {
 var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
 var _energy_flow_visual: EnergyFlowVisual
+var _stardust_pivot: Node3D
 var _show_relationships: bool = true
 
 var _hovered_id: String = ""
@@ -83,6 +103,7 @@ func _ready() -> void:
 	_setup_environment()
 	_setup_lighting()
 	_setup_starfield()
+	_setup_near_stardust()
 
 	_energy_flow_visual = EnergyFlowVisual.new()
 	_energy_flow_visual.name = "EnergyFlowVisual"
@@ -110,10 +131,10 @@ func _setup_environment() -> void:
 	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.glow_enabled = true
-	env.glow_intensity = 0.68
-	env.glow_strength = 0.85
-	env.glow_bloom = 0.24
-	env.glow_hdr_threshold = 0.92
+	env.glow_intensity = 0.74
+	env.glow_strength = 0.92
+	env.glow_bloom = 0.26
+	env.glow_hdr_threshold = 0.88
 
 	var world_env := WorldEnvironment.new()
 	world_env.name = "CosmicWorldEnvironment"
@@ -190,6 +211,55 @@ func _setup_starfield() -> void:
 	multi_inst.multimesh = mm
 	multi_inst.material_override = mat
 	add_child(multi_inst)
+
+
+func _setup_near_stardust() -> void:
+	_stardust_pivot = Node3D.new()
+	_stardust_pivot.name = "CosmicStardust"
+	add_child(_stardust_pivot)
+
+	var dust_mm_inst := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	var speck := SphereMesh.new()
+	speck.radius = 0.024
+	speck.height = 0.048
+	speck.radial_segments = 6
+	speck.rings = 4
+	mm.mesh = speck
+	mm.instance_count = 180
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 90817
+	var colors := [
+		Color(0.35, 0.90, 1.0, 0.55),
+		Color(0.72, 0.42, 1.0, 0.50),
+		Color(1.0, 0.52, 0.80, 0.45),
+		Color(0.88, 0.94, 1.0, 0.45),
+	]
+	for i in range(mm.instance_count):
+		var pos := Vector3(
+			rng.randf_range(-16.0, 18.0),
+			rng.randf_range(-7.0, 8.0),
+			rng.randf_range(-16.0, 14.0)
+		)
+		var s := rng.randf_range(0.45, 1.35)
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), pos))
+		mm.set_instance_color(i, colors[i % colors.size()])
+
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.vertex_color_use_as_albedo = true
+	dust_mm_inst.multimesh = mm
+	dust_mm_inst.material_override = mat
+	_stardust_pivot.add_child(dust_mm_inst)
+
+
+func _process(delta: float) -> void:
+	if _stardust_pivot != null:
+		_stardust_pivot.rotate_y(0.012 * delta)
 
 
 func set_pointer_over_ui(over_ui: bool) -> void:

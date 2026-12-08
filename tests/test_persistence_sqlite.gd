@@ -139,7 +139,11 @@ static func run(t: TestRunner) -> void:
 	var mig_v1_load := mig_v1_svc.load_universe("univ_p0", defs)
 	t.assert_true(mig_v1_load.ok, "P0 v1 SQLite database migrates cleanly to P1 v2")
 	t.assert_eq(int(mig_v1_load.migration.get("migrated_from", -1)), 1, "Migration reports source version 1")
-	t.assert_eq(int(mig_v1_load.migration.get("current_version", -1)), 2, "Migration upgrades to version 2")
+	t.assert_eq(
+		int(mig_v1_load.migration.get("current_version", -1)),
+		SchemaMigrations.CURRENT_DB_VERSION,
+		"Migration upgrades v1 database to current schema version"
+	)
 	t.assert_eq(mig_v1_load.state.relationships.size(), 1, "Migrated v1->v2 preserves existing relationships")
 	_remove_file_if_exists(mig_v1_path)
 

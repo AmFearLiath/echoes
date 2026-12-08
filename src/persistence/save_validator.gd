@@ -73,4 +73,11 @@ static func validate_universe_state(state: UniverseState, definitions: Definitio
 		if rate < 0.0 or total < 0.0:
 			errors.append("EnergyFlow '%s' has negative rate or total_transferred." % flow_id)
 
+	for ins_key in state.insights.keys():
+		var ins: Dictionary = state.insights[ins_key]
+		if String(ins.get("insight_id", "")) == "" or String(ins.get("insight_id", "")) != String(ins_key):
+			errors.append("Insight entry under '%s' has mismatched insight_id." % String(ins_key))
+		if float(ins.get("unlocked_at_sim_time", 0.0)) < 0.0:
+			errors.append("Insight '%s' has negative unlocked_at_sim_time." % String(ins_key))
+
 	return {"ok": errors.is_empty(), "errors": errors}

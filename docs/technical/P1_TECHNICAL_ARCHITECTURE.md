@@ -125,3 +125,5 @@ Ausführung: `_engine\Godot_v4.7.2-stable_win64_console.exe --headless --path F:
   1. Neue Phänomentypen & erste materielle Emergenz (`Walkthrough 3 & 4`) unter strikter Wahrung der Energieerhaltung.
   2. Freischaltung des Bereichs **Experimentieren** (Vergleichs- oder Kontroll-Impulse) und dynamische Erzeugung neuer Manifestationen.
   3. Multi-Slot-Speicherverwaltung sowie subtile prozedurale Klanglandschaft passend zu Frequenz und Harmonie.
+
+> **Weiterentwicklung P1.1:** Die darauf aufbauenden Verbesserungen für ein intuitives Spielerlebnis (`InsightSystem`, `UniverseInterpreter`, Spieler- vs. Technikansicht, subtiler Einstieg, SQLite Schema `v3` sowie die mehrschichtigen 3D-Shader) sind in [P1_1_PLAYER_EXPERIENCE.md](P1_1_PLAYER_EXPERIENCE.md) dokumentiert.

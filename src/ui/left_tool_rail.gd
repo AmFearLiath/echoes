@@ -45,7 +45,6 @@ func setup(loc: LocalizationService) -> void:
 		var btn := Button.new()
 		btn.text = String(item["symbol"])
 		btn.custom_minimum_size = Vector2(36, 36)
-		btn.disabled = not bool(item["enabled"])
 		var item_id := String(item["id"])
 		btn.pressed.connect(func() -> void: activity_selected.emit(item_id))
 		btn.mouse_entered.connect(_on_mouse_entered)
@@ -56,7 +55,6 @@ func setup(loc: LocalizationService) -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 
-	# Dezenter Ruhezustand (Hover blendet vollstaendig ein)
 	_panel.modulate.a = 0.42
 	set_active_activity(_active_id)
 	refresh_texts()
@@ -85,7 +83,9 @@ func set_active_activity(activity_id: String) -> void:
 	for item in RAIL_ITEMS:
 		var id := String(item["id"])
 		var btn: Button = _buttons[id]
-		UiThemeFactory.style_button(btn, id == _active_id, 6)
+		var is_enabled := bool(item["enabled"])
+		UiThemeFactory.style_button(btn, id == _active_id and is_enabled, 6)
+		btn.modulate = Color(1.0, 1.0, 1.0, 1.0) if is_enabled else Color(0.75, 0.78, 0.92, 0.65)
 
 
 func refresh_texts() -> void:
@@ -93,7 +93,8 @@ func refresh_texts() -> void:
 		var id := String(item["id"])
 		var btn: Button = _buttons[id]
 		var label := _loc.tr_key(String(item["key"]))
-		if not bool(item["enabled"]):
-			btn.tooltip_text = "%s – %s" % [label, _loc.tr_key("ACTIVITY_UNAVAILABLE_HINT")]
+		var spec := ActivityBar.get_activity_spec(id)
+		if not spec.is_empty():
+			btn.tooltip_text = "%s – %s" % [label, _loc.tr_key(String(spec["desc_key"]))]
 		else:
 			btn.tooltip_text = label
