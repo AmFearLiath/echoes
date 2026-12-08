@@ -83,7 +83,11 @@ static func run(t: TestRunner) -> void:
 	eng.tune_manifestation_frequency("manif_resonance_node_001", 1.44)
 	eng.step_ticks(30)
 	t.assert_true(eng.state.has_insight("insight_resonance_boundary"), "Real weakening/dissolution unlocks insight_resonance_boundary")
-	t.assert_eq(eng.state.insights.size(), InsightSystem.get_total_insight_count(), "All 6 P1.1 insights unlocked through genuine simulation events")
+	var all_core_unlocked := true
+	for cid in InsightSystem.CORE_P1_1_INSIGHT_IDS:
+		if not eng.state.has_insight(cid):
+			all_core_unlocked = false
+	t.assert_true(all_core_unlocked, "All 6 core P1.1 insights unlocked through genuine simulation events")
 
 	# 7. Semantische Ereigniskategorien & Rauschfilter
 	t.assert_eq(UniverseInterpreter.classify_event("player_intervention"), "player", "Classifies player_intervention as player")
@@ -157,7 +161,7 @@ static func run(t: TestRunner) -> void:
 		var mig_v2_res := mig_v2_svc.load_universe("univ_v2_p1", defs)
 		t.assert_true(mig_v2_res.ok, "P1 v2 SQLite database migrates cleanly to P1.1 v3")
 		t.assert_eq(int(mig_v2_res.migration.get("migrated_from", -1)), 2, "Migration reports source version 2")
-		t.assert_eq(int(mig_v2_res.migration.get("current_version", 0)), 3, "Migration reaches target version 3")
+		t.assert_eq(int(mig_v2_res.migration.get("current_version", 0)), SchemaMigrations.CURRENT_DB_VERSION, "Migration reaches current schema version")
 		t.assert_eq(mig_v2_res.state.insights.size(), 0, "Migrated v2 save initializes empty insights dictionary cleanly")
 		t.assert_eq(mig_v2_res.state.onboarding_dismissed, false, "Migrated v2 save defaults onboarding_dismissed to false")
 

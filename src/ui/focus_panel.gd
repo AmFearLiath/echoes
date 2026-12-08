@@ -15,6 +15,7 @@ signal frequency_tune_requested(instance_id: String, target_frequency_hz: float)
 signal relationship_target_clicked(target_instance_id: String)
 signal relationships_tab_opened(instance_id: String)
 signal technical_mode_toggled(enabled: bool)
+signal activity_shortcut_requested(activity_id: String, instance_id: String)
 
 var _loc: LocalizationService
 var _engine: SimulationEngine
@@ -325,17 +326,20 @@ func setup(loc: LocalizationService, engine: SimulationEngine) -> void:
 	UiThemeFactory.style_button(_btn_investigate, false, 6)
 	_actions_container.add_child(_btn_investigate)
 
-	for lock_key in [
-		"ACTION_STABILIZE",
-		"ACTION_EXPERIMENT",
-		"ACTION_ADJUST_CONDITIONS",
+	for spec in [
+		{"act": "experiment", "key": "ACTION_EXPERIMENT_NOW", "locked_key": "ACTION_EXPERIMENT"},
+		{"act": "sustain", "key": "ACTION_STABILIZE_NOW", "locked_key": "ACTION_STABILIZE"},
+		{"act": "shape", "key": "ACTION_SHAPE_NOW", "locked_key": "ACTION_ADJUST_CONDITIONS"},
 	]:
+		var act_id := String(spec["act"])
 		var b := Button.new()
-		b.disabled = true
+		b.pressed.connect(func() -> void:
+			if _current_instance_id != "":
+				activity_shortcut_requested.emit(act_id, _current_instance_id)
+		)
 		UiThemeFactory.style_button(b, false, 6)
-		b.modulate = Color(0.80, 0.82, 0.94, 0.65)
 		_actions_container.add_child(b)
-		_locked_action_buttons.append({"button": b, "key": lock_key})
+		_locked_action_buttons.append({"button": b, "act": act_id, "key": String(spec["key"]), "locked_key": String(spec["locked_key"])})
 
 	visible = false
 	refresh_texts()
@@ -697,11 +701,10 @@ func refresh_texts() -> void:
 		var info: Dictionary = _prop_key_labels[prop_id]
 		var lbl: Label = info["label"]
 		lbl.text = "%s  %s" % [String(info["icon"]), _loc.tr_key(String(info["key"]))]
+		lbl.tooltip_text = UniverseInterpreter.get_property_explanation(String(prop_id), _loc)
+		lbl.mouse_filter = Control.MOUSE_FILTER_STOP
 
-	for item in _locked_action_buttons:
-		var b: Button = item["button"]
-		b.text = _loc.tr_key(String(item["key"]))
-		b.tooltip_text = _loc.tr_key("ACT_STATUS_FUTURE")
+	_refresh_context_action_buttons()
 
 	_rel_signature = ""
 	_hist_signature = ""
@@ -742,6 +745,7 @@ func refresh_content() -> void:
 	var is_analyzed := inst.knowledge_status == "KNOWLEDGE_ANALYZED"
 	_btn_investigate.text = "⌕  " + _loc.tr_key("ACTION_INVESTIGATE_DONE" if is_analyzed else "ACTION_INVESTIGATE_NOW")
 	UiThemeFactory.style_button(_btn_investigate, not is_analyzed, 6)
+	_refresh_context_action_buttons()
 
 	_update_properties_in_place(inst)
 	if _active_tab == "relationships":
@@ -765,8 +769,35 @@ func refresh_content() -> void:
 		_insp_details.text = "\n".join(insp_lines)
 
 
+func _refresh_context_action_buttons() -> void:
+	if _engine == null or _loc == null:
+		return
+	var inf_unlocked := ActivityProgressionSystem.is_activity_unlocked(_engine.state, "influence")
+	_btn_influence.disabled = false
+	_btn_influence.modulate = Color(1.0, 1.0, 1.0, 1.0) if inf_unlocked else Color(0.84, 0.86, 0.96, 0.78)
+	_btn_influence.tooltip_text = _loc.tr_key("ACT_HINT_INFLUENCE" if inf_unlocked else "ACT_UNLOCK_INFLUENCE")
+
+	for item in _locked_action_buttons:
+		var act_id := String(item["act"])
+		var b: Button = item["button"]
+		var unlocked := ActivityProgressionSystem.is_activity_unlocked(_engine.state, act_id)
+		b.disabled = not unlocked
+		if unlocked:
+			b.text = _loc.tr_key(String(item["key"]))
+			b.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			var spec := ActivityProgressionSystem.get_spec(act_id)
+			b.tooltip_text = _loc.tr_key(String(spec.get("desc_key", "")))
+		else:
+			b.text = "◇ " + _loc.tr_key(String(item["locked_key"]))
+			b.modulate = Color(0.76, 0.78, 0.92, 0.62)
+			var spec := ActivityProgressionSystem.get_spec(act_id)
+			b.tooltip_text = _loc.tr_key(String(spec.get("unlock_key", "ACT_STATUS_LOCKED")))
+
+
 func _update_properties_in_place(inst: ManifestationInstance) -> void:
 	var paused := _engine.state.is_paused
+	var is_analyzed := inst.knowledge_status == "KNOWLEDGE_ANALYZED"
+	var hidden_until_analyzed := ["stability", "coherence", "energy_potential"]
 	var values := {
 		"frequency_hz": [inst.frequency_hz, _loc.tr_key("UNIT_HZ", [_loc.format_decimal(inst.frequency_hz, 3)]), inst.delta_frequency_hz, 0.0005],
 		"resonance": [inst.resonance, _loc.format_decimal(inst.resonance, 3), inst.delta_resonance, 0.0005],
@@ -783,24 +814,29 @@ func _update_properties_in_place(inst: ManifestationInstance) -> void:
 		var eps := float(entry[3])
 
 		var interp := UniverseInterpreter.interpret_property(prop_id, raw_val, _loc)
+		var veiled := (not is_analyzed) and (not _technical_mode) and hidden_until_analyzed.has(prop_id)
 		var lbl_interp: Label = _prop_interp_labels[prop_id]
-		lbl_interp.text = String(interp.get("label", ""))
-		var tone := String(interp.get("tone", "calm"))
-		if tone == "peak":
-			lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
-		elif tone == "warn":
-			lbl_interp.add_theme_color_override("font_color", Color(1.0, 0.56, 0.74))
-		elif tone == "good":
-			lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
+		if veiled:
+			lbl_interp.text = "◇ " + _loc.tr_key("PROP_UNEXAMINED")
+			lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_MUTED)
 		else:
-			lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
+			lbl_interp.text = String(interp.get("label", ""))
+			var tone := String(interp.get("tone", "calm"))
+			if tone == "peak":
+				lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_CYAN)
+			elif tone == "warn":
+				lbl_interp.add_theme_color_override("font_color", Color(1.0, 0.56, 0.74))
+			elif tone == "good":
+				lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_PRIMARY)
+			else:
+				lbl_interp.add_theme_color_override("font_color", UiThemeFactory.TEXT_SECONDARY)
 
 		var lbl_v: Label = _prop_val_labels[prop_id]
 		lbl_v.text = formatted_val
 		lbl_v.visible = _technical_mode
 
 		var bar: ProgressBar = _prop_bars[prop_id]
-		bar.value = float(interp.get("ratio", 0.5)) * 100.0
+		bar.value = 0.0 if veiled else (float(interp.get("ratio", 0.5)) * 100.0)
 
 		var lbl_t: Label = _prop_trend_labels[prop_id]
 		if paused or absf(delta_val) < eps:

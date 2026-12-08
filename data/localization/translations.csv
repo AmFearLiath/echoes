@@ -242,14 +242,256 @@ ACT_HINT_OBSERVE,"Klicke eine Manifestation an oder bewege die Kamera frei mit r
 ACT_DESC_INVESTIGATE,"Einzelne Manifestationen, ihre Eigenschaften, Resonanzbeziehungen und ihren Verlauf tiefgehend verstehen.","Closely examine manifestations, their qualities, resonance links, and evolving history."
 ACT_HINT_INVESTIGATE,"Wähle eine Manifestation aus, um im Fokus-Panel Eigenschaften, Beziehungen und Verlauf zu erforschen.","Select a manifestation to explore its qualities, relationships, and history in the Focus Panel."
 ACT_DESC_EXPERIMENT,"Gezielte Versuche durchführen, Hypothesen prüfen und unbekannte Wechselwirkungen im Universum entdecken.","Run deliberate trials, test hypotheses, and uncover unknown interactions across the universe."
-ACT_HINT_EXPERIMENT,"Dieser Bereich eröffnet sich in einer späteren Phase, sobald vergleichende Experimente verfügbar sind.","This domain opens in a later phase once comparative cosmic experiments become available."
+ACT_HINT_EXPERIMENT,"Wird freigeschaltet, sobald du eine Manifestation untersucht und eine Resonanzverbindung erkannt hast.","Unlocks once you have investigated a manifestation and recognized a resonance connection."
 ACT_DESC_INFLUENCE,"Bedingungen gezielt verändern – etwa die Grundschwingung einer Manifestation – und die eigenständige Reaktion beobachten.","Deliberately alter conditions – such as a manifestation's oscillation – and watch the autonomous response."
 ACT_HINT_INFLUENCE,"Wähle eine Manifestation aus und passe im Fokus-Panel ihre Frequenz harmonisch oder dissonant an.","Select a manifestation and tune its frequency toward harmony or dissonance in the Focus Panel."
-ACT_DESC_SHAPE,"Neue Strukturen formen, Phänomene gezielt anordnen und Bedingungen für emergente Formen schaffen.","Shape new structures, arrange phenomena, and establish conditions where emergent forms arise."
-ACT_HINT_SHAPE,"Dieser Bereich gehört zum schöpferischen Wachstum von ECHOES und wird in späteren Phasen freigeschaltet.","This domain belongs to ECHOES' creative expansion and unlocks in later phases."
-ACT_DESC_SUSTAIN,"Empfindliche Gleichgewichte bewahren, Energieflüsse stabilisieren und bestehende Systeme schützen.","Preserve delicate balances, stabilize energy flows, and sustain evolving cosmic systems."
-ACT_HINT_SUSTAIN,"Sobald komplexere Systeme entstehen, ermöglicht dieser Bereich deren langfristige Bewahrung.","Once more complex systems emerge, this domain will allow you to sustain them over time."
-ACT_DESC_EXPAND,"Das Universum über seine bisherigen Grenzen hinaus erweitern und neue Maßstäbe der Schöpfung erschließen.","Expand the universe beyond its current horizon and unlock new scales of creation."
-ACT_HINT_EXPAND,"Dieser Bereich öffnet sich später, wenn dein Universum über das erste Mikrosystem hinauswächst.","This domain opens later as your universe grows beyond its initial microsystem."
+ACT_DESC_SHAPE,"Resonanzstrukturen harmonisch ausrichten und neue Manifestationen aus realem Energieüberschuss kondensieren.","Harmonically align resonance structures and condense new manifestations from real excess energy."
+ACT_HINT_SHAPE,"Wird freigeschaltet, sobald du eine Resonanz durch Eingriff oder ein Experiment gezielt gestärkt hast.","Unlocks once you have strengthened a resonance via tuning or completed a controlled experiment."
+ACT_DESC_SUSTAIN,"Gefährdete Manifestationen und schwächelnde Verbindungen erkennen und durch harmonische Dämpfung bewahren.","Recognize endangered manifestations and weakening links, preserving them through harmonic stabilization."
+ACT_HINT_SUSTAIN,"Wird freigeschaltet, sobald du eine Resonanzgrenze, Instabilität oder drei Erkenntnisse erreicht hast.","Unlocks once you observe a resonance boundary, instability, or gain three insights."
+ACT_DESC_EXPAND,"Äußere Sektoren des Universums erschließen und bisher verborgene Phänomenfamilien entdecken.","Explore outer sectors of the universe and discover previously unseen phenomenon families."
+ACT_HINT_EXPAND,"Wird freigeschaltet nach vier Erkenntnissen oder deiner ersten bewussten Gestaltung bzw. Stabilisierung.","Unlocks after four insights or your first deliberate shaping or stabilization."
 UTIL_AUDIO_ON,Kosmische Klanglandschaft: Ein,Cosmic Soundscape: On
 UTIL_AUDIO_OFF,Kosmische Klanglandschaft: Aus,Cosmic Soundscape: Off
+UTIL_SAVES,Spielstände,Save Slots
+UTIL_SETTINGS,Einstellungen,Settings
+UTIL_JOURNAL,Erkenntnisse & Reise,Insights & Journey
+ACT_STATUS_LOCKED,Freischaltbar durch Erkenntnis,Unlockable through insight
+ACT_UNLOCK_START,Von Beginn an verfügbar,Available from the start
+ACT_UNLOCK_INFLUENCE,Freischaltung: Erste Manifestation untersuchen,Unlock: Investigate your first manifestation
+ACT_UNLOCK_EXPERIMENT,Freischaltung: Erste Manifestation untersuchen & Resonanzbeziehung erkennen,Unlock: Investigate a manifestation & inspect a resonance link
+ACT_UNLOCK_SHAPE,Freischaltung: Resonanz gezielt verstärken oder Experiment abschließen,Unlock: Amplify a resonance or complete an experiment
+ACT_UNLOCK_SUSTAIN,Freischaltung: Resonanzgrenze erleben oder instabile Struktur beobachten,Unlock: Observe a resonance boundary or unstable structure
+ACT_UNLOCK_EXPAND,Freischaltung: 4 Erkenntnisse gewinnen oder eine Struktur gestalten/stabilisieren,Unlock: Gain 4 insights or shape/stabilize a structure
+TOAST_ACTIVITY_UNLOCKED,✦ Neuer Bereich erschlossen: %s,✦ New Activity Unlocked: %s
+MANIF_CAT_MATTER_FORMATION,Materie-Formation,Matter Formation
+MANIF_CAT_STELLAR_PHENOMENON,Stellares Phänomen,Stellar Phenomenon
+MANIF_CAT_UNKNOWN_ANOMALY,Unbekannte Anomalie,Unknown Anomaly
+MANIF_MATTER_NUCLEUS_NAME,Mineralischer Akkretionskern,Mineral Accretion Nucleus
+MANIF_MATTER_NUCLEUS_DESC,"Eine dichte, träge schwingende Materie-Formation, die kosmische Energie bindet und als ruhiger Anker wirkt.","A dense, slow-oscillating matter formation that binds cosmic energy and acts as a steady anchor."
+MANIF_STELLAR_EMBER_NAME,Stellare Korona-Glut,Stellar Corona Ember
+MANIF_STELLAR_EMBER_DESC,"Ein strahlendes solares Plasmaphänomen mit hohem Energiepotenzial und weit ausladender Korona.","A radiant solar plasma phenomenon with high energy potential and a sweeping corona."
+MANIF_VOID_ANOMALY_NAME,Gravitations-Anomalie,Gravitational Anomaly
+MANIF_VOID_ANOMALY_DESC,"Eine unruhige, geheimnisvolle Verwerfung, deren instabile Phase umliegende Resonanzen herausfordert.","A restless, enigmatic distortion whose unstable phase challenges surrounding resonances."
+PROP_UNEXAMINED,Noch nicht untersucht,Not yet investigated
+PROP_EXPLAIN_FREQUENCY,"Bestimmt den Rhythmus der Schwingung. Ähnliche Frequenzen erzeugen Gleichklang.","Determines the oscillation rhythm. Similar frequencies produce resonance harmony."
+PROP_EXPLAIN_RESONANCE,"Zeigt, wie stark diese Manifestation mit sich selbst und ihrer Umgebung mitschwingt.","Shows how strongly this manifestation resonates within itself and with neighbors."
+PROP_EXPLAIN_STABILITY,"Misst die innere Beständigkeit. Sinkende Stabilität führt zu unruhigen Schwankungen.","Measures inner steadiness. Falling stability leads to restless fluctuations."
+PROP_EXPLAIN_INTENSITY,"Beschreibt die wahrnehmbare Ausstrahlung und Dynamik des Energiefelds.","Describes the perceptible radiance and dynamism of the energy field."
+PROP_EXPLAIN_COHERENCE,"Drückt aus, wie geordnet und phasenklar die innere Struktur schwingt.","Expresses how ordered and phase-aligned the internal structure oscillates."
+PROP_EXPLAIN_ENERGY,"Gebundener Energiebestand. Energie fließt stets vom höheren zum niedrigeren Potenzial.","Bound energy reserve. Energy always flows from higher to lower potential."
+INSIGHT_CAT_MANIFESTATIONS,Manifestationen,Manifestations
+INSIGHT_CAT_RESONANCE,Resonanz,Resonance
+INSIGHT_CAT_ENERGY,Energie,Energy
+INSIGHT_CAT_RELATIONSHIPS,Beziehungen,Relationships
+INSIGHT_CAT_TRANSFORMATIONS,Transformationen,Transformations
+INSIGHT_CAT_AUTONOMOUS,Autonome Prozesse,Autonomous Processes
+INSIGHT_CAT_STRUCTURES,Kosmische Strukturen,Cosmic Structures
+INSIGHT_STAGE_UNKNOWN,Unbekannt,Unknown
+INSIGHT_STAGE_OBSERVED,Beobachtet,Observed
+INSIGHT_STAGE_INVESTIGATED,Untersucht,Investigated
+INSIGHT_STAGE_UNDERSTOOD,Verstanden,Understood
+INSIGHT_STAGE_CONFIRMED,Experimentell bestätigt,Experimentally Confirmed
+INSIGHT_FIRST_OBS_UNLOCKS,Erschließt vertiefte Eigenschaften & Beeinflussen,Unlocks deeper properties & Influence
+INSIGHT_FIRST_RES_UNLOCKS,Erschließt zusammen mit Untersuchung den Bereich Experimentieren,Together with investigation unlocks Experiment
+INSIGHT_ENERGY_FLOW_UNLOCKS,Macht gerichtete Energieflüsse gezielt nutzbar,Makes directed energy flows intelligible
+INSIGHT_FIRST_INT_UNLOCKS,Zeigt unmittelbare kausale Rückwirkung von Impulsen,Demonstrates direct causal feedback of impulses
+INSIGHT_HARMONIC_AMP_UNLOCKS,Erschließt den Aktivitätsbereich Gestalten,Unlocks the Shape activity domain
+INSIGHT_RES_BOUNDARY_UNLOCKS,Erschließt den Aktivitätsbereich Erhalten,Unlocks the Sustain activity domain
+INSIGHT_AUTONOMOUS_TITLE,Eigenleben des Kosmos,Autonomous Rhythm
+INSIGHT_AUTONOMOUS_DESC,"Manifestationen wechseln eigenständig zwischen Zuständen – das Universum lebt und entwickelt sich auch ohne dein Zutun.","Manifestations shift between states on their own – the universe lives and evolves without your intervention."
+INSIGHT_AUTONOMOUS_TRIGGER,Beobachtung eines autonomen Zustandsübergangs,Observing an autonomous state transition
+INSIGHT_AUTONOMOUS_UNLOCKS,Vertieft das Verständnis autonomer Dynamik,Deepens understanding of autonomous dynamics
+INSIGHT_EXPERIMENT_TITLE,Bestätigte Wechselwirkung,Verified Interaction
+INSIGHT_EXPERIMENT_DESC,"Durch kontrollierte Vorher-/Nachher-Versuche lassen sich kosmische Zusammenhänge gezielt prüfen und bestätigen.","Controlled before-and-after trials allow cosmic relationships to be tested and confirmed."
+INSIGHT_EXPERIMENT_TRIGGER,Abschluss eines kontrollierten Experiments,Completing a controlled experiment
+INSIGHT_EXPERIMENT_UNLOCKS,Erschließt Gestalten und bestätigt Resonanzgesetze,Unlocks Shape and confirms resonance principles
+INSIGHT_SHAPING_TITLE,Bewusste Resonanzformung,Deliberate Resonance Shaping
+INSIGHT_SHAPING_DESC,"Aus harmonischer Ausrichtung und gebundener Energie entstehen neue, tragfähige Strukturen – ohne Energie aus dem Nichts.","Harmonic alignment and conserved energy allow enduring new structures to form – without creating energy from nothing."
+INSIGHT_SHAPING_TRIGGER,Gestaltung oder Kondensation einer Resonanzstruktur,Shaping or condensing a resonance structure
+INSIGHT_SHAPING_UNLOCKS,Erschließt den Horizont für Erweitern,Opens the horizon for Expand
+INSIGHT_PRESERVATION_TITLE,Bewahrte Balance,Preserved Balance
+INSIGHT_PRESERVATION_DESC,"Schwankende Strukturen lassen sich durch harmonische Dämpfung beruhigen, ohne ihre Eigenständigkeit zu zerstören.","Fluctuating structures can be calmed through harmonic damping without erasing their autonomy."
+INSIGHT_PRESERVATION_TRIGGER,Stabilisierung einer schwankenden Manifestation,Stabilizing a fluctuating manifestation
+INSIGHT_PRESERVATION_UNLOCKS,Stärkt langfristige Stabilität komplexer Systeme,Strengthens long-term stability of complex systems
+INSIGHT_EXPANSION_TITLE,Weiter Horizont,Expanding Horizon
+INSIGHT_EXPANSION_DESC,"Jenseits des ersten Mikrosystems existieren weitere Phänomenfamilien mit eigener Form, Dynamik und Energie.","Beyond the initial microsystem lie further phenomenon families with distinct forms, dynamics, and energy."
+INSIGHT_EXPANSION_TRIGGER,Erschließung eines neuen kosmischen Sektors,Exploring a new cosmic sector
+INSIGHT_EXPANSION_UNLOCKS,Eröffnet neue Wechselwirkungen zwischen Phänomenfamilien,Opens new interactions across phenomenon families
+INSIGHT_NETWORK_TITLE,Kosmische Vernetzung,Emergent Network
+INSIGHT_NETWORK_DESC,"Mehrere Manifestationen verbinden sich zu einem rückgekoppelten Netzwerk aus Resonanz und gerichteten Energieflüssen.","Multiple manifestations weave into a coupled network of resonance and directed energy flows."
+INSIGHT_NETWORK_TRIGGER,Gleichzeitiges Bestehen von 3+ Phänomenen und 2+ Bindungen,Simultaneous presence of 3+ phenomena and 2+ links
+INSIGHT_NETWORK_UNLOCKS,Grundlage für langfristige Evolution des Universums,Foundation for long-term universe evolution
+JOURNEY_PHASE_1_TITLE,Phase I – Wahrnehmung,Phase I – Perception
+JOURNEY_PHASE_1_DESC,"Du trittst als stiller Beobachter in ein junges Universum ein und nimmst erste Manifestationen wahr.","You enter a young universe as a quiet observer, perceiving its first manifestations."
+JOURNEY_PHASE_1_NEXT,Nächster Schritt: Wähle eine Manifestation aus und untersuche ihr Wesen.,Next step: Select a manifestation and investigate its nature.
+JOURNEY_PHASE_2_TITLE,Phase II – Verständnis,Phase II – Understanding
+JOURNEY_PHASE_2_DESC,"Du beginnst, innere Eigenschaften, Schwingungen und erste Resonanzbrücken zu durchdringen.","You begin to grasp inner qualities, oscillations, and early resonance bridges."
+JOURNEY_PHASE_2_NEXT,Nächster Schritt: Erkunde eine Verbindung und prüfe sie in einem Experiment.,Next step: Inspect a resonance link and test it in an experiment.
+JOURNEY_PHASE_3_TITLE,Phase III – Wechselwirkung,Phase III – Interaction
+JOURNEY_PHASE_3_DESC,"Du setzt gezielte Impulse und überprüfst Hypothesen an der realen Reaktion des Universums.","You send deliberate impulses and test hypotheses against the universe's real response."
+JOURNEY_PHASE_3_NEXT,Nächster Schritt: Stärke eine Resonanz gezielt oder schließe ein Experiment ab.,Next step: Strengthen a resonance or complete a controlled experiment.
+JOURNEY_PHASE_4_TITLE,Phase IV – Gestaltung,Phase IV – Shaping
+JOURNEY_PHASE_4_DESC,"Du richtest Kopplungen bewusst aus und kondensierst neue Resonanzstrukturen aus realer Energie.","You deliberately align couplings and condense new structures from real energy."
+JOURNEY_PHASE_4_NEXT,Nächster Schritt: Beobachte Grenzen der Resonanz und bewahre empfindliche Strukturen.,Next step: Observe resonance boundaries and sustain delicate structures.
+JOURNEY_PHASE_5_TITLE,Phase V – Verantwortung,Phase V – Responsibility
+JOURNEY_PHASE_5_DESC,"Du erkennst langfristige Folgen deiner Eingriffe und schützt schwankende Strukturen vor dem Zerfall.","You recognize long-term consequences of interventions and protect fluctuating structures."
+JOURNEY_PHASE_5_NEXT,Nächster Schritt: Erschließe äußere kosmische Sektoren über ‚Erweitern‘.,Next step: Explore outer cosmic sectors via 'Expand'.
+JOURNEY_PHASE_6_TITLE,Phase VI – Erweiterung,Phase VI – Expansion
+JOURNEY_PHASE_6_DESC,"Dein Universum wächst über seinen Ursprung hinaus und entfaltet vernetzte Phänomenfamilien.","Your universe grows beyond its origin, unfolding interconnected phenomenon families."
+JOURNEY_PHASE_6_NEXT,Offene Sandbox: Erforsche neue Wechselwirkungen und verfolge die autonome Chronik.,Open sandbox: Explore new interactions and follow the autonomous chronicle.
+INTRO_BEAT_1_TITLE,THE SILENCE,THE SILENCE
+INTRO_BEAT_1_BODY,"Stille. Ein weiter kosmischer Raum – dann eine erste, ungeplante Regung.","Stillness. An open cosmic expanse – then a first, unbidden stirring."
+INTRO_BEAT_2_TITLE,Erste Manifestation,First Manifestation
+INTRO_BEAT_2_BODY,"Aus dem Gleichgewicht erhebt sich eine schwingende Resonanzstruktur – eigenständig und lebendig.","From stillness rises an oscillating resonance structure – autonomous and alive."
+INTRO_BEAT_3_TITLE,Erstes Echo & Gleichklang,First Echo & Resonance
+INTRO_BEAT_3_BODY,"Eine zweite Erscheinung antwortet über den Raum hinweg. Deine Beobachtung beginnt.","A second presence answers across space. Your observation begins."
+INTRO_SKIP,Einführung überspringen,Skip Introduction
+CTX_HINT_INVESTIGATE_TITLE,Unbekannte Tiefe,Unexplored Depth
+CTX_HINT_INVESTIGATE_BODY,"Einige innere Eigenschaften sind noch verborgen. Klicke im Fokus-Panel auf ‚Manifestation untersuchen‘.","Some inner qualities are still hidden. Click 'Investigate Manifestation' in the Focus Panel."
+CTX_HINT_STABILIZE_TITLE,Unruhige Struktur erkannt,Restless Structure Detected
+CTX_HINT_STABILIZE_BODY,"Diese Manifestation schwankt spürbar. Im Bereich ‚Erhalten‘ kannst du sie harmonisch beruhigen.","This manifestation is fluctuating. You can harmonically calm it in the 'Sustain' activity."
+CTX_HINT_UNSTABLE_TITLE,Struktur unter Spannung,Structure Under Strain
+CTX_HINT_UNSTABLE_BODY,"Mindestens eine Manifestation zeigt erhöhte Instabilität. Öffne ‚Erhalten‘, um sie zu prüfen.","At least one manifestation shows heightened instability. Open 'Sustain' to inspect it."
+CTX_HINT_EXPERIMENT_TITLE,Experimentieren verfügbar,Experiment Unlocked
+CTX_HINT_EXPERIMENT_BODY,"Du verstehst erste Zusammenhänge. Öffne ‚Experimentieren‘, um eine Hypothese gezielt zu testen.","You understand initial interactions. Open 'Experiment' to run a controlled hypothesis trial."
+CTX_HINT_EXPAND_TITLE,Neuer Horizont erreichbar,New Horizon Reachable
+CTX_HINT_EXPAND_BODY,"Öffne ‚Erweitern‘, um äußere Sektoren zu sondieren und neue Phänomenfamilien zu entdecken.","Open 'Expand' to probe outer sectors and discover new phenomenon families."
+JOURNAL_TAB_INSIGHTS,Erkenntnisse,Insights
+JOURNAL_TAB_QUESTIONS,Forschungsfragen,Research Questions
+JOURNAL_TAB_JOURNEY,Spielerreise,Player Journey
+RQ_SECTION_SUBTITLE,"Optionale offene Fragen aus dem aktuellen Zustand deines Universums – kein Zwang, reine Orientierung.","Optional open questions arising from your universe's live state – never mandatory, pure guidance."
+RQ_STATUS_ACTIVE,Offene Frage,Open Question
+RQ_STATUS_ANSWERED,Beantwortet,Answered
+RQ_HORIZON_SHORT,Kurzfristig,Short-Term
+RQ_HORIZON_MEDIUM,Mittelfristig,Mid-Term
+RQ_HORIZON_CHALLENGE,Herausforderung,Challenge
+RQ_HORIZON_REACTIVE,Situativ,Situational
+RQ_HORIZON_LONG,Langfristig,Long-Term
+RQ_FIRST_PHEN_TITLE,Was verbirgt sich in der ersten Manifestation?,What lies within the first manifestation?
+RQ_FIRST_PHEN_DESC,"Wähle eine Manifestation aus und untersuche sie, um verborgene innere Eigenschaften aufzudecken.","Select a manifestation and investigate it to unveil hidden inner properties."
+RQ_FIRST_PHEN_HINT,Führt zu vertiefter Einsicht und öffnet Beeinflussen.,Leads to deeper insight and unlocks Influence.
+RQ_RES_BRIDGE_TITLE,Warum beeinflussen sich beide Manifestationen?,Why do both manifestations influence each other?
+RQ_RES_BRIDGE_DESC,"Betrachte im Fokus-Panel den Reiter ‚Beziehungen‘ und verfolge Resonanz und Energiefluss.","Open the 'Relationships' tab in the Focus Panel and trace resonance and energy flow."
+RQ_RES_BRIDGE_HINT,Erschließt kontrollierte Experimente.,Unlocks controlled experiments.
+RQ_EXPERIMENT_TITLE,Lässt sich Gleichklang im Experiment bestätigen?,Can harmony be confirmed in an experiment?
+RQ_EXPERIMENT_DESC,"Öffne ‚Experimentieren‘, wähle eine Hypothese und vergleiche Vorher- und Nachher-Zustand.","Open 'Experiment', select a hypothesis, and compare real before-and-after measurements."
+RQ_EXPERIMENT_HINT,Bestätigt Resonanzgesetze und erschließt Gestalten.,Confirms resonance laws and unlocks Shape.
+RQ_BOUNDARY_TITLE,Wann bricht eine Resonanzverbindung ab?,When does a resonance connection break?
+RQ_BOUNDARY_DESC,"Teste eine starke Frequenzabweichung und beobachte, wie sich die Bindung abschwächt oder löst.","Test a strong frequency mismatch and observe how the link weakens or dissolves."
+RQ_BOUNDARY_HINT,Erschließt den Bereich Erhalten.,Unlocks the Sustain domain.
+RQ_PRESERVE_TITLE,Wie beruhigt man eine schwankende Struktur?,How can a fluctuating structure be calmed?
+RQ_PRESERVE_DESC,"Nutze ‚Erhalten‘, um eine unruhige Manifestation harmonisch zu stabilisieren.","Use 'Sustain' to harmonically stabilize an unsettled manifestation."
+RQ_PRESERVE_HINT,Bewahrt empfindliche Strukturen und Bindungen.,Preserves fragile structures and couplings.
+RQ_EXPAND_TITLE,Was liegt jenseits des ersten Sektors?,What lies beyond the initial sector?
+RQ_EXPAND_DESC,"Nutze ‚Erweitern‘, um einen äußeren kosmischen Sektor und eine neue Phänomenfamilie zu entdecken.","Use 'Expand' to explore an outer cosmic sector and discover a new phenomenon family."
+RQ_EXPAND_HINT,Eröffnet neue Manifestationstypen im Universum.,Introduces new manifestation families into the universe.
+RQ_NETWORK_TITLE,Kann ein Resonanznetzwerk aus 3+ Phänomenen entstehen?,Can a resonance network of 3+ phenomena form?
+RQ_NETWORK_DESC,"Bringe mindestens drei Manifestationen und zwei aktive Resonanzbindungen gleichzeitig hervor.","Establish at least three manifestations and two active resonance links simultaneously."
+RQ_NETWORK_HINT,Begründet ein vernetztes, lebendiges Mikrosystem.,Establishes an interconnected, living microsystem.
+WS_OBSERVE_TITLE,Beobachtungs-Radar,Observation Radar
+WS_OBSERVE_SUBTITLE,"Autonome Dynamik des Universums – markiere interessante Manifestationen oder springe direkt hin.","Autonomous universe dynamics – bookmark interesting manifestations or focus straight on them."
+WS_OBSERVE_AUTONOMOUS_HDR,Aktuelle autonome Vorgänge,Recent Autonomous Developments
+WS_OBSERVE_EMPTY_AUTO,Das Universum schwingt derzeit ruhig im Gleichgewicht.,The universe is currently oscillating calmly in balance.
+WS_MARK_TOGGLE,Markieren,Bookmark
+WS_UNMARK_TOGGLE,Markiert,Bookmarked
+WS_JUMP_FOCUS,Fokussieren,Focus
+WS_EXPERIMENT_TITLE,Kontrolliertes Experiment,Controlled Experiment
+WS_EXPERIMENT_SUBTITLE,"Wähle Subjekt, Partner und Hypothese. Der Versuch nutzt die echte Simulation und vergleicht Vorher & Nachher.","Choose subject, partner, and hypothesis. The trial runs on the live simulation and compares Before & After."
+WS_EXP_SUBJECT,Subjekt:,Subject:
+WS_EXP_PARTNER,Vergleichspartner:,Comparison Partner:
+WS_EXP_HYPOTHESIS,Hypothese:,Hypothesis:
+WS_EXP_TARGET_FREQ,Testfrequenz:,Test Frequency:
+WS_EXP_RUN,△ Experiment starten,△ Run Experiment
+WS_EXP_LOG_HDR,Versuchsprotokoll (Vorher → Nachher),Experiment Log (Before → After)
+WS_EXP_EMPTY,Noch keine Experimente durchgeführt.,No experiments recorded yet.
+EXP_HYP_STRENGTHEN_TITLE,Gleichklang verstärken,Strengthen Harmony
+EXP_HYP_STRENGTHEN_DESC,"Frequenz-Annäherung an den Partner erhöht Harmonie und Bindungsstärke.","Moving frequency closer to the partner raises harmony and link strength."
+EXP_HYP_BOUNDARY_TITLE,Resonanzgrenze prüfen,Test Resonance Boundary
+EXP_HYP_BOUNDARY_DESC,"Starke Frequenzabweichung schwächt die Bindung oder löst sie auf.","Strong frequency divergence weakens or dissolves the link."
+EXP_HYP_FLOW_TITLE,Energiefluss anregen,Stimulate Energy Flow
+EXP_HYP_FLOW_DESC,"Höhere Harmonie erhöht die Übertragungsrate zwischen Potenzialunterschieden.","Higher harmony increases transfer rate across potential differences."
+EXP_OUTCOME_RUNNING,Läuft (Auswertung)...,Running (evaluating)...
+EXP_OUTCOME_CONFIRMED,Bestätigt,Confirmed
+EXP_OUTCOME_REFUTED,Widerlegt,Refuted
+EXP_OUTCOME_SURPRISING,Überraschend,Surprising
+TOAST_EXPERIMENT_STARTED,△ Experiment gestartet – beobachte die Reaktion im Raum...,△ Experiment started – watch the universe respond...
+TOAST_EXPERIMENT_DONE,△ Experiment ausgewertet: %s,△ Experiment evaluated: %s
+WS_SHAPE_TITLE,Kosmische Gestaltung,Cosmic Shaping
+WS_SHAPE_SUBTITLE,"Forme harmonische Bedingungen oder kondensiere eine neue Struktur aus realem Energieüberschuss (Nullsummen-Erhaltung).","Shape harmonic conditions or condense a new structure from real excess energy (zero-sum conservation)."
+WS_SHAPE_ALIGN_BTN,❖ Harmonische Kopplung ausrichten,❖ Align Harmonic Coupling
+WS_SHAPE_CONDENSE_BTN,❖ Struktur aus Energieüberschuss kondensieren,❖ Condense Structure from Excess Energy
+WS_SHAPE_CONDENSE_HINT,"Benötigt ≥ 76 Energiepotenzial am Spender (überträgt exakt 36 Einheiten ohne Energie aus dem Nichts).","Requires ≥ 76 energy potential on donor (transfers exactly 36 units without creating energy)."
+TOAST_SHAPED_ALIGN,❖ Resonanzausrichtung eingeleitet – beobachte die Kopplung.,❖ Resonance alignment initiated – observe the coupling.
+TOAST_SHAPED_CONDENSE,❖ Neue Manifestation aus gebundener Energie kondensiert.,❖ New manifestation condensed from conserved energy.
+WS_SUSTAIN_TITLE,Struktur-Bewahrung,Structural Preservation
+WS_SUSTAIN_SUBTITLE,"Überwache gefährdete Manifestationen und schwächelnde Bindungen; harmonische Dämpfung beruhigt ohne Energie zu erzeugen.","Monitor endangered manifestations and weakening links; harmonic damping calms without creating energy."
+WS_SUSTAIN_BTN,⛨ Harmonisch stabilisieren,⛨ Harmonically Stabilize
+WS_SUSTAIN_HEALTHY,Alle Manifestationen schwingen derzeit innerhalb stabiler Grenzen.,All manifestations are currently oscillating within stable bounds.
+TOAST_STABILIZED,⛨ Harmonische Dämpfung angewendet – Stabilität beruhigt sich.,⛨ Harmonic damping applied – stability is settling.
+WS_EXPAND_TITLE,Kosmische Erweiterung,Cosmic Expansion
+WS_EXPAND_SUBTITLE,"Sondiere äußere Regionen des Universums, um autonom entstandene Phänomenfamilien zu entdecken.","Probe outer regions of the universe to discover autonomously formed phenomenon families."
+WS_EXPAND_PROGRESS,Erschlossene äußere Sektoren: %d / %d,Explored outer sectors: %d / %d
+WS_EXPAND_BTN,⛶ Nächsten Sektor sondieren,⛶ Probe Next Sector
+WS_EXPAND_DONE,Alle derzeit erreichbaren äußeren Sektoren wurden entdeckt.,All currently reachable outer sectors have been discovered.
+TOAST_SECTOR_EXPANDED,⛶ Neuer Sektor entdeckt: %s,⛶ New sector discovered: %s
+CHRON_FILTER_ALL,Alle,All
+CHRON_FILTER_AUTO,Autonom,Autonomous
+CHRON_FILTER_PLAYER,Spieler,Player
+CHRON_FILTER_RES,Resonanz,Resonance
+CHRON_FILTER_ENERGY,Energie,Energy
+CHRON_FILTER_INSIGHT,Erkenntnis,Insight
+CHRON_FILTER_MARKED,★ Markiert,★ Marked
+CHRON_BADGE_AUTO,[Autonom],[Autonomous]
+CHRON_BADGE_PLAYER,[Spieler],[Player]
+CHRON_BADGE_INSIGHT,[Erkenntnis],[Insight]
+CHRON_CAUSAL_LINK,↳ Folge von %s,↳ Triggered by %s
+CHRON_JUMP_HINT,Klicken zum Fokussieren im Universum,Click to focus in the universe
+SEM_HIST_SHAPED_ALIGN,Du hast %s harmonisch auf %s ausgerichtet.,You harmonically aligned %s with %s.
+SEM_HIST_CONDENSED,%s kondensierte aus gebundener Energie von %s.,%s condensed from conserved energy of %s.
+SEM_HIST_STABILIZED,Du hast %s harmonisch stabilisiert.,You harmonically stabilized %s.
+SEM_HIST_SECTOR_DISCOVERED,Im äußeren Sektor wurde %s entdeckt.,Discovered %s in an outer sector.
+SEM_HIST_EXPERIMENT,Experiment an %s ausgewertet: %s.,Experiment on %s evaluated: %s.
+SEM_HIST_ACTIVITY_UNLOCKED,Neuer Aktivitätsbereich erschlossen: %s.,New activity domain unlocked: %s.
+HIST_EXPERIMENT_COMPLETED,Kontrolliertes Experiment ausgewertet.,Controlled experiment evaluated.
+HIST_PLAYER_SHAPING_ALIGN,Harmonische Ausrichtung angewendet.,Harmonic alignment applied.
+HIST_MANIFESTATION_CONDENSED,Neue Manifestation aus Energieüberschuss kondensiert.,New manifestation condensed from excess energy.
+HIST_PLAYER_STABILIZED,Manifestation harmonisch stabilisiert.,Manifestation harmonically stabilized.
+HIST_SECTOR_DISCOVERED,Neuer kosmischer Sektor entdeckt.,New cosmic sector discovered.
+HIST_ACTIVITY_UNLOCKED,Neuer Aktivitätsbereich freigeschaltet.,New activity domain unlocked.
+SAVES_TITLE,Spielstände & Universen,Save Slots & Universes
+SAVES_SUBTITLE,"Speichere den aktuellen Verlauf, lade frühere Universen oder starte eine neue Entstehungsgeschichte.","Save your current timeline, load previous universes, or begin a new genesis."
+SAVES_BTN_QUICK_SAVE,◈ Aktuellen Stand speichern,◈ Save Current Universe
+SAVES_BTN_NEW_SLOT,✦ Als neuen Spielstand sichern,✦ Save as New Slot
+SAVES_BTN_NEW_UNIVERSE,⟳ Neues Universum starten,⟳ Start New Universe
+SAVES_BTN_LOAD,Laden,Load
+SAVES_BTN_DELETE,Löschen,Delete
+SAVES_EMPTY,Noch keine gespeicherten Spielstände vorhanden.,No saved universes yet.
+SAVES_SLOT_META,"Sim-Zeit: %s s · Phänomene: %d · Erkenntnisse: %d · Bindungen: %d","Sim Time: %s s · Phenomena: %d · Insights: %d · Links: %d"
+SAVES_DELETED,Spielstand gelöscht.,Save slot deleted.
+SAVES_NEW_STARTED,Neues Universum erschaffen.,New universe initialized.
+SETTINGS_TITLE,Einstellungen,Settings
+SETTINGS_SEC_AUDIO,Audio & Klanglandschaft,Audio & Soundscape
+SETTINGS_AUDIO_ENABLE,Klanglandschaft aktiviert,Soundscape enabled
+SETTINGS_MASTER_VOL,Gesamtlautstärke,Master Volume
+SETTINGS_MUSIC_VOL,Kosmischer Klangteppich,Cosmic Drone Volume
+SETTINGS_SFX_VOL,Ereignis- & Resonanzklänge,Event & Resonance Cues
+SETTINGS_SEC_GRAPHICS,Grafik & Effekte,Graphics & Visuals
+SETTINGS_QUALITY,Qualitätsstufe (LOD),Quality Preset (LOD)
+SETTINGS_QUALITY_HIGH,Hoch (Auto-LOD),High (Auto-LOD)
+SETTINGS_QUALITY_MEDIUM,Mittel,Medium
+SETTINGS_QUALITY_LOW,Niedrig (Hohe FPS),Low (High FPS)
+SETTINGS_PARTICLES,Partikeldichte,Particle Density
+SETTINGS_BLOOM,Kosmischer Glanz (Bloom),Cosmic Glow (Bloom)
+SETTINGS_SEC_CAMERA,Kamera & Simulation,Camera & Simulation
+SETTINGS_CAM_SENS,Kamera-Empfindlichkeit,Camera Sensitivity
+SETTINGS_CAM_SPEED,Kamera-Geschwindigkeit,Camera Smooth Speed
+SETTINGS_SIM_SPEED,Standard-Simulationsgeschwindigkeit,Default Simulation Speed
+SETTINGS_SEC_UI,Oberfläche & Barrierefreiheit,Interface & Accessibility
+SETTINGS_LANG,Sprache (Deutsch / English),Language (Deutsch / English)
+SETTINGS_HINTS,Kontextbezogene Hilfen anzeigen,Show contextual hints
+SETTINGS_LARGE_TEXT,Größere UI-Schrift,Larger UI text
+SETTINGS_RESET,Standardwerte,Reset Defaults
+ACTION_EXPERIMENT_NOW,△ Experiment durchführen,△ Run Experiment
+ACTION_STABILIZE_NOW,⛨ Harmonisch stabilisieren,⛨ Stabilize Harmonically
+ACTION_SHAPE_NOW,❖ Resonanz gestalten,❖ Shape Resonance

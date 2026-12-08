@@ -8,6 +8,9 @@ signal pause_toggled()
 signal time_scale_changed(new_scale: float)
 signal save_requested()
 signal load_requested()
+signal save_slots_toggled()
+signal settings_toggled()
+signal journal_toggled()
 signal overlays_toggled(enabled: bool)
 signal audio_toggled(enabled: bool)
 signal chronicle_toggled()
@@ -28,9 +31,12 @@ var _sim_time_label: Label
 
 var _btn_save: Button
 var _btn_load: Button
+var _btn_slots: Button
 var _btn_overlays: Button
 var _btn_audio: Button
 var _btn_chronicle: Button
+var _btn_journal: Button
+var _btn_settings: Button
 var _btn_lang: Button
 
 var _active_perspective: String = "cosmic_diorama"
@@ -146,6 +152,11 @@ func setup(loc: LocalizationService) -> void:
 	UiThemeFactory.style_button(_btn_load, false, 6)
 	right_box.add_child(_btn_load)
 
+	_btn_slots = Button.new()
+	_btn_slots.pressed.connect(func() -> void: save_slots_toggled.emit())
+	UiThemeFactory.style_button(_btn_slots, false, 6)
+	right_box.add_child(_btn_slots)
+
 	_btn_overlays = Button.new()
 	_btn_overlays.pressed.connect(_on_overlays_pressed)
 	right_box.add_child(_btn_overlays)
@@ -158,6 +169,16 @@ func setup(loc: LocalizationService) -> void:
 	_btn_chronicle.pressed.connect(func() -> void: chronicle_toggled.emit())
 	UiThemeFactory.style_button(_btn_chronicle, false, 6)
 	right_box.add_child(_btn_chronicle)
+
+	_btn_journal = Button.new()
+	_btn_journal.pressed.connect(func() -> void: journal_toggled.emit())
+	UiThemeFactory.style_button(_btn_journal, false, 6)
+	right_box.add_child(_btn_journal)
+
+	_btn_settings = Button.new()
+	_btn_settings.pressed.connect(func() -> void: settings_toggled.emit())
+	UiThemeFactory.style_button(_btn_settings, false, 6)
+	right_box.add_child(_btn_settings)
 
 	_btn_lang = Button.new()
 	_btn_lang.pressed.connect(func() -> void: language_toggled.emit())
@@ -195,6 +216,12 @@ func _on_audio_pressed() -> void:
 	audio_toggled.emit(_audio_enabled)
 
 
+func set_audio_button_state(enabled: bool) -> void:
+	_audio_enabled = enabled
+	UiThemeFactory.style_button(_btn_audio, _audio_enabled, 6)
+	refresh_texts()
+
+
 func update_state(perspective: String, paused: bool, time_scale: float, sim_time: float) -> void:
 	_active_perspective = perspective
 	_is_paused = paused
@@ -223,12 +250,18 @@ func refresh_texts() -> void:
 	_time_flow_label.text = _loc.tr_key("TIME_FLOW")
 	_btn_save.text = "◈ " + _loc.tr_key("UTIL_SAVE")
 	_btn_load.text = "↺ " + _loc.tr_key("UTIL_LOAD")
+	_btn_slots.text = "◈"
+	_btn_slots.tooltip_text = _loc.tr_key("UTIL_SAVES")
 	_btn_overlays.text = "◎"
 	_btn_overlays.tooltip_text = _loc.tr_key("UTIL_OVERLAYS")
 	_btn_audio.text = "♪" if _audio_enabled else "✕♪"
 	_btn_audio.tooltip_text = _loc.tr_key("UTIL_AUDIO_ON" if _audio_enabled else "UTIL_AUDIO_OFF")
 	_btn_chronicle.text = "☰"
 	_btn_chronicle.tooltip_text = _loc.tr_key("UTIL_ARCHIVE")
+	_btn_journal.text = "✦"
+	_btn_journal.tooltip_text = _loc.tr_key("UTIL_JOURNAL")
+	_btn_settings.text = "⚙"
+	_btn_settings.tooltip_text = _loc.tr_key("UTIL_SETTINGS")
 	_btn_lang.text = _loc.get_locale().to_upper()
 	_btn_lang.tooltip_text = _loc.tr_key("UTIL_LANGUAGE")
 	update_state(_active_perspective, _is_paused, _time_scale, _sim_time)

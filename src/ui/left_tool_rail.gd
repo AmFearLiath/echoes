@@ -3,24 +3,26 @@ extends Control
 
 ## Linke vertikale Werkzeugleiste mit Hover-Verhalten gemaess PLAYER_INTERFACE_CONCEPT.md (21.1)
 ## und UI-Reference.png (Auswahlwerkzeug + die 7 Activity-Symbole).
+## P1.3: Dynamisch synchronisiert mit ActivityProgressionSystem.
 
 signal activity_selected(activity_id: String)
 
 const RAIL_ITEMS := [
-	{"id": "select", "symbol": "➤", "key": "TOOL_SELECT", "enabled": true},
-	{"id": "observe", "symbol": "◉", "key": "ACTIVITY_OBSERVE", "enabled": true},
-	{"id": "investigate", "symbol": "⌕", "key": "ACTIVITY_INVESTIGATE", "enabled": true},
-	{"id": "experiment", "symbol": "⚗", "key": "ACTIVITY_EXPERIMENT", "enabled": false},
-	{"id": "influence", "symbol": "∿", "key": "ACTIVITY_INFLUENCE", "enabled": true},
-	{"id": "shape", "symbol": "❖", "key": "ACTIVITY_SHAPE", "enabled": false},
-	{"id": "sustain", "symbol": "⛨", "key": "ACTIVITY_SUSTAIN", "enabled": false},
-	{"id": "expand", "symbol": "⛶", "key": "ACTIVITY_EXPAND", "enabled": false},
+	{"id": "select", "symbol": "➤", "key": "TOOL_SELECT"},
+	{"id": "observe", "symbol": "◉", "key": "ACTIVITY_OBSERVE"},
+	{"id": "investigate", "symbol": "⌕", "key": "ACTIVITY_INVESTIGATE"},
+	{"id": "experiment", "symbol": "△", "key": "ACTIVITY_EXPERIMENT"},
+	{"id": "influence", "symbol": "∿", "key": "ACTIVITY_INFLUENCE"},
+	{"id": "shape", "symbol": "❖", "key": "ACTIVITY_SHAPE"},
+	{"id": "sustain", "symbol": "⛨", "key": "ACTIVITY_SUSTAIN"},
+	{"id": "expand", "symbol": "⛶", "key": "ACTIVITY_EXPAND"},
 ]
 
 var _loc: LocalizationService
 var _panel: PanelContainer
 var _buttons: Dictionary = {}
 var _active_id: String = "observe"
+var _unlocked_ids: Array[String] = ["select", "observe", "investigate"]
 var _is_hovered: bool = false
 var _collapse_timer: float = 0.0
 
@@ -60,6 +62,18 @@ func setup(loc: LocalizationService) -> void:
 	refresh_texts()
 
 
+func sync_unlocked_activities(state: UniverseState) -> void:
+	_unlocked_ids = ["select"]
+	for item in RAIL_ITEMS:
+		var id := String(item["id"])
+		if id == "select":
+			continue
+		if ActivityProgressionSystem.is_activity_unlocked(state, id):
+			_unlocked_ids.append(id)
+	set_active_activity(_active_id)
+	refresh_texts()
+
+
 func _on_mouse_entered() -> void:
 	_is_hovered = true
 	_collapse_timer = 0.0
@@ -82,15 +96,21 @@ func set_active_activity(activity_id: String) -> void:
 	_active_id = activity_id
 	for item in RAIL_ITEMS:
 		var id := String(item["id"])
+		if not _buttons.has(id):
+			continue
 		var btn: Button = _buttons[id]
-		var is_enabled := bool(item["enabled"])
+		var is_enabled := _unlocked_ids.has(id)
 		UiThemeFactory.style_button(btn, id == _active_id and is_enabled, 6)
-		btn.modulate = Color(1.0, 1.0, 1.0, 1.0) if is_enabled else Color(0.75, 0.78, 0.92, 0.65)
+		btn.modulate = Color(1.0, 1.0, 1.0, 1.0) if is_enabled else Color(0.75, 0.78, 0.92, 0.62)
 
 
 func refresh_texts() -> void:
+	if _loc == null:
+		return
 	for item in RAIL_ITEMS:
 		var id := String(item["id"])
+		if not _buttons.has(id):
+			continue
 		var btn: Button = _buttons[id]
 		var label := _loc.tr_key(String(item["key"]))
 		var spec := ActivityBar.get_activity_spec(id)
