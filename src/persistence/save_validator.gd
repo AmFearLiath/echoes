@@ -80,4 +80,14 @@ static func validate_universe_state(state: UniverseState, definitions: Definitio
 		if float(ins.get("unlocked_at_sim_time", 0.0)) < 0.0:
 			errors.append("Insight '%s' has negative unlocked_at_sim_time." % String(ins_key))
 
+	if state.expanded_sectors < 0:
+		errors.append("Negative expanded_sectors is invalid.")
+
+	for exp in state.experiments:
+		if String(exp.get("experiment_id", "")).strip_edges() == "":
+			errors.append("Experiment entry has empty experiment_id.")
+		var subj_id := String(exp.get("subject_id", ""))
+		if subj_id != "" and not state.instances.has(subj_id):
+			errors.append("Experiment '%s' references missing subject '%s'." % [String(exp.get("experiment_id", "")), subj_id])
+
 	return {"ok": errors.is_empty(), "errors": errors}

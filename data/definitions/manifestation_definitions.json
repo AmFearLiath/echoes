@@ -69,6 +69,108 @@
         "energy_flux_amplitude": 3.5,
         "log_threshold": 0.045
       }
+    },
+    {
+      "id": "manifestation_matter_nucleus",
+      "is_test_fixture": false,
+      "name_key": "MANIF_MATTER_NUCLEUS_NAME",
+      "category_key": "MANIF_CAT_MATTER_FORMATION",
+      "description_key": "MANIF_MATTER_NUCLEUS_DESC",
+      "visual_profile": {
+        "profile_id": "profile_matter_formation",
+        "core_color": "#ff9e4a",
+        "accent_color": "#3d4659",
+        "secondary_color": "#ffd27a",
+        "base_radius": 0.90,
+        "ring_count": 0
+      },
+      "base_properties": {
+        "frequency_hz": 0.560,
+        "resonance": 0.66,
+        "stability": 0.88,
+        "intensity": 0.52,
+        "coherence": 0.84,
+        "energy_potential": 136.0
+      },
+      "autonomous_process": {
+        "process_id": "mineral_accretion_pulse",
+        "frequency_drift_amplitude": 0.032,
+        "frequency_period_sec": 22.0,
+        "resonance_amplitude": 0.07,
+        "stability_recovery_rate": 0.022,
+        "intensity_pulse_amplitude": 0.08,
+        "coherence_coupling": 0.06,
+        "energy_flux_amplitude": 2.8,
+        "log_threshold": 0.045
+      }
+    },
+    {
+      "id": "manifestation_stellar_ember",
+      "is_test_fixture": false,
+      "name_key": "MANIF_STELLAR_EMBER_NAME",
+      "category_key": "MANIF_CAT_STELLAR_PHENOMENON",
+      "description_key": "MANIF_STELLAR_EMBER_DESC",
+      "visual_profile": {
+        "profile_id": "profile_stellar_phenomenon",
+        "core_color": "#ff8c2e",
+        "accent_color": "#ffe270",
+        "secondary_color": "#ff4f38",
+        "base_radius": 1.05,
+        "ring_count": 0
+      },
+      "base_properties": {
+        "frequency_hz": 0.865,
+        "resonance": 0.84,
+        "stability": 0.72,
+        "intensity": 0.88,
+        "coherence": 0.78,
+        "energy_potential": 162.0
+      },
+      "autonomous_process": {
+        "process_id": "stellar_corona_oscillation",
+        "frequency_drift_amplitude": 0.082,
+        "frequency_period_sec": 10.5,
+        "resonance_amplitude": 0.13,
+        "stability_recovery_rate": 0.012,
+        "intensity_pulse_amplitude": 0.16,
+        "coherence_coupling": 0.10,
+        "energy_flux_amplitude": 6.5,
+        "log_threshold": 0.050
+      }
+    },
+    {
+      "id": "manifestation_void_anomaly",
+      "is_test_fixture": false,
+      "name_key": "MANIF_VOID_ANOMALY_NAME",
+      "category_key": "MANIF_CAT_UNKNOWN_ANOMALY",
+      "description_key": "MANIF_VOID_ANOMALY_DESC",
+      "visual_profile": {
+        "profile_id": "profile_unknown_anomaly",
+        "core_color": "#8b3dff",
+        "accent_color": "#ff3fa4",
+        "secondary_color": "#d8ecff",
+        "base_radius": 0.88,
+        "ring_count": 0
+      },
+      "base_properties": {
+        "frequency_hz": 1.020,
+        "resonance": 0.76,
+        "stability": 0.56,
+        "intensity": 0.74,
+        "coherence": 0.62,
+        "energy_potential": 94.0
+      },
+      "autonomous_process": {
+        "process_id": "singularity_phase_shear",
+        "frequency_drift_amplitude": 0.105,
+        "frequency_period_sec": 9.0,
+        "resonance_amplitude": 0.14,
+        "stability_recovery_rate": 0.008,
+        "intensity_pulse_amplitude": 0.18,
+        "coherence_coupling": 0.12,
+        "energy_flux_amplitude": 4.2,
+        "log_threshold": 0.050
+      }
     }
   ]
 }

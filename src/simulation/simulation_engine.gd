@@ -1,15 +1,22 @@
 class_name SimulationEngine
 extends RefCounted
 
-## Zentraler Simulationskern fuer ECHOES (P1).
-## Koordiniert ResonanceSystem, EnergyFlowSystem und AutonomousResonanceProcess
-## vollstaendig entkoppelt von Godot-Szenen, 3D-Visualisierung und UI.
+## Zentraler Simulationskern fuer ECHOES (P0 -> P1 -> P1.3).
+## Koordiniert ResonanceSystem, EnergyFlowSystem, AutonomousResonanceProcess,
+## InsightSystem sowie die modularen Gameplay-Systeme vollstaendig entkoppelt
+## von Godot-Szenen, 3D-Visualisierung und UI.
 
 signal tick_completed(sim_time: float, tick_count: int)
 signal state_reloaded()
 signal instance_analyzed(instance_id: String)
 signal player_intervention_applied(instance_id: String, event_entry: Dictionary)
 signal insight_unlocked(insight_entry: Dictionary)
+signal activity_unlocked(activity_id: String)
+signal experiment_completed(experiment_entry: Dictionary)
+signal research_question_answered(question_entry: Dictionary)
+signal sector_expanded(new_instance_id: String, definition_id: String)
+signal manifestation_stabilized(instance_id: String)
+signal manifestation_shaped(instance_id: String, mode: String)
 signal onboarding_changed()
 signal pause_changed(is_paused: bool)
 signal time_scale_changed(time_scale: float)
@@ -17,6 +24,15 @@ signal perspective_changed(perspective: String)
 
 const MIN_TUNABLE_FREQ_HZ: float = 0.20
 const MAX_TUNABLE_FREQ_HZ: float = 1.45
+const CONDENSE_ENERGY_TRANSFER: float = 36.0
+const MIN_DONOR_ENERGY_FOR_CONDENSE: float = 76.0
+
+# Kanonische aeussere Sektor-Entdeckungen fuer "Erweitern" (deterministische Positionen)
+const EXPANSION_SECTORS := [
+	{"def_id": "manifestation_matter_nucleus", "offset": Vector3(-5.2, -0.6, -3.4), "phase": 0.65},
+	{"def_id": "manifestation_stellar_ember", "offset": Vector3(1.8, 1.9, -6.2), "phase": 2.10},
+	{"def_id": "manifestation_void_anomaly", "offset": Vector3(-4.6, 1.4, 4.2), "phase": 3.45},
+]
 
 var definitions: DefinitionRepository
 var clock: SimulationClock
@@ -37,14 +53,15 @@ func _init(p_definitions: DefinitionRepository = null) -> void:
 	state = UniverseState.new()
 
 
-func initialize_default_universe(seed_value: int = 20261206) -> Dictionary:
+func initialize_default_universe(seed_value: int = 20261206, universe_id_override: String = "univ_echoes_p0_001", slot_label_val: String = "") -> Dictionary:
 	if definitions.get_all_definitions().is_empty():
 		var load_res := definitions.load_from_file()
 		if not load_res.ok:
 			return load_res
 
 	state = UniverseState.new()
-	state.universe_id = "univ_echoes_p0_001"
+	state.universe_id = universe_id_override
+	state.slot_label = slot_label_val
 	state.name_key = "APP_TITLE"
 	state.seed = seed_value
 	state.sim_time = 0.0
@@ -53,6 +70,7 @@ func initialize_default_universe(seed_value: int = 20261206) -> Dictionary:
 	state.is_paused = false
 	state.active_perspective = "cosmic_diorama"
 	state.selected_instance_id = ""
+	state.unlocked_activities = ["observe", "investigate"]
 
 	clock.reset(0.0, 0, 1.0, false)
 	resonance_system.reset_runtime_caches()
@@ -94,6 +112,7 @@ func initialize_default_universe(seed_value: int = 20261206) -> Dictionary:
 			"active"
 		)
 
+	ResearchQuestionSystem.sync_questions(state)
 	state_reloaded.emit()
 	insight_system.sync_from_state(state)
 	return {"ok": true, "errors": []}
@@ -105,6 +124,8 @@ func load_universe_state(new_state: UniverseState) -> void:
 	clock.reset(state.sim_time, state.tick_count, state.time_scale, state.is_paused)
 	resonance_system.reset_runtime_caches()
 	insight_system.sync_from_state(state)
+	ActivityProgressionSystem.evaluate_unlocks(state)
+	ResearchQuestionSystem.sync_questions(state)
 	pause_changed.emit(state.is_paused)
 	time_scale_changed.emit(state.time_scale)
 	perspective_changed.emit(state.active_perspective)
@@ -137,12 +158,32 @@ func step_ticks(tick_amount: int) -> int:
 		# 3. Intrinsische Manifestationsentwicklung + Kopplungs-/Energierueckkopplung
 		process.step(state, definitions, dt)
 
+	# 4. Kontrollierte Experimente auswerten (O(aktive Experimente), 0 Overhead im Leerlauf)
+	var finished_exps := ExperimentSystem.evaluate_running_experiments(state)
+	for exp_rec in finished_exps:
+		var exp_ins := insight_system.on_experiment_completed(state, exp_rec)
+		for ins in exp_ins:
+			insight_unlocked.emit(ins)
+		experiment_completed.emit(exp_rec)
+
+	# 5. Ereignisgebundene Erkenntnisse, Freischaltungen & Forschungsfragen pruefen
 	var newly_unlocked := insight_system.evaluate_new_events(state)
 	for ins in newly_unlocked:
 		insight_unlocked.emit(ins)
 
+	_sync_progression_and_questions()
+
 	tick_completed.emit(state.sim_time, state.tick_count)
 	return tick_amount
+
+
+func _sync_progression_and_questions() -> void:
+	var new_acts := ActivityProgressionSystem.evaluate_unlocks(state)
+	for act_id in new_acts:
+		activity_unlocked.emit(act_id)
+	var answered_q := ResearchQuestionSystem.sync_questions(state)
+	for q in answered_q:
+		research_question_answered.emit(q)
 
 
 func set_paused(paused: bool) -> void:
@@ -181,7 +222,6 @@ func set_selected_instance_id(instance_id: String) -> void:
 		onboarding_changed.emit()
 
 
-## Meldet, dass der Spieler die Beziehungen / Energiefluesse einer Manifestation betrachtet hat.
 func notify_relationship_examined(instance_id: String) -> Array[Dictionary]:
 	if instance_id == "" or not state.instances.has(instance_id):
 		return []
@@ -190,6 +230,7 @@ func notify_relationship_examined(instance_id: String) -> Array[Dictionary]:
 	var unlocked := insight_system.on_relationship_examined(state, instance_id)
 	for ins in unlocked:
 		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
 	return unlocked
 
 
@@ -198,14 +239,21 @@ func mark_onboarding_step(step_id: String) -> void:
 		onboarding_changed.emit()
 
 
+func mark_intro_completed() -> void:
+	if not state.intro_completed:
+		state.intro_completed = true
+		onboarding_changed.emit()
+
+
 func set_onboarding_dismissed(dismissed: bool) -> void:
 	if state.onboarding_dismissed == dismissed:
 		return
 	state.onboarding_dismissed = dismissed
+	if dismissed:
+		state.intro_completed = true
 	onboarding_changed.emit()
 
 
-## Ermittelt die aktuelle, rein aus echtem Spielzustand abgeleitete Orientierungsphase (0..6).
 func get_current_onboarding_step() -> String:
 	if state.onboarding_dismissed:
 		return "completed"
@@ -217,7 +265,7 @@ func get_current_onboarding_step() -> String:
 		return "inspect_relationship"
 	if not state.has_insight("insight_first_intervention"):
 		return "tune_frequency"
-	if not state.has_insight("insight_harmonic_amplification") and not state.has_insight("insight_resonance_boundary"):
+	if not state.has_insight("insight_harmonic_amplification") and not state.has_insight("insight_resonance_boundary") and not state.has_insight("insight_controlled_experiment"):
 		return "observe_reaction"
 	return "completed"
 
@@ -236,14 +284,14 @@ func investigate_instance(instance_id: String) -> bool:
 	var unlocked := insight_system.on_instance_investigated(state, instance_id)
 	for ins in unlocked:
 		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
 	instance_analyzed.emit(instance_id)
 	onboarding_changed.emit()
 	return true
 
 
-## P1/P1.1 Spielerinteraktion (Aktivitaetsbereich "Beeinflussen"):
-## Kontrollierte Frequenzanpassung einer Manifestation mit kausaler Wirkung
-## auf Resonanzbeziehungen, Nachbarn, Energiefluesse und Erkenntnissystem.
+## P1/P1.3 Spielerinteraktion (Aktivitaetsbereich "Beeinflussen"):
+## Kontrollierte Frequenzanpassung einer Manifestation mit kausaler Wirkung.
 func tune_manifestation_frequency(instance_id: String, target_frequency_hz: float) -> Dictionary:
 	var inst := state.get_instance(instance_id)
 	if inst == null:
@@ -255,7 +303,6 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 	if absf(delta_freq) < 0.001:
 		return {"ok": false, "error": "Frequency change below minimum threshold."}
 
-	# Vorher-Snapshot der staerksten verbundenen Beziehung fuer ehrliche kausale Rueckmeldung
 	var primary_rel_id := ""
 	var partner_id := ""
 	var before_strength := -1.0
@@ -279,7 +326,6 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 	var def_data := definitions.get_definition(inst.definition_id)
 	var base_def_freq := float(def_data.get("base_properties", {}).get("frequency_hz", old_freq))
 
-	# Offset relativ zur Definitions-Grundfrequenz nachfuehren, damit die Anpassung dauerhaft wirkt.
 	inst.frequency_offset = clampf(clamped_target - base_def_freq, -0.95, 0.95)
 	inst.frequency_hz = clamped_target
 	inst.delta_frequency_hz = delta_freq
@@ -299,7 +345,6 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 		}
 	)
 
-	# Unmittelbare Neubewertung der Resonanzbeziehungen (kausale Konsequenz aus Regeln).
 	resonance_system.evaluate_relationships_now(state)
 
 	var after_strength := -1.0
@@ -311,7 +356,6 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 				after_harmony = float(rel.get("harmony", 0.0))
 				break
 	elif partner_id == "":
-		# Naechsten Nachbarn fuer Harmonie-Kontext pruefen
 		for other_id in state.instances.keys():
 			if String(other_id) == instance_id:
 				continue
@@ -333,6 +377,7 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 	)
 	for ins in unlocked:
 		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
 
 	player_intervention_applied.emit(instance_id, event_entry)
 	onboarding_changed.emit()
@@ -349,6 +394,239 @@ func tune_manifestation_frequency(instance_id: String, target_frequency_hz: floa
 	}
 
 
+## P1.3 Aktivitaetsbereich "Experimentieren":
+## Startet ein kontrolliertes Hypothesen-Experiment direkt auf dem echten Simulationskern.
+func start_experiment(
+	subject_id: String,
+	partner_id: String,
+	hypothesis_id: String,
+	target_frequency_hz: float
+) -> Dictionary:
+	if not state.instances.has(subject_id):
+		return {"ok": false, "error": "Unknown subject instance."}
+	var resolved_partner := partner_id
+	if resolved_partner == "" or not state.instances.has(resolved_partner) or resolved_partner == subject_id:
+		for other_id in state.get_sorted_instance_ids():
+			if other_id != subject_id:
+				resolved_partner = other_id
+				break
+
+	var before_snap := ExperimentSystem.capture_snapshot(state, subject_id, resolved_partner)
+	var subj := state.get_instance(subject_id)
+	var test_freq := clampf(target_frequency_hz, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	if absf(test_freq - subj.frequency_hz) < 0.01:
+		test_freq = clampf(subj.frequency_hz + (0.05 if subj.frequency_hz < 1.3 else -0.05), MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+
+	var tune_res := tune_manifestation_frequency(subject_id, test_freq)
+	if not tune_res.ok:
+		return tune_res
+
+	var trigger_ev_id := String(tune_res.get("event", {}).get("event_id", ""))
+	var exp_rec := ExperimentSystem.register_experiment(
+		state,
+		subject_id,
+		resolved_partner,
+		hypothesis_id,
+		test_freq,
+		before_snap,
+		trigger_ev_id
+	)
+	return {
+		"ok": true,
+		"experiment": exp_rec,
+		"tune_result": tune_res,
+	}
+
+
+## P1.3 Aktivitaetsbereich "Gestalten" (Modus 1):
+## Richtet Frequenz & Phase einer Manifestation harmonisch an einem Partner aus,
+## sodass das echte ResonanceSystem eine stabile Resonanzbruecke ausbilden/staerken kann.
+func shape_resonance_alignment(source_id: String, target_id: String) -> Dictionary:
+	var src := state.get_instance(source_id)
+	var dst := state.get_instance(target_id)
+	if src == null or dst == null or source_id == target_id:
+		return {"ok": false, "error": "Invalid source or target manifestation for shaping."}
+	if ResonanceSystem.compute_spatial_factor(src.position, dst.position) <= 0.0:
+		return {"ok": false, "error": "Target is outside resonance distance."}
+
+	var mid_freq := clampf(lerpf(src.frequency_hz, dst.frequency_hz, 0.72), MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	var def_data := definitions.get_definition(src.definition_id)
+	var base_freq := float(def_data.get("base_properties", {}).get("frequency_hz", src.frequency_hz))
+	src.frequency_offset = clampf(mid_freq - base_freq, -0.95, 0.95)
+	src.frequency_hz = mid_freq
+	# Sanfte Phasenannaeherung ohne physikalische Regelverletzung
+	src.phase = lerpf(src.phase, dst.phase, 0.55)
+	src.updated_at_sim_time = state.sim_time
+
+	var ev := state.append_history(
+		source_id,
+		"player_shaping",
+		"HIST_PLAYER_SHAPING_ALIGN",
+		{"partner_id": target_id, "aligned_frequency": snappedf(mid_freq, 0.001)},
+		"player",
+		"player"
+	)
+
+	# Sofortige zweifache Resonanzauswertung (erlaubt reale Brueckenbildung bei hoher Harmonie)
+	resonance_system.evaluate_relationships_now(state)
+	resonance_system.evaluate_relationships_now(state)
+
+	var unlocked := insight_system.on_shaping_applied(state, source_id, String(ev.get("event_id", "")))
+	for ins in unlocked:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+	manifestation_shaped.emit(source_id, "align")
+	return {"ok": true, "event": ev, "partner_id": target_id, "new_frequency": mid_freq}
+
+
+## P1.3 Aktivitaetsbereich "Gestalten" (Modus 2):
+## Kondensiert eine neue Manifestation aus realem Energieueberschuss eines Spenders
+## unter strikter Nullsummen-Energieerhaltung (Spender verliert exakt E, neue Manifestation erhaelt E).
+func shape_condense_manifestation(donor_id: String, definition_id: String = "fixture_harmonic_echo") -> Dictionary:
+	var donor := state.get_instance(donor_id)
+	if donor == null:
+		return {"ok": false, "error": "Unknown donor manifestation."}
+	if donor.energy_potential < MIN_DONOR_ENERGY_FOR_CONDENSE:
+		return {"ok": false, "error": "Insufficient donor energy potential for condensation."}
+	var def_data := definitions.get_definition(definition_id)
+	if def_data.is_empty():
+		return {"ok": false, "error": "Unknown definition '%s'." % definition_id}
+
+	var idx := state.instances.size()
+	var angle := float(idx) * 1.65 + 0.45
+	var pos := donor.position + Vector3(cos(angle) * 4.8, sin(angle * 0.7) * 1.1, sin(angle) * 4.8)
+	var new_id := state.generate_next_instance_id("manif_shaped")
+	var new_inst := ManifestationInstance.create_from_definition(new_id, def_data, pos, donor.phase * 0.8)
+
+	# STRIKTE NULLSUMMEN-ENERGIEERHALTUNG!
+	donor.energy_potential -= CONDENSE_ENERGY_TRANSFER
+	new_inst.energy_potential = CONDENSE_ENERGY_TRANSFER
+	new_inst.frequency_hz = clampf(donor.frequency_hz * 0.96, MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	var base_f := float(def_data.get("base_properties", {}).get("frequency_hz", new_inst.frequency_hz))
+	new_inst.frequency_offset = clampf(new_inst.frequency_hz - base_f, -0.95, 0.95)
+	new_inst.updated_at_sim_time = state.sim_time
+	state.add_instance(new_inst)
+
+	var ev := state.append_history(
+		new_id,
+		"manifestation_condensed",
+		"HIST_MANIFESTATION_CONDENSED",
+		{"donor_id": donor_id, "definition_id": definition_id, "transferred_energy": CONDENSE_ENERGY_TRANSFER},
+		"player",
+		"manifestation"
+	)
+
+	resonance_system.evaluate_relationships_now(state)
+	resonance_system.evaluate_relationships_now(state)
+
+	var unlocked := insight_system.on_shaping_applied(state, new_id, String(ev.get("event_id", "")))
+	for ins in unlocked:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+	manifestation_shaped.emit(new_id, "condense")
+	return {"ok": true, "instance_id": new_id, "donor_id": donor_id, "event": ev}
+
+
+## P1.3 Aktivitaetsbereich "Erhalten":
+## Harmonische Stabilisierung einer schwankenden oder gefaehrdeten Manifestation
+## (daempft Frequenzspannung, staerkt Kohaerenz & Stabilitaet ohne Energie zu erzeugen).
+func stabilize_manifestation(instance_id: String) -> Dictionary:
+	var inst := state.get_instance(instance_id)
+	if inst == null:
+		return {"ok": false, "error": "Unknown manifestation instance."}
+
+	var before_stab := inst.stability
+	var before_coh := inst.coherence
+	var def_data := definitions.get_definition(inst.definition_id)
+	var base_freq := float(def_data.get("base_properties", {}).get("frequency_hz", inst.frequency_hz))
+
+	# Wenn ein Nachbar existiert, sanft in Richtung stabiler Harmonie daempfen
+	var target_freq := base_freq
+	var rels := state.get_relationships_for(instance_id)
+	var partner_id := ""
+	if not rels.is_empty():
+		var r0: Dictionary = rels[0]
+		partner_id = String(r0["target_id"]) if String(r0["source_id"]) == instance_id else String(r0["source_id"])
+		var partner := state.get_instance(partner_id)
+		if partner != null:
+			target_freq = lerpf(inst.frequency_hz, partner.frequency_hz, 0.45)
+
+	inst.frequency_hz = clampf(lerpf(inst.frequency_hz, target_freq, 0.55), MIN_TUNABLE_FREQ_HZ, MAX_TUNABLE_FREQ_HZ)
+	inst.frequency_offset = clampf(inst.frequency_hz - base_freq, -0.95, 0.95)
+	inst.coherence = clampf(inst.coherence + 0.14, 0.10, 0.98)
+	inst.stability = clampf(inst.stability + 0.18, 0.15, 0.98)
+	inst.updated_at_sim_time = state.sim_time
+	if inst.stability >= 0.75 and inst.state_key == "STATE_FLUCTUATING_ACTIVE":
+		inst.state_key = "STATE_STABLE_ACTIVE"
+
+	var ev := state.append_history(
+		instance_id,
+		"player_stabilization",
+		"HIST_PLAYER_STABILIZED",
+		{
+			"before_stability": snappedf(before_stab, 0.001),
+			"after_stability": snappedf(inst.stability, 0.001),
+			"before_coherence": snappedf(before_coh, 0.001),
+			"after_coherence": snappedf(inst.coherence, 0.001),
+			"partner_id": partner_id,
+		},
+		"player",
+		"player"
+	)
+
+	resonance_system.evaluate_relationships_now(state)
+	var unlocked := insight_system.on_stabilization_applied(state, instance_id, String(ev.get("event_id", "")))
+	for ins in unlocked:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+	manifestation_stabilized.emit(instance_id)
+	return {"ok": true, "event": ev, "partner_id": partner_id, "after_stability": inst.stability}
+
+
+## P1.3 Aktivitaetsbereich "Erweitern":
+## Erschliesst den naechsten kosmischen Sektor und entdeckt eine dort autonom bestehende Phaenomenfamilie.
+func expand_universe_sector() -> Dictionary:
+	if state.expanded_sectors >= EXPANSION_SECTORS.size():
+		return {"ok": false, "error": "All currently observable outer sectors have been explored."}
+
+	var spec: Dictionary = EXPANSION_SECTORS[state.expanded_sectors]
+	var def_id := String(spec["def_id"])
+	var def_data := definitions.get_definition(def_id)
+	if def_data.is_empty():
+		return {"ok": false, "error": "Missing expansion definition '%s'." % def_id}
+
+	state.expanded_sectors += 1
+	var new_id := state.generate_next_instance_id("manif_sector")
+	var inst := ManifestationInstance.create_from_definition(new_id, def_data, spec["offset"], float(spec["phase"]))
+	inst.updated_at_sim_time = state.sim_time
+	state.add_instance(inst)
+
+	var ev := state.append_history(
+		new_id,
+		"sector_discovered",
+		"HIST_SECTOR_DISCOVERED",
+		{"sector_index": state.expanded_sectors, "definition_id": def_id},
+		"player",
+		"manifestation"
+	)
+
+	resonance_system.evaluate_relationships_now(state)
+	var unlocked := insight_system.on_sector_expanded(state, new_id, String(ev.get("event_id", "")))
+	for ins in unlocked:
+		insight_unlocked.emit(ins)
+	_sync_progression_and_questions()
+	sector_expanded.emit(new_id, def_id)
+	return {"ok": true, "instance_id": new_id, "definition_id": def_id, "sector_index": state.expanded_sectors, "event": ev}
+
+
+func toggle_instance_marked(instance_id: String) -> bool:
+	return state.toggle_instance_marked(instance_id)
+
+
+func toggle_event_bookmarked(event_id: String) -> bool:
+	return EventChronicleSystem.toggle_bookmark(state, event_id)
+
+
 func get_summary_metrics() -> Dictionary:
 	var total_phenomena := state.instances.size()
 	var analyzed_count := 0
@@ -360,6 +638,7 @@ func get_summary_metrics() -> Dictionary:
 	var insight_ratio := float(unlocked_insights) / float(maxi(1, total_insights))
 	var analysis_ratio := float(analyzed_count) / float(maxi(1, total_phenomena))
 	var knowledge_ratio := clampf(insight_ratio * 0.80 + analysis_ratio * 0.20, 0.0, 1.0)
+	var journey := ActivityProgressionSystem.get_player_journey_phase(state)
 	return {
 		"discoveries": unlocked_insights,
 		"total_insights": total_insights,
@@ -367,4 +646,6 @@ func get_summary_metrics() -> Dictionary:
 		"phenomena": total_phenomena,
 		"resonances": state.relationships.size(),
 		"knowledge_percent": int(round(knowledge_ratio * 100.0)),
+		"journey_phase_index": int(journey.get("index", 1)),
+		"journey_phase_title_key": String(journey.get("title_key", "JOURNEY_PHASE_1_TITLE")),
 	}

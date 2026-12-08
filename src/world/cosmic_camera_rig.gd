@@ -30,6 +30,13 @@ var _current_distance: float = 9.2
 var _is_orbiting: bool = false
 var _is_panning: bool = false
 var _last_reported_distance: float = -1.0
+var _sensitivity_mult: float = 1.0
+var _speed_mult: float = 1.0
+
+
+func apply_settings(sensitivity_mult: float, speed_mult: float) -> void:
+	_sensitivity_mult = clampf(sensitivity_mult, 0.5, 2.0)
+	_speed_mult = clampf(speed_mult, 0.5, 2.0)
 
 
 func _ready() -> void:
@@ -47,7 +54,7 @@ func _process(delta: float) -> void:
 	_handle_keyboard_pan(delta)
 
 	# Bildratenunabhaengige exponentielle Daempfung fuer ruhige, hochwertige Kamerafuehrung (Aufgabe I)
-	var t := 1.0 - exp(-SMOOTH_SPEED * delta)
+	var t := 1.0 - exp(-SMOOTH_SPEED * _speed_mult * delta)
 	_current_pivot = _current_pivot.lerp(_target_pivot, t)
 	_current_yaw = lerpf(_current_yaw, _target_yaw, t)
 	_current_pitch = lerpf(_current_pitch, _target_pitch, t)
@@ -82,7 +89,7 @@ func _handle_keyboard_pan(delta: float) -> void:
 		forward = forward.normalized()
 		right.y = 0.0
 		right = right.normalized()
-		var speed := KEYBOARD_PAN_SPEED * (_current_distance / 10.0)
+		var speed := KEYBOARD_PAN_SPEED * _speed_mult * (_current_distance / 10.0)
 		_target_pivot += (right * move_dir.x + forward * move_dir.y) * speed * delta
 
 	if Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_EQUAL):
@@ -105,11 +112,11 @@ func handle_world_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event
 		if _is_orbiting:
-			_target_yaw -= mm.relative.x * ORBIT_SENSITIVITY
-			_target_pitch = clampf(_target_pitch - mm.relative.y * ORBIT_SENSITIVITY, MIN_PITCH_RAD, MAX_PITCH_RAD)
+			_target_yaw -= mm.relative.x * ORBIT_SENSITIVITY * _sensitivity_mult
+			_target_pitch = clampf(_target_pitch - mm.relative.y * ORBIT_SENSITIVITY * _sensitivity_mult, MIN_PITCH_RAD, MAX_PITCH_RAD)
 		elif _is_panning:
 			var cam_basis := camera.global_transform.basis
-			var pan_scale := _current_distance * PAN_SENSITIVITY
+			var pan_scale := _current_distance * PAN_SENSITIVITY * _sensitivity_mult
 			_target_pivot -= cam_basis.x * mm.relative.x * pan_scale
 			_target_pivot += cam_basis.y * mm.relative.y * pan_scale
 

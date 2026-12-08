@@ -87,6 +87,7 @@ var camera_rig: CosmicCameraRig
 var _visuals: Dictionary = {} # instance_id -> ManifestationVisual
 var _energy_flow_visual: EnergyFlowVisual
 var _impulse_renderer: ImpulsePropagationRenderer
+var _world_env: WorldEnvironment
 var _stardust_pivot: Node3D
 var _nebula_depth_pivot: Node3D
 var _show_relationships: bool = true
@@ -145,10 +146,23 @@ func _setup_environment() -> void:
 	env.glow_bloom = 0.26
 	env.glow_hdr_threshold = 0.88
 
-	var world_env := WorldEnvironment.new()
-	world_env.name = "CosmicWorldEnvironment"
-	world_env.environment = env
-	add_child(world_env)
+	_world_env = WorldEnvironment.new()
+	_world_env.name = "CosmicWorldEnvironment"
+	_world_env.environment = env
+	add_child(_world_env)
+
+
+func apply_graphics_settings(quality: String, bloom_enabled: bool, particle_density: float) -> void:
+	if quality == "low":
+		set_forced_lod(ManifestationVisualIdentitySystem.LodLevel.LOW)
+	elif quality == "medium":
+		set_forced_lod(ManifestationVisualIdentitySystem.LodLevel.MEDIUM)
+	else:
+		set_forced_lod(-1)
+	if _world_env != null and _world_env.environment != null:
+		_world_env.environment.glow_enabled = bloom_enabled
+	if _stardust_pivot != null:
+		_stardust_pivot.visible = particle_density >= 0.65
 
 
 func _setup_lighting() -> void:

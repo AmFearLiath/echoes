@@ -209,12 +209,32 @@ static func describe_intervention_outcome(
 	return loc.tr_key("OUTCOME_FREQ_ADJUSTED")
 
 
-## Kategorisiert Ereignisse fuer klare Unterscheidung in Verlauf & Chronik (Aufgabe G).
+## Liefert eine verstaendliche Kurz-Erklaerung fuer jede Manifestations-Eigenschaft (P1.3).
+static func get_property_explanation(prop_id: String, loc: LocalizationService) -> String:
+	if loc == null:
+		return ""
+	match prop_id:
+		"frequency_hz":
+			return loc.tr_key("PROP_EXPLAIN_FREQUENCY")
+		"resonance":
+			return loc.tr_key("PROP_EXPLAIN_RESONANCE")
+		"stability":
+			return loc.tr_key("PROP_EXPLAIN_STABILITY")
+		"intensity":
+			return loc.tr_key("PROP_EXPLAIN_INTENSITY")
+		"coherence":
+			return loc.tr_key("PROP_EXPLAIN_COHERENCE")
+		"energy_potential":
+			return loc.tr_key("PROP_EXPLAIN_ENERGY")
+	return ""
+
+
+## Kategorisiert Ereignisse fuer klare Unterscheidung in Verlauf & Chronik (Aufgabe G / P1.3).
 static func classify_event(ev_type: String) -> String:
 	match ev_type:
-		"player_intervention":
+		"player_intervention", "player_shaping", "player_stabilization", "experiment_completed", "sector_discovered", "manifestation_condensed":
 			return "player"
-		"insight_unlocked", "analyzed":
+		"insight_unlocked", "analyzed", "activity_unlocked":
 			return "insight"
 		"relationship_formed", "relationship_strengthened", "relationship_weakened", "relationship_dissolved", "coupling_surge":
 			return "resonance"
@@ -246,7 +266,7 @@ static func format_event_text(
 	var payload: Dictionary = ev.get("payload", {})
 	var inst_id := String(ev.get("instance_id", ""))
 	var inst_name := get_instance_display_name(state, definitions, loc, inst_id)
-	var partner_id := String(payload.get("partner_id", payload.get("target_id", "")))
+	var partner_id := String(payload.get("partner_id", payload.get("target_id", payload.get("donor_id", ""))))
 	var partner_name := get_instance_display_name(state, definitions, loc, partner_id)
 
 	var text := ""
@@ -258,6 +278,22 @@ static func format_event_text(
 					loc.format_decimal(float(payload["old_frequency"]), 3),
 					loc.format_decimal(float(payload["new_frequency"]), 3),
 				]
+		"player_shaping":
+			text = loc.tr_key("SEM_HIST_SHAPED_ALIGN", [inst_name, partner_name])
+		"manifestation_condensed":
+			text = loc.tr_key("SEM_HIST_CONDENSED", [inst_name, partner_name])
+		"player_stabilization":
+			text = loc.tr_key("SEM_HIST_STABILIZED", [inst_name])
+		"sector_discovered":
+			text = loc.tr_key("SEM_HIST_SECTOR_DISCOVERED", [inst_name])
+		"experiment_completed":
+			var outcome := String(payload.get("outcome", "surprising"))
+			var out_label := loc.tr_key("EXP_OUTCOME_%s" % outcome.to_upper())
+			text = loc.tr_key("SEM_HIST_EXPERIMENT", [inst_name, out_label])
+		"activity_unlocked":
+			var act_spec := ActivityProgressionSystem.get_spec(String(payload.get("activity_id", "")))
+			var act_label := loc.tr_key(String(act_spec.get("key", "ACTIVITY_OBSERVE")))
+			text = loc.tr_key("SEM_HIST_ACTIVITY_UNLOCKED", [act_label])
 		"insight_unlocked":
 			var ins_id := String(payload.get("insight_id", ""))
 			var ins_def := InsightSystem.get_definition(ins_id)
